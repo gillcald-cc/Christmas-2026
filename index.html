@@ -1558,7 +1558,7 @@
     address: '82 Upper Duthie Drive\nBelvidere, Knysna',
     note: 'Please confirm the address with William or Gill before the day.',
     bring: "Your share of the feast: the dish or drinks you've signed up for on the Lunch page\nYour Secret Santa gift (budget R300)\nSwimming costume and towel\nLots of Christmas cheer",
-    invite: ''
+    invite: 'https://open.spotify.com/playlist/3EsrGHAo9CnaXGnnJ94BNW?si=u77vehwxTv2ac8NH7XUSrw&utm_source=copy-link&pt=f9ca9d181cc3693a895bb18829af7314&pi=lv-Q_4klTnaTB&sci=spotify%3Acard-config%3A0YDGFw8GGhrjjtQMHNI9N6'
   };
   /* stored alongside the plans (the shared storage only accepts the existing lists); plans ignore this entry */
   var SITE_COLL = 'plans', SITE_ID = 'site-home';
@@ -1618,6 +1618,7 @@
         /* old wording from before the Survival Kit name: use the new wording */
         if (site.title === 'Christmas Day 2026') site.title = SITE_DEFAULT.title;
         if (!site.time || site.time === '00:00') site.time = SITE_DEFAULT.time;
+        if (!site.invite) site.invite = SITE_DEFAULT.invite;
         if (!site.arrive || site.arrive === 'From 11am' || site.arrive === 'Lunch from 11am') site.arrive = SITE_DEFAULT.arrive;
         if (site.bring === 'Your Secret Santa gift (budget R300)\nSwimming costume and towel\nLots of Christmas cheer') site.bring = SITE_DEFAULT.bring;
         if (site.place === "William & Gill's home") site.place = SITE_DEFAULT.place;
