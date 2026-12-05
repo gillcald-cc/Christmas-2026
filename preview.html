@@ -6,6 +6,9 @@
 <title>The Christmas Survival Kit</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&display=swap" rel="stylesheet">
+<script>
+(function(){try{var b=new URLSearchParams(location.search).get('bg');if(b)document.documentElement.setAttribute('data-bg',b);}catch(e){}})();
+</script>
 <style>
   :root{
     --ivory:#f7f3ea; --paper:#fffdf8; --forest:#1f3a2e; --forest-2:#2d4a3c;
@@ -1055,6 +1058,15 @@
   .confirming{background:var(--red) !important;color:#fff !important;border-color:var(--red) !important;width:auto !important;padding-left:10px !important;padding-right:10px !important;font-size:12px !important;white-space:nowrap}
   .comment .c-del.confirming{position:absolute;right:4px;top:4px;height:auto;padding:3px 8px !important;border-radius:3px}
   .plan-off .tag{align-self:flex-start;display:inline-block;width:auto}
+  /* background options for trying out */
+  html[data-bg="white"]{--ivory:#ffffff;--paper:#ffffff}
+  html[data-bg="offwhite"]{--ivory:#fbfaf7;--paper:#ffffff}
+  html[data-bg="snow"]{--ivory:#f2f4f3;--paper:#ffffff}
+  html[data-bg="sage"]{--ivory:#edf2ec;--paper:#ffffff}
+  html[data-bg] body, html[data-bg] main{background:var(--ivory) !important}
+  html[data-bg] .card, html[data-bg] .item, html[data-bg] .kit-tile, html[data-bg] .kit-tile:hover, html[data-bg] .day-card{background:#ffffff !important}
+  html[data-bg] body #v-home .kit-hero{background:#ffffff !important}
+  html[data-bg="white"] .card, html[data-bg="white"] .item, html[data-bg="white"] .kit-tile{border-color:#e4ddd0 !important;box-shadow:0 2px 8px rgba(31,58,46,.07)}
 </style>
 </head>
 <body>
