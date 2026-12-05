@@ -549,7 +549,7 @@
     .photo .cap{font-size:16px}
     .photo a{font-size:15px}
   }
-  #v-kids p.lead,#v-ideas p.lead{display:block}
+  #v-kids p.lead,#v-ideas p.lead,#v-notes p.lead{display:block}
   @media (max-width:760px){ #v-kids p.lead,#v-ideas p.lead{font-size:17px;margin:0 0 10px} }
   .menu-toggle{display:none}
   @media (max-width:760px){
@@ -705,7 +705,7 @@
   .kit-n{font-size:clamp(26px,2.15vw,36px)}
   .kit-c{font-size:clamp(17px,1.3vw,21px);color:#2f2a25}
   .kit-ico{width:clamp(48px,4.6vw,76px);height:clamp(48px,4.6vw,76px);animation:var(--a) 1s ease-in-out both;animation-delay:calc(.12s * var(--i) + .9s)}
-  .kit-tile[data-v="concert"] .kit-ico,.kit-tile[data-v="photos"] .kit-ico{transform-origin:50% 8%}
+  .kit-tile[data-v="concert"] .kit-ico,.kit-tile[data-v="photos"] .kit-ico,.kit-tile[data-v="notes"] .kit-ico{transform-origin:50% 8%}
   @media (hover:hover){
     .kit-tile:hover .kit-ico{animation:var(--b) .9s ease-in-out both}
   }
@@ -795,6 +795,82 @@
   @media (min-width:761px){ #v-home h1{font-size:clamp(40px,3.7vw,68px) !important} }
   @media (min-width:761px) and (max-height:620px){ #v-home h1{font-size:clamp(36px,3.3vw,48px) !important} }
   @media (max-width:760px){ .mtoggle button{text-transform:none !important;letter-spacing:0 !important;white-space:nowrap;font-size:19px !important} .mtoggle button[data-pane-btn="form"]::before{font-size:19px} }
+  .tag.tag-red{background:var(--red) !important;color:#fff !important;border-color:var(--red) !important}
+  .note-text{white-space:pre-line}
+  .item.note-important{border-left-width:5px;background:#fbefef}
+  label.check{display:flex;align-items:center;gap:10px;text-transform:none;letter-spacing:0;font-size:18px;color:var(--ink) !important}
+  label.check input{width:22px;height:22px;flex:0 0 auto}
+  @media (min-width:761px){ #v-notes .pane-list{order:1} #v-notes .pane-form{order:2} }
+  @media (max-width:760px){ #v-notes p.lead{font-size:17px;margin:0 0 10px} }
+
+  /* ===== Classic ivory title box (back to the original look, with a coloured edge) ===== */
+  body #v-home .kit-hero{display:block !important;text-align:center !important;color:var(--ink) !important;
+    background:linear-gradient(180deg,#fffdf8,#f5eddc) !important;border:3px solid var(--red) !important;border-radius:2px;
+    box-shadow:inset 0 0 0 5px #fffdf8,inset 0 0 0 7px #c9a55c,inset 0 0 0 10px #fffdf8,inset 0 0 0 11px var(--forest),0 6px 18px rgba(31,58,46,.12) !important;
+    padding:50px 40px 20px !important}
+  #v-home .kit-text{max-width:none}
+  .kit-bauble{position:absolute;top:13px;left:50%;width:30px;height:36px;transform:translateX(-50%);z-index:2;transform-origin:50% 0;animation:baubleSwing 4s ease-in-out infinite}
+  @keyframes baubleSwing{0%,100%{transform:translateX(-50%) rotate(-6deg)}50%{transform:translateX(-50%) rotate(6deg)}}
+  #v-home .snow{display:none}
+  body #v-home .kit-kicker{color:var(--forest) !important;font-size:15px;letter-spacing:.32em;margin-top:4px}
+  body #v-home h1{background:none !important;-webkit-background-clip:initial !important;background-clip:initial !important;color:var(--forest) !important;filter:none !important;animation:none !important;text-shadow:none !important;
+    font-size:clamp(42px,4.2vw,66px) !important;margin:2px 0 0 !important}
+  body #v-home .kit-sub{color:var(--red) !important}
+  body #v-home .kit-lead{color:#2f2a25 !important;margin:8px auto 0 !important;max-width:980px}
+  body #v-home .kit-count{margin-top:12px}
+  body #v-home .countdown{justify-content:center}
+  body #v-home .countdown div{background:linear-gradient(180deg,#fffdf8,#f3ead6) !important;border-top:2px solid var(--gold) !important;border-bottom:3px solid var(--forest) !important;box-shadow:none !important;border-radius:0}
+  body #v-home .countdown b{color:var(--forest) !important}
+  body #v-home .countdown span{color:#4e473e !important}
+  body #v-home .kit-until{color:var(--red) !important;font-size:14px;margin-top:8px}
+  body #v-home .site-edit-btn{color:var(--forest) !important;border:1px solid var(--forest) !important;background:#fffdf8 !important;top:16px;right:16px}
+  body #v-home .site-edit-btn:hover{background:var(--forest) !important;color:#fffdf8 !important}
+  .sleigh{top:10px !important;z-index:1}
+  @media (min-width:761px) and (max-height:880px){
+    body #v-home .kit-hero{padding:44px 36px 14px !important}
+    body #v-home h1{font-size:clamp(38px,3.5vw,54px) !important}
+    body #v-home .kit-sub{font-size:22px}
+    body #v-home .kit-lead{font-size:17px !important;margin-top:4px !important;max-width:1100px}
+    body #v-home .kit-count{margin-top:8px}
+    body #v-home .countdown div{padding:4px 6px;min-width:84px}
+    body #v-home .countdown b{font-size:36px}
+    body #v-home .kit-until{margin-top:4px;font-size:13px}
+    .kit-bauble{top:10px;width:26px;height:31px}
+    .sleigh{top:7px !important;height:34px !important;width:170px !important}
+  }
+  @media (min-width:761px) and (max-height:700px){
+    body #v-home .kit-hero{padding:40px 30px 12px !important}
+    body #v-home .kit-lead{display:none}
+    .kit-ico{width:46px;height:46px}
+  }
+  @media (min-width:761px) and (max-height:620px){
+    body #v-home .kit-until{display:none}
+    body #v-home .countdown b{font-size:30px}
+    body #v-home h1{font-size:38px !important}
+  }
+  @media (max-width:760px){
+    body #v-home .kit-hero{padding:48px 14px 46px !important}
+    body #v-home h1{font-size:40px !important}
+    .kit-bauble{top:12px}
+    body #v-home .site-edit-btn{top:auto;bottom:12px;right:12px}
+    body #v-home .countdown div{padding:6px 2px}
+  }
+  /* tile hover: no red wash, the tile jumps out */
+  @media (hover:hover){
+    .kit-tile:hover{background:linear-gradient(180deg,#ffffff,#fbf6ec) !important;border-color:#c9a55c !important;border-top-color:var(--red) !important;
+      transform:translateY(-10px) scale(1.06) !important;box-shadow:0 22px 40px rgba(31,58,46,.30) !important;z-index:3}
+    .kit-tile:hover .kit-c{color:#2f2a25}
+  }
+  .kit-tiles{padding-top:6px}
+  @media (min-width:761px) and (min-height:881px) and (max-height:990px){
+    body #v-home .kit-hero{padding:46px 36px 16px !important}
+    .kit-tile{padding:10px;gap:2px} .kit-ico{width:58px;height:58px} .kit-n{line-height:1.08}
+    body #v-home h1{font-size:clamp(40px,3.3vw,58px) !important} body #v-home .kit-lead{font-size:19px !important;max-width:1200px} body #v-home .countdown b{font-size:42px} body #v-home .countdown div{padding:5px 8px}
+  }
+  @media (min-width:761px){ .sleigh{width:270px !important;height:64px !important;top:2px !important} body #v-home .kit-hero{padding-top:62px !important} .kit-bauble{top:18px} }
+  @media (min-width:761px) and (max-height:990px){ .sleigh{width:230px !important;height:54px !important;top:1px !important} body #v-home .kit-hero{padding-top:54px !important} .kit-bauble{top:14px} }
+  @media (min-width:761px) and (max-height:620px){ .sleigh{width:190px !important;height:45px !important} body #v-home .kit-hero{padding-top:46px !important} .kit-bauble{top:10px} }
+  @media (max-width:760px){ .sleigh{width:180px !important;height:43px !important;top:2px !important} }
 </style>
 </head>
 <body>
@@ -815,6 +891,7 @@
 <symbol id="i-present-gold" viewBox="0 0 48 48"><rect x="9" y="23" width="30" height="17" fill="#c39a48"/><rect x="7" y="17" width="34" height="8" fill="#c39a48"/><rect x="22" y="17" width="4" height="23" fill="#7d2b33"/><path d="M24 17q-11-11-13-3q2 7 13 3zM24 17q11-11 13-3q-2 7-13 3z" fill="none" stroke="#7d2b33" stroke-width="2.5"/></symbol>
 <symbol id="i-bulb-red" viewBox="0 0 48 48"><g stroke="#b08d57" stroke-width="2" stroke-linecap="round"><path d="M6 20h4M38 20h4M10 9l3 3M38 9l-3 3M24 2v0"/></g><circle cx="24" cy="4.5" r="2.2" fill="none" stroke="#b08d57" stroke-width="1.6"/><rect x="19" y="7" width="10" height="8" rx="1.5" fill="#b08d57"/><path d="M19 10h10M19 12.5h10" stroke="#8a6a3a" stroke-width="1"/><path d="M19.5 15C19.5 19 11 21.5 11 30.5a13 13 0 0 0 26 0C37 21.5 28.5 19 28.5 15z" fill="#7d2b33"/><path d="M19.5 30l2.2-4 2.3 4 2.3-4 2.2 4" fill="none" stroke="#e6cf9c" stroke-width="1.6" stroke-linejoin="round"/><path d="M22.5 30v-6M25.5 30v-6" stroke="#e6cf9c" stroke-width="1"/><ellipse cx="17" cy="27" rx="2.2" ry="4.5" fill="#fff" fill-opacity=".35" transform="rotate(20 17 27)"/><circle cx="30" cy="38" r="1.6" fill="#e6cf9c"/><circle cx="18" cy="39" r="1.3" fill="#b08d57"/></symbol>
 <symbol id="i-stocking-gold" viewBox="0 0 48 48"><path d="M17 11h14v16q0 3 3 5l7 5q4 4-1 8-4 3-8 0l-13-10q-3-3-3-7z" fill="#c39a48"/><rect x="15" y="5" width="18" height="8" rx="1.5" fill="#fffdf8" stroke="#7d2b33" stroke-width="1.5"/><path d="M34 41q4 3 7 1" fill="none" stroke="#7d2b33" stroke-width="2.5"/></symbol>
+<symbol id="i-note" viewBox="0 0 48 48"><g transform="rotate(-6 24 26)"><rect x="10" y="8" width="28" height="35" rx="2" fill="#c39a48"/><path d="M15 19h18M15 25h18M15 31h12" stroke="#fffdf8" stroke-width="2.2" stroke-linecap="round"/><path d="M30 43l8-8v6a2 2 0 0 1-2 2z" fill="#8a6a3a"/></g><circle cx="23" cy="9" r="4.2" fill="#7d2b33"/><circle cx="21.8" cy="7.8" r="1.3" fill="#fff" fill-opacity=".6"/></symbol>
 <symbol id="i-holly" viewBox="0 0 48 48"><path d="M24 30Q10 26 6 13q13-2 18 17z" fill="#2d4a3c"/><path d="M24 30q14-4 18-17-13-2-18 17z" fill="#2d4a3c"/><circle cx="21" cy="33" r="4.2" fill="#7d2b33"/><circle cx="28" cy="34" r="4.2" fill="#7d2b33"/><circle cx="24.5" cy="39" r="4.2" fill="#7d2b33"/></symbol>
 </svg>
 
@@ -833,7 +910,7 @@
     <a data-v="plans">Plans</a>
     <a data-v="lunch">Lunch</a>
     <a data-v="concert">Concert</a>
-    <a data-v="kids">Kids</a>
+    <a data-v="notes">Notes</a>
     <a data-v="ideas">Ideas</a>
     <a data-v="music">Music</a>
     <a data-v="photos">Photos &amp; videos</a>
@@ -844,9 +921,9 @@
 
   <section class="view on" id="v-home">
     <div class="kit-hero">
-      <div class="snow" aria-hidden="true"></div>
+      <svg class="kit-bauble" viewBox="0 0 54 64" aria-hidden="true"><rect x="23" y="0" width="8" height="6" fill="#b08d57"/><rect x="20" y="5" width="14" height="5" rx="1" fill="#b08d57"/><circle cx="27" cy="38" r="22" fill="#7d2b33"/><circle cx="27" cy="38" r="22" fill="none" stroke="#b08d57" stroke-width="1"/><path d="M14 30 Q27 24 40 30" stroke="#d9c7a3" stroke-width="1.2" fill="none" opacity=".8"/><ellipse cx="19" cy="30" rx="3.5" ry="7" fill="#fffdf8" opacity=".2" transform="rotate(20 19 30)"/></svg>
       <button type="button" class="ghost site-edit-btn" id="site-edit-open">Edit details</button>
-      <svg class="sleigh" viewBox="0 0 330 70" aria-hidden="true"><g fill="#f3dfae" stroke="#f3dfae" stroke-linecap="round"><g transform="translate(255 0)"><ellipse cx="28" cy="26" rx="16" ry="7"/><path d="M39 23q5-6 8-12l5 2q-3 7-9 13z"/><ellipse cx="51" cy="11" rx="6" ry="3.4" transform="rotate(-12 51 11)"/><path d="M12 23l-5-3" stroke-width="2.4"/><path d="M18 31l-7 10M23 31l-5 11M35 31l8 7M39 30l10 4M48 8l-4-8M46 4l-5-1M50 8l3-8M52 3l4-1" fill="none" stroke-width="2.2"/></g><g transform="translate(195 8)"><ellipse cx="28" cy="26" rx="16" ry="7"/><path d="M39 23q5-6 8-12l5 2q-3 7-9 13z"/><ellipse cx="51" cy="11" rx="6" ry="3.4" transform="rotate(-12 51 11)"/><path d="M12 23l-5-3" stroke-width="2.4"/><path d="M18 31l-9 7M23 31l-8 9M35 31l5 10M39 30l7 9M48 8l-4-8M46 4l-5-1M50 8l3-8M52 3l4-1" fill="none" stroke-width="2.2"/></g><g transform="translate(135 4)"><ellipse cx="28" cy="26" rx="16" ry="7"/><path d="M39 23q5-6 8-12l5 2q-3 7-9 13z"/><ellipse cx="51" cy="11" rx="6" ry="3.4" transform="rotate(-12 51 11)"/><path d="M12 23l-5-3" stroke-width="2.4"/><path d="M18 31l-7 10M23 31l-5 11M35 31l8 7M39 30l10 4M48 8l-4-8M46 4l-5-1M50 8l3-8M52 3l4-1" fill="none" stroke-width="2.2"/></g><path d="M120 32Q150 30 188 36M182 38Q215 34 248 30M242 32Q262 28 300 18" fill="none" stroke-width="1.2" opacity=".8"/><path d="M38 50h58q14 0 18-22l7 0q-3 34-26 34H40q-12 0-10-12z"/><path d="M20 66h86q16 0 20-10" fill="none" stroke-width="3"/><path d="M48 50v16M92 50v16" stroke-width="2.5"/><rect x="44" y="30" width="16" height="16" rx="1" fill="#c9a55c"/><rect x="62" y="24" width="20" height="22" rx="1" fill="#e6c98a"/><rect x="84" y="34" width="12" height="12" rx="1" fill="#c9a55c"/></g><g fill="#fff8e2" class="trail"><circle cx="8" cy="44" r="1.6"/><circle cx="0" cy="52" r="1.2"/><circle cx="14" cy="58" r="1"/></g></svg>
+      <svg class="sleigh" viewBox="0 -8 330 78" aria-hidden="true"><g fill="#a8823f" stroke="#a8823f" stroke-linecap="round"><g transform="translate(255 0)"><ellipse cx="28" cy="26" rx="16" ry="7"/><path d="M39 23q5-6 8-12l5 2q-3 7-9 13z"/><ellipse cx="51" cy="11" rx="6" ry="3.4" transform="rotate(-12 51 11)"/><path d="M12 23l-5-3" stroke-width="2.4"/><path d="M18 31l-7 10M23 31l-5 11M35 31l8 7M39 30l10 4M48 8l-4-8M46 4l-5-1M50 8l3-8M52 3l4-1" fill="none" stroke-width="2.2"/></g><g transform="translate(195 8)"><ellipse cx="28" cy="26" rx="16" ry="7"/><path d="M39 23q5-6 8-12l5 2q-3 7-9 13z"/><ellipse cx="51" cy="11" rx="6" ry="3.4" transform="rotate(-12 51 11)"/><path d="M12 23l-5-3" stroke-width="2.4"/><path d="M18 31l-9 7M23 31l-8 9M35 31l5 10M39 30l7 9M48 8l-4-8M46 4l-5-1M50 8l3-8M52 3l4-1" fill="none" stroke-width="2.2"/></g><g transform="translate(135 4)"><ellipse cx="28" cy="26" rx="16" ry="7"/><path d="M39 23q5-6 8-12l5 2q-3 7-9 13z"/><ellipse cx="51" cy="11" rx="6" ry="3.4" transform="rotate(-12 51 11)"/><path d="M12 23l-5-3" stroke-width="2.4"/><path d="M18 31l-7 10M23 31l-5 11M35 31l8 7M39 30l10 4M48 8l-4-8M46 4l-5-1M50 8l3-8M52 3l4-1" fill="none" stroke-width="2.2"/></g><path d="M120 32Q150 30 188 36M182 38Q215 34 248 30M242 32Q262 28 300 18" fill="none" stroke-width="1.2" opacity=".8"/><path d="M38 50h58q14 0 18-22l7 0q-3 34-26 34H40q-12 0-10-12z"/><path d="M20 66h86q16 0 20-10" fill="none" stroke-width="3"/><path d="M48 50v16M92 50v16" stroke-width="2.5"/><rect x="44" y="30" width="16" height="16" rx="1" fill="#7d2b33"/><rect x="62" y="24" width="20" height="22" rx="1" fill="#2d4a3c"/><rect x="84" y="34" width="12" height="12" rx="1" fill="#7d2b33"/></g><g fill="#c9a55c" class="trail"><circle cx="8" cy="44" r="1.6"/><circle cx="0" cy="52" r="1.2"/><circle cx="14" cy="58" r="1"/></g><g class="santa" stroke-linecap="round"><path d="M93 50q-2-16 8-20q10 2 9 20z" fill="#b0303b" stroke="none"/><path d="M93 44h17" stroke="#2a2020" stroke-width="2.2"/><rect x="99.5" y="42.6" width="4" height="3" fill="#e2c47f" stroke="none"/><path d="M106 35q7-1 13-5" fill="none" stroke="#b0303b" stroke-width="3.4"/><circle cx="119.5" cy="29.8" r="2" fill="#2a2020" stroke="none"/><circle cx="102" cy="24" r="5.2" fill="#f1d2b6" stroke="none"/><path d="M96.6 24.5q0 9 5.6 9.6q5.6-.6 5.6-9.6q-2.6 2.6-5.6 2.4q-3 .2-5.6-2.4z" fill="#fffdf8" stroke="#c9a55c" stroke-width=".8"/><path d="M96 21.6q1-9 9-8.6l3.6 7.6z" fill="#b0303b" stroke="none"/><path d="M95.4 21.8h13.6" stroke="#fffdf8" stroke-width="2.8"/><circle cx="104.8" cy="12.6" r="2.2" fill="#fffdf8" stroke="#c9a55c" stroke-width=".6"/></g></svg>
       <div class="kit-text">
         <div class="kit-kicker">Christmas 2026</div>
         <h1 id="site-title">The Christmas Survival Kit</h1>
@@ -866,8 +943,8 @@
       <a class="kit-tile" data-v="plans" style="--a:twinkleA;--b:twinkleB;--c:twinkleI;--i:1"><svg class="kit-ico" aria-hidden="true"><use href="#i-tree-gold"/></svg><span class="kit-n">Plans &amp; calendar</span><span class="kit-c">What's on in December</span></a>
       <a class="kit-tile" data-v="lunch" style="--a:hopA;--b:hopB;--c:hopI;--i:2"><svg class="kit-ico" aria-hidden="true"><use href="#i-cake"/></svg><span class="kit-n">Christmas lunch</span><span class="kit-c">Who's bringing what</span></a>
       <a class="kit-tile" data-v="concert" style="--a:ringA;--b:ringB;--c:ringI;--i:3"><svg class="kit-ico" aria-hidden="true"><use href="#i-bell-green"/></svg><span class="kit-n">The concert</span><span class="kit-c">Sign up to perform</span></a>
-      <a class="kit-tile" data-v="kids" style="--a:jumpA;--b:jumpB;--c:jumpI;--i:4"><svg class="kit-ico" aria-hidden="true"><use href="#i-present-gold"/></svg><span class="kit-n">For the kids</span><span class="kit-c">Their Christmas ideas</span></a>
-      <a class="kit-tile" data-v="ideas" style="--a:glowA;--b:glowB;--c:glowI;--i:5"><svg class="kit-ico" aria-hidden="true"><use href="#i-bulb-red"/></svg><span class="kit-n">Ideas</span><span class="kit-c">Games, outings, traditions</span></a>
+      <a class="kit-tile" data-v="notes" style="--a:swingbA;--b:swingbB;--c:swingbI;--i:4"><svg class="kit-ico" aria-hidden="true"><use href="#i-note"/></svg><span class="kit-n">Family notes</span><span class="kit-c">Good to know for everyone</span></a>
+      <a class="kit-tile" data-v="ideas" style="--a:glowA;--b:glowB;--c:glowI;--i:5"><svg class="kit-ico" aria-hidden="true"><use href="#i-bulb-red"/></svg><span class="kit-n">Ideas</span><span class="kit-c">For everyone, and the kids</span></a>
       <a class="kit-tile" data-v="music" style="--a:swayA;--b:swayB;--c:swayI;--i:6"><svg class="kit-ico" aria-hidden="true"><use href="#i-holly"/></svg><span class="kit-n">Music</span><span class="kit-c">Our Christmas playlist</span></a>
       <a class="kit-tile" data-v="photos" style="--a:swingbA;--b:swingbB;--c:swingbI;--i:7"><svg class="kit-ico" aria-hidden="true"><use href="#i-stocking-gold"/></svg><span class="kit-n">Photos &amp; videos</span><span class="kit-c">Share the memories</span></a>
     </div>
@@ -957,49 +1034,51 @@
 
   <section class="view" id="v-ideas" data-pane="list">
     <div class="kicker">Around Christmas</div>
-    <p class="lead">Games, outings, traditions or anything else you would like to try. Vote for the ideas you love.</p>
-    <div class="mtoggle"><button data-pane-btn="list">Ideas</button><button data-pane-btn="form">Suggest</button></div>
+    <p class="lead">Games, outings, traditions, or something the kids would love to do. Add yours and vote for your favourites.</p>
+    <div class="mtoggle"><button data-pane-btn="list">Ideas</button><button data-pane-btn="form">Add an idea</button></div>
     <div class="split">
       <div class="pane pane-form">
         <h2 class="pane-h"><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg>Add your idea</h2>
         <div class="card">
           <form id="idea-form">
-            <label>Your name (optional)<input name="by"></label>
-            <label>Your idea<textarea name="text" required placeholder="e.g. a game, an outing or a tradition"></textarea></label>
-            <button type="submit">Suggest</button>
+            <div class="row">
+              <label>Your name (optional)<input name="by"></label>
+              <label>Who is it for?<select name="who"><option value="everyone">Everyone</option><option value="kids">The kids</option></select></label>
+            </div>
+            <label>Your idea<textarea name="text" required placeholder="e.g. a beach walk, a treasure hunt, carols"></textarea></label>
+            <label class="age-field">Age, if a child is suggesting it (optional)<input name="age" type="number" min="0" max="18"></label>
+            <button type="submit">Add the idea</button>
             <div class="msg" id="idea-msg"></div>
           </form>
         </div>
       </div>
       <div class="pane pane-list">
-        <h2 class="pane-h"><svg class="ico" aria-hidden="true"><use href="#i-bulb"/></svg>Ideas and suggestions</h2>
+        <h2 class="pane-h"><svg class="ico" aria-hidden="true"><use href="#i-bulb"/></svg>All ideas</h2>
         <div class="list" id="idea-list"></div>
       </div>
     </div>
   </section>
 
-  <section class="view" id="v-kids" data-pane="list">
-    <div class="kicker">From the little ones</div>
-    <p class="lead">What would you like to do this Christmas? Tell us, and we will try to make it happen.</p>
-    <div class="mtoggle"><button data-pane-btn="list">Ideas</button><button data-pane-btn="form">Send an idea</button></div>
+  <section class="view" id="v-notes" data-pane="list">
+    <div class="kicker">Good to know</div>
+    <p class="lead">Anything the whole family should know: arrival times, lifts, allergies, who is sleeping where. Post it here instead of on WhatsApp.</p>
+    <div class="mtoggle"><button data-pane-btn="list">Notes</button><button data-pane-btn="form">Add a note</button></div>
     <div class="split">
       <div class="pane pane-form">
-        <h2 class="pane-h"><svg class="ico" aria-hidden="true"><use href="#i-stocking"/></svg>Send your idea</h2>
+        <h2 class="pane-h"><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg>Add a note</h2>
         <div class="card">
-          <form id="kid-form">
-            <div class="row">
-              <label>Name (optional)<input name="name"></label>
-              <label>Age<input name="age" type="number" min="0" max="18"></label>
-            </div>
-            <label>My Christmas idea<textarea name="idea" required placeholder="e.g. build a gingerbread house, a treasure hunt"></textarea></label>
-            <button type="submit">Send my idea</button>
-            <div class="msg" id="kid-msg"></div>
+          <form id="note-form">
+            <label>Your name (optional)<input name="by"></label>
+            <label>Your note<textarea name="text" required placeholder="e.g. We land in George at 2pm on the 16th and need a lift"></textarea></label>
+            <label class="check"><input type="checkbox" name="important" value="yes"> Important, keep it at the top</label>
+            <button type="submit">Post the note</button>
+            <div class="msg" id="note-msg"></div>
           </form>
         </div>
       </div>
       <div class="pane pane-list">
-        <h2 class="pane-h"><svg class="ico" aria-hidden="true"><use href="#i-present"/></svg>Ideas for the kids</h2>
-        <div class="list" id="kid-list"></div>
+        <h2 class="pane-h"><svg class="ico" aria-hidden="true"><use href="#i-note"/></svg>Family notes</h2>
+        <div class="list" id="note-list"></div>
       </div>
     </div>
   </section>
@@ -1136,7 +1215,7 @@
 <script>
 (function () {
   var NAME_KEY = 'xmas2026-name';
-  var SECTIONS = ['home', 'day', 'concert', 'lunch', 'ideas', 'kids', 'plans', 'photos', 'music'];
+  var SECTIONS = ['home', 'day', 'concert', 'lunch', 'ideas', 'notes', 'plans', 'photos', 'music'];
 
   function $(sel) { return document.querySelector(sel); }
   function esc(s) {
@@ -1463,7 +1542,9 @@
     plansStarted = true;
     try {
       db.collection('plans').onSnapshot(function (snap) {
-        plansRows = docsFrom(snap).filter(function (r) { return r.id !== SITE_ID; });
+        allPlanRows = docsFrom(snap);
+        plansRows = allPlanRows.filter(function (r) { return r.id !== SITE_ID && r.kind !== 'note'; });
+        renderNotes(allPlanRows.filter(function (r) { return r.kind === 'note'; }));
         renderPlans();
       });
     } catch (e) { plansStarted = false; }
@@ -1578,8 +1659,8 @@
   function subscribeAll() {
     watch('concert', 'concert', renderConcert);
     watch('lunch', 'food', renderFood);
-    watch('ideas', 'ideas', renderIdeas);
-    watch('kids', 'kids', renderKids);
+    watch('ideas', 'ideas', function (rows, off) { renderAllIdeas(off); });
+    watch('kids', 'kids', function (rows, off) { renderAllIdeas(off); });
     watch('photos', 'photos', renderPhotos);
     watch('music', 'music', renderMusic);
   }
@@ -1590,8 +1671,9 @@
   var EDITABLE = {
     concert: { form: 'concert-form', fields: ['performer', 'song', 'instruments', 'others', 'duration'], nameField: 'performer', label: 'song' },
     food: { form: 'food-form', fields: ['by', 'course', 'dish', 'note'], nameField: 'by', label: 'dish' },
-    ideas: { form: 'idea-form', fields: ['by', 'text'], nameField: 'by', label: 'text' },
-    kids: { form: 'kid-form', fields: ['name', 'age', 'idea'], nameField: 'name', label: 'idea' },
+    ideas: { form: 'idea-form', fields: ['by', 'who', 'age', 'text'], nameField: 'by', label: 'text' },
+    kids: { form: 'idea-form', fields: ['name', 'who', 'age', 'idea'], map: { name: 'by', idea: 'text' }, nameField: 'by', label: 'idea' },
+    plans: { form: 'note-form', fields: ['by', 'text', 'important'], nameField: 'by', label: 'text' },
     music: { form: 'music-form', fields: ['by', 'song', 'artist'], nameField: 'by', label: 'song' },
     photos: { form: 'photo-form', fields: ['by', 'caption'], nameField: 'by', label: 'caption' }
   };
@@ -1701,6 +1783,42 @@
         editRemoveButtons('ideas', r.id, '<button class="ghost" data-like="ideas" data-id="' + esc(r.id) + '">♡ ' + (r.likes || []).length + '</button>') + '</div>';
     }).join('') : emptyHtml('No ideas yet. Be the first.');
   }
+
+  function renderAllIdeas(offline) {
+    var el = document.getElementById('idea-list');
+    if (!el) return;
+    if (offline) { el.innerHTML = offlineHtml(); return; }
+    var rows = (rowsByColl.ideas || []).map(function (r) { return { coll: 'ideas', r: r, text: r.text, by: r.by, age: r.age, who: r.who || 'everyone' }; })
+      .concat((rowsByColl.kids || []).map(function (r) { return { coll: 'kids', r: r, text: r.idea, by: r.name, age: r.age, who: r.who || 'kids' }; }));
+    rows.sort(function (a, b) { return (b.r.likes || []).length - (a.r.likes || []).length || (a.r.at || 0) - (b.r.at || 0); });
+    el.innerHTML = rows.length ? rows.map(function (x) {
+      var from = x.by ? 'From ' + x.by + (x.age ? ', age ' + x.age : '') : (x.age ? 'Age ' + x.age : '');
+      return '<div class="item"><div style="flex:1;min-width:0">' +
+        '<span class="tag' + (x.who === 'kids' ? ' tag-red' : '') + '">' + (x.who === 'kids' ? 'For the kids' : 'For everyone') + '</span>' +
+        '<div class="t" style="margin-top:4px">' + esc(x.text) + '</div>' +
+        (from ? '<div class="m">' + esc(from) + '</div>' : '') + '</div>' +
+        editRemoveButtons(x.coll, x.r.id, '<button class="ghost" data-like="' + x.coll + '" data-id="' + esc(x.r.id) + '">♡ ' + (x.r.likes || []).length + '</button>') + '</div>';
+    }).join('') : emptyHtml('No ideas yet. Be the first.');
+  }
+  function fmtPosted(ms) {
+    if (!ms) return '';
+    try { return new Date(ms).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }); } catch (e) { return ''; }
+  }
+  function renderNotes(rows) {
+    var el = document.getElementById('note-list');
+    if (!el) return;
+    rowsByColl.plans = allPlanRows;
+    rows = rows.slice().sort(function (a, b) { return (b.important ? 1 : 0) - (a.important ? 1 : 0) || (b.at || 0) - (a.at || 0); });
+    el.innerHTML = rows.length ? rows.map(function (r) {
+      var meta = [r.by ? 'From ' + r.by : '', fmtPosted(r.at)].filter(Boolean).join(' · ');
+      return '<div class="item' + (r.important ? ' note-important' : '') + '"><div style="flex:1;min-width:0">' +
+        (r.important ? '<span class="tag tag-red">Important</span>' : '') +
+        '<div class="t note-text"' + (r.important ? ' style="margin-top:4px"' : '') + '>' + esc(r.text) + '</div>' +
+        (meta ? '<div class="m">' + esc(meta) + '</div>' : '') + '</div>' + editRemoveButtons('plans', r.id) + '</div>';
+    }).join('') : emptyHtml('No notes yet. Add the first one.');
+    markEditing();
+  }
+  var allPlanRows = [];
 
   function renderKids(rows, offline) {
     var el = document.getElementById('kid-list');
@@ -1966,8 +2084,7 @@
   function openSection(name) {
     if (name === 'concert') watch('concert', 'concert', renderConcert);
     if (name === 'lunch') watch('lunch', 'food', renderFood);
-    if (name === 'ideas') watch('ideas', 'ideas', renderIdeas);
-    if (name === 'kids') watch('kids', 'kids', renderKids);
+    if (name === 'ideas') { watch('ideas', 'ideas', function (r, off) { renderAllIdeas(off); }); watch('kids', 'kids', function (r, off) { renderAllIdeas(off); }); }
     if (name === 'photos') watch('photos', 'photos', renderPhotos);
     if (name === 'music') watch('music', 'music', renderMusic);
     if (name === 'plans') { renderPlans(); }
@@ -1990,7 +2107,8 @@
           var fd = new FormData(form);
           if (editColl) {
             var changes = {};
-            EDITABLE[editColl].fields.forEach(function (k) { changes[k] = fd.get(k) || ''; });
+            var ecfg = EDITABLE[editColl];
+            ecfg.fields.forEach(function (k) { changes[k] = fd.get((ecfg.map && ecfg.map[k]) || k) || ''; });
             var docId = editingDocs[editColl];
             return updateDoc(editColl, docId, changes).then(function () {
               delete editingDocs[editColl];
@@ -2033,14 +2151,15 @@
 
   bindForm('idea-form', function (fd) {
     rememberName(fd.get('by'));
-    return saveNew('ideas', { by: fd.get('by'), text: fd.get('text'), likes: [], at: Date.now() })
+    return saveNew('ideas', { by: fd.get('by'), who: fd.get('who') || 'everyone', age: fd.get('age') || '', text: fd.get('text'), likes: [], at: Date.now() })
       .then(function () { return 'Thanks for the idea.'; });
   }, 'by', 'idea-msg');
 
-  bindForm('kid-form', function (fd) {
-    return saveNew('kids', { name: fd.get('name'), age: fd.get('age'), idea: fd.get('idea'), at: Date.now() })
-      .then(function () { return 'Brilliant idea. It has been added.'; });
-  }, 'name', 'kid-msg');
+  bindForm('note-form', function (fd) {
+    rememberName(fd.get('by'));
+    return saveDoc('plans', 'note-' + newId(), { kind: 'note', by: fd.get('by'), text: fd.get('text'), important: fd.get('important') ? 'yes' : '', at: Date.now() })
+      .then(function () { return 'Note posted.'; });
+  }, 'by', 'note-msg');
 
   bindForm('music-form', function (fd) {
     rememberName(fd.get('by'));
@@ -2434,7 +2553,13 @@
       var editForm = cfg && document.getElementById(cfg.form);
       if (!editRow || !editForm) return;
       clearEditing();
-      cfg.fields.forEach(function (k) { if (editForm.elements[k]) editForm.elements[k].value = editRow[k] == null ? '' : editRow[k]; });
+      cfg.fields.forEach(function (k) {
+        var el = editForm.elements[(cfg.map && cfg.map[k]) || k];
+        if (!el) return;
+        var v = editRow[k];
+        if (k === 'who' && !v) v = editColl === 'kids' ? 'kids' : 'everyone';
+        if (el.type === 'checkbox') el.checked = !!v && v !== 'no'; else el.value = v == null ? '' : v;
+      });
       editingDocs[editColl] = editRow.id;
       if (editColl === 'photos') {
         var photoInput = editForm.querySelector('input[type="file"]');
