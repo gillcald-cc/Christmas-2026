@@ -890,6 +890,42 @@
   body #v-home .snow::after{opacity:.9 !important;
     background-image:radial-gradient(circle at 40px 60px,#c9a55c 2px,transparent 2.6px),radial-gradient(circle at 150px 15px,#b08d57 2.6px,transparent 3.2px),radial-gradient(circle at 210px 95px,#d9b96f 1.8px,transparent 2.4px),radial-gradient(circle at 95px 130px,#c9a55c 2.4px,transparent 3px) !important;
     background-size:240px 150px !important}
+  .comments{margin-top:8px;display:grid;gap:6px}
+  .comment{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;background:#f3ecdf;border-left:3px solid var(--gold);padding:6px 32px 6px 10px;position:relative;font-size:17px}
+  .comment .c-text{color:var(--ink)}
+  .comment .c-meta{font-size:14px;color:#4e473e}
+  .comment .c-del{position:absolute;top:4px;right:4px;width:24px;height:24px;padding:0;background:transparent;color:#7a6f63;font-size:18px;line-height:1;letter-spacing:0;border:0}
+  .comment .c-del:hover{color:var(--red)}
+  .c-form{display:flex;gap:8px;margin-top:2px}
+  .c-form input{flex:1 1 auto;font-size:17px !important;padding:6px 10px !important}
+  .c-form button{flex:0 0 auto;width:auto;font-size:12px;padding:6px 12px}
+  /* celebration pop-up */
+  #celebrate{display:none;position:fixed;inset:0;z-index:80;align-items:center;justify-content:center;pointer-events:none}
+  #celebrate.on{display:flex}
+  #celebrate .cel-card{pointer-events:auto;cursor:pointer;position:relative;width:min(400px,86vw);text-align:center;padding:16px 20px 22px;background:#fffdf8;border:3px solid var(--red);border-radius:4px;
+    box-shadow:inset 0 0 0 5px #fffdf8,inset 0 0 0 7px #c9a55c,0 24px 60px rgba(20,30,25,.35);animation:celIn .55s cubic-bezier(.3,1.6,.5,1) both}
+  #celebrate.out .cel-card{animation:celOut .45s ease-in both}
+  @keyframes celIn{0%{transform:scale(.3) rotate(-8deg);opacity:0}70%{transform:scale(1.06) rotate(2deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+  @keyframes celOut{to{transform:translateY(-40px) scale(.6) rotate(6deg);opacity:0}}
+  .cel-sky{position:relative;height:70px;overflow:hidden;margin:0 -20px}
+  .cel-sleigh{position:absolute;top:6px;left:0;width:220px;height:56px;animation:celFly 1.5s cubic-bezier(.45,.05,.55,.95) .25s both}
+  @keyframes celFly{0%{transform:translate(-240px,28px) rotate(-10deg)}45%{transform:translate(90px,-4px) rotate(4deg)}55%{transform:translate(110px,0) rotate(-4deg)}100%{transform:translate(520px,-30px) rotate(-8deg)}}
+  .cel-big{font-family:var(--serif);font-size:44px;line-height:1.05;color:var(--red);font-weight:600 !important;animation:celWobble 1s ease-in-out .5s both}
+  @keyframes celWobble{0%{transform:scale(.6);opacity:0}40%{transform:scale(1.15) rotate(-3deg);opacity:1}60%{transform:scale(.97) rotate(2deg)}80%{transform:scale(1.03) rotate(-1deg)}100%{transform:scale(1)}}
+  .cel-small{margin-top:6px;font-size:21px;color:var(--forest)}
+  .cel-confetti{position:absolute;left:50%;top:50%;width:0;height:0}
+  .cel-confetti i{position:absolute;left:-5px;top:-5px;width:10px;height:14px;border-radius:2px;opacity:0;animation:confetti 1.6s cubic-bezier(.2,.7,.4,1) both}
+  .cel-confetti i:nth-child(3n){width:8px;height:8px;border-radius:50%}
+  @keyframes confetti{0%{transform:translate(0,0) rotate(0) scale(.4);opacity:1}55%{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1);opacity:1}100%{transform:translate(calc(var(--x) * 1.1),calc(var(--y) + 160px)) rotate(calc(var(--r) * 2));opacity:0}}
+  @media (prefers-reduced-motion:reduce){ #celebrate *{animation:none !important} .cel-sleigh,.cel-confetti{display:none} }
+  /* more breathing room under the top bar */
+  @media (min-width:761px){ body section.view.on{padding-top:18px} body section.view.on#v-home{padding-top:12px} }
+  @media (min-width:761px) and (max-height:700px){ body section.view.on{padding-top:12px} body section.view.on#v-home{padding-top:8px} }
+  @media (min-width:761px) and (max-height:600px){ body section.view.on{padding-top:6px} body section.view.on#v-home{padding-top:4px} }
+  @media (max-width:760px){ body section.view.on{padding-top:12px} }
+  /* tiles: one even colour */
+  .kit-tile,.kit-tile:hover{background:#fffdf8 !important}
+  @media (min-width:1600px) and (min-height:761px) and (max-height:880px){ .kit-n{font-size:clamp(24px,1.7vw,30px) !important} .kit-c{font-size:17px} .kit-ico{width:50px;height:50px} }
 </style>
 </head>
 <body>
@@ -1367,6 +1403,45 @@
       setMsg('site-msg', (err && err.message) || 'Could not save. Please try again.', false);
     }).then(function () { if (btn) btn.disabled = false; });
   }, true);
+
+  /* ---------- A little celebration after adding something ---------- */
+  var CELEBRATE = {
+    'add-form': ['Ho ho ho!', "It's on the calendar."],
+    'food-form': ['Yum!', "It's on the table."],
+    'concert-form': ['Bravo!', "You're on the running order."],
+    'idea-form': ['Brilliant!', 'Your idea has been added.'],
+    'music-form': ["Let's dance!", 'Your song has been suggested.'],
+    'photo-form': ['Lovely!', 'Your photos are in.'],
+    'note-form': ['Noted!', 'The whole family can see it now.'],
+    'comment': ['Thanks!', 'Your comment is in.']
+  };
+  var celTimer = null;
+  function hideCelebrate() {
+    var o = document.getElementById('celebrate');
+    if (!o || !o.classList.contains('on')) return;
+    o.classList.add('out');
+    setTimeout(function () { o.classList.remove('on', 'out'); o.innerHTML = ''; }, 450);
+  }
+  function celebrate(kind) {
+    var m = CELEBRATE[kind] || ['Done!', 'It has been added.'];
+    var o = document.getElementById('celebrate');
+    if (!o) { o = document.createElement('div'); o.id = 'celebrate'; o.setAttribute('role', 'status'); document.body.appendChild(o); }
+    var sl = document.querySelector('.kit-hero .sleigh');
+    var sleighHtml = sl ? sl.outerHTML.replace('class="sleigh"', 'class="cel-sleigh"') : '';
+    var bits = '', cols = ['#7d2b33', '#2d4a3c', '#c9a55c', '#b0303b', '#d9b96f'];
+    for (var i = 0; i < 26; i++) {
+      var ang = (i / 26) * Math.PI * 2, dist = 120 + Math.random() * 120;
+      bits += '<i style="--x:' + Math.round(Math.cos(ang) * dist) + 'px;--y:' + Math.round(Math.sin(ang) * dist * .7 - 40) + 'px;--r:' + Math.round(Math.random() * 720 - 360) + 'deg;background:' + cols[i % cols.length] + ';animation-delay:' + (0.15 + Math.random() * 0.15).toFixed(2) + 's"></i>';
+    }
+    o.classList.remove('on', 'out');
+    o.innerHTML = '<div class="cel-confetti">' + bits + '</div><div class="cel-card"><div class="cel-sky">' + sleighHtml + '</div>' +
+      '<div class="cel-big">' + esc(m[0]) + '</div><div class="cel-small">' + esc(m[1]) + '</div></div>';
+    void o.offsetWidth;
+    o.classList.add('on');
+    clearTimeout(celTimer);
+    celTimer = setTimeout(hideCelebrate, 2900);
+  }
+  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('#celebrate')) hideCelebrate(); });
 
   /* ---------- Countdown ---------- */
   function tick() {
@@ -1846,16 +1921,60 @@
     if (!el) return;
     rowsByColl.plans = allPlanRows;
     rows = rows.slice().sort(function (a, b) { return (b.important ? 1 : 0) - (a.important ? 1 : 0) || (b.at || 0) - (a.at || 0); });
+    /* keep anything half-typed in a comment box when the list refreshes */
+    var typed = {}, focusId = null;
+    Array.prototype.forEach.call(el.querySelectorAll('form[data-comment-for]'), function (f) {
+      if (f.elements.c.value) typed[f.getAttribute('data-comment-for')] = f.elements.c.value;
+      if (document.activeElement === f.elements.c) focusId = f.getAttribute('data-comment-for');
+    });
     el.innerHTML = rows.length ? rows.map(function (r) {
       var meta = [r.by ? 'From ' + r.by : '', fmtPosted(r.at)].filter(Boolean).join(' · ');
       return '<div class="item' + (r.important ? ' note-important' : '') + '"><div style="flex:1;min-width:0">' +
         (r.important ? '<span class="tag tag-red">Important</span>' : '') +
         '<div class="t note-text"' + (r.important ? ' style="margin-top:4px"' : '') + '>' + esc(r.text) + '</div>' +
-        (meta ? '<div class="m">' + esc(meta) + '</div>' : '') + '</div>' + editRemoveButtons('plans', r.id) + '</div>';
+        (meta ? '<div class="m">' + esc(meta) + '</div>' : '') + commentsHtml(r) + '</div>' + editRemoveButtons('plans', r.id) + '</div>';
     }).join('') : emptyHtml('No notes yet. Add the first one.');
+    Object.keys(typed).forEach(function (id) {
+      var f = el.querySelector('form[data-comment-for="' + id + '"]');
+      if (f) f.elements.c.value = typed[id];
+    });
+    if (focusId) {
+      var ff = el.querySelector('form[data-comment-for="' + focusId + '"]');
+      if (ff) { ff.elements.c.focus(); var v = ff.elements.c.value; ff.elements.c.setSelectionRange(v.length, v.length); }
+    }
     markEditing();
   }
   var allPlanRows = [];
+  function commentsHtml(r) {
+    var list = Array.isArray(r.comments) ? r.comments : [];
+    return '<div class="comments">' + list.map(function (c, i) {
+      return '<div class="comment"><span class="c-text">' + esc(c.text) + '</span>' +
+        '<span class="c-meta">' + esc([c.by || 'Someone', fmtPosted(c.at)].filter(Boolean).join(' · ')) + '</span>' +
+        '<button type="button" class="c-del" data-del-comment="' + esc(r.id) + '" data-i="' + i + '" data-at="' + esc(c.at || '') + '" aria-label="Remove comment">×</button></div>';
+    }).join('') +
+      '<form class="c-form" data-comment-for="' + esc(r.id) + '"><input name="c" placeholder="Write a comment" autocomplete="off" required>' +
+      '<button type="submit" class="ghost">Comment</button></form></div>';
+  }
+  /* comments: read the latest copy, change it, save it back */
+  function changeComments(noteId, fn) {
+    return getDoc('plans', noteId).then(function (data) {
+      var list = Array.isArray(data.comments) ? data.comments.slice() : [];
+      return updateDoc('plans', noteId, { comments: fn(list) });
+    });
+  }
+  document.addEventListener('submit', function (e) {
+    var f = e.target;
+    if (!f || !f.getAttribute || !f.hasAttribute('data-comment-for')) return;
+    e.preventDefault();
+    var text = (f.elements.c.value || '').trim();
+    if (!text) return;
+    var who = savedName() || '';
+    var btn = f.querySelector('button'); if (btn) btn.disabled = true;
+    changeComments(f.getAttribute('data-comment-for'), function (list) { list.push({ by: who, text: text, at: Date.now() }); return list; })
+      .then(function () { f.elements.c.value = ''; if (typeof celebrate === 'function') celebrate('comment'); },
+            function (err) { toast((err && err.message) || 'Could not add the comment.'); })
+      .then(function () { if (btn) btn.disabled = false; });
+  }, true);
 
   function renderKids(rows, offline) {
     var el = document.getElementById('kid-list');
@@ -2162,6 +2281,7 @@
           return handler(fd);
         })
         .then(function (text) {
+          if (!editColl && typeof celebrate === 'function' && !/^Changes saved/.test(text || '')) celebrate(id);
           setMsg(msgId, text, true);
           form.reset();
           if (nameInput) nameInput.value = savedName();
@@ -2262,6 +2382,7 @@
     renderPlans();
     if (!db) { toast('Shared calendar is not connected yet, so this is only on this screen.'); return; }
     var data = { title: item.title, date: item.date, time: item.time, location: item.location, by: item.by, rsvp: item.rsvp, joiners: [], at: item.at };
+    celebrate('add-form');
     saveDoc('plans', id, data).catch(function (err) {
       toast('Could not save to the shared calendar: ' + (err && err.message ? err.message : 'unknown error'));
     });
@@ -2617,6 +2738,17 @@
 
     if (!db) return;
 
+    if (btn.hasAttribute('data-del-comment')) {
+      var cAt = btn.getAttribute('data-at'), cI = +btn.getAttribute('data-i');
+      changeComments(btn.getAttribute('data-del-comment'), function (list) {
+        var k = -1;
+        list.forEach(function (c, j) { if (k < 0 && String(c.at || '') === cAt) k = j; });
+        if (k < 0) k = cI;
+        list.splice(k, 1);
+        return list;
+      }).catch(function (err) { toast((err && err.message) || 'Could not remove the comment.'); });
+      return;
+    }
     if (btn.hasAttribute('data-remove')) {
       var remColl = btn.getAttribute('data-remove');
       var remId = btn.getAttribute('data-id');
