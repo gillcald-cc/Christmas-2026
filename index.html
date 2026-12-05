@@ -206,7 +206,7 @@
   .home-info .card > p,.home-info .card > h3{padding-right:70px}
   @media (max-width:760px){ .card-deco{width:34px;height:34px;right:12px;top:16px;transform:none} .home-info .card .kicker{padding-right:44px} #prev-before,.bring{padding-right:44px} }
   h2.pane-h{margin:0 0 6px}
-  .pane-h + .list{margin-top:0}
+  .pane-h + .list,.pane-k + .list{margin-top:0}
   .chosen{margin:-2px 0 2px}
   .chosen-head{font-size:14px;color:var(--forest);margin-bottom:3px}
   .chosen-row{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--muted);padding:1px 0;border-left:2px solid var(--gold);padding-left:6px}
@@ -643,12 +643,13 @@
   </section>
 
   <section class="view" id="v-concert" data-pane="list">
-    <div class="kicker">The Christmas Concert</div>
+    <h2><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg>The Christmas Concert</h2>
+    <div class="rule"></div>
     <p class="lead">Tell us your song, the instruments you need and who is playing with you, so the stage can be set in time.</p>
     <div class="mtoggle"><button data-pane-btn="list">Running order</button><button data-pane-btn="form">Sign up</button></div>
     <div class="split">
       <div class="pane pane-form">
-        <h2 class="pane-h"><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg>Sign up to perform</h2>
+        <div class="kicker pane-k">Sign up to perform</div>
         <div class="card">
           <form id="concert-form">
             <label>Your name (optional)<input name="performer"></label>
@@ -662,7 +663,7 @@
         </div>
       </div>
       <div class="pane pane-list">
-        <h2 class="pane-h"><svg class="ico" aria-hidden="true"><use href="#i-notes"/></svg>Running order</h2>
+        <div class="kicker pane-k">Running order</div>
         <div class="list" id="concert-list"></div>
       </div>
     </div>
