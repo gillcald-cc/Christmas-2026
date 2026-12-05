@@ -642,7 +642,6 @@
   .day-card{border-top:3px solid var(--red)}
   .day-card h3{font-size:28px;margin:4px 0 6px;color:var(--forest)}
   .day-card p{font-size:20px;margin:0 0 10px}
-  .day-card p.day-arrive{display:inline-block;font-size:19px;letter-spacing:.04em;color:#fff;background:var(--red);padding:3px 12px;border-radius:2px;margin:0 0 10px}
   .day-card .bring li{font-size:20px}
   .day-edit{margin-top:14px;font-size:12px;padding:6px 12px;width:auto}
   /* phone */
@@ -904,55 +903,6 @@
   .c-form{display:flex;gap:8px;margin-top:2px}
   .c-form input{flex:1 1 auto;font-size:17px !important;padding:6px 10px !important}
   .c-form button{flex:0 0 auto;width:auto;font-size:12px;padding:6px 12px}
-
-  /* ===== Family Notes: a cork notice board with pinned memos ===== */
-  #note-list{
-    display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:26px 20px;align-items:start;align-content:start;
-    padding:30px 22px 26px;margin-top:0;min-height:320px;border-radius:4px;
-    background-color:#c69a63;
-    background-image:
-      radial-gradient(circle at 12px 18px,rgba(92,58,24,.35) 1.2px,transparent 1.8px),
-      radial-gradient(circle at 37px 6px,rgba(255,236,200,.35) 1px,transparent 1.6px),
-      radial-gradient(circle at 26px 33px,rgba(92,58,24,.28) 1.6px,transparent 2.2px),
-      radial-gradient(circle at 5px 41px,rgba(255,236,200,.28) 1.2px,transparent 1.8px),
-      radial-gradient(circle at 44px 26px,rgba(120,78,36,.3) .9px,transparent 1.5px),
-      radial-gradient(ellipse at 30% 20%,rgba(255,230,190,.25),transparent 60%),
-      radial-gradient(ellipse at 80% 85%,rgba(90,55,20,.22),transparent 55%);
-    background-size:47px 47px,47px 47px,47px 47px,47px 47px,47px 47px,100% 100%,100% 100%;
-    border:12px solid #7a5230;
-    box-shadow:inset 0 0 0 2px #5e3d22,inset 0 3px 14px rgba(60,35,12,.45),0 3px 10px rgba(60,35,12,.25);
-    overflow:visible}
-  #v-notes .pane-list{overflow:auto}
-  #note-list .empty{grid-column:1/-1;justify-self:center;background:#fffdf3;color:#5b5147;font-style:italic;padding:14px 22px;transform:rotate(-1.5deg);box-shadow:0 4px 8px rgba(40,22,6,.3)}
-  #note-list .item.memo{position:relative;border:0 !important;border-radius:1px;padding:26px 16px 12px !important;
-    box-shadow:0 1px 1px rgba(0,0,0,.08),0 6px 12px rgba(40,22,6,.32);transition:transform .2s}
-  #note-list .item.memo:hover,#note-list .item.memo:focus-within,#note-list .item.memo.editing{transform:rotate(0) scale(1.02);z-index:2}
-  /* paper colours */
-  #note-list .memo-c0{background:#fffdf3 !important}
-  #note-list .memo-c1{background:#fff6c4 !important}
-  #note-list .memo-c2{background:#e4f1e3 !important}
-  #note-list .memo-c3{background:#fbe6e3 !important}
-  /* a slight tilt, different for each memo */
-  #note-list .memo-t0{transform:rotate(-2deg)}
-  #note-list .memo-t1{transform:rotate(1.5deg)}
-  #note-list .memo-t2{transform:rotate(-.8deg)}
-  #note-list .memo-t3{transform:rotate(2.2deg)}
-  #note-list .memo-t4{transform:rotate(.6deg)}
-  /* the push pin */
-  #note-list .item.memo::before{content:"";position:absolute;top:-8px;left:50%;width:20px;height:20px;margin-left:-10px;border-radius:50%;
-    background:radial-gradient(circle at 35% 30%,#f2d48a 0 2px,#c9a55c 3px,#8d6a2c 10px);box-shadow:1px 3px 3px rgba(30,15,5,.45);z-index:1}
-  #note-list .item.memo.note-important::before{background:radial-gradient(circle at 35% 30%,#ffb3b3 0 2px,#b33a44 3px,#6b1f27 10px)}
-  #note-list .item.memo.note-important{box-shadow:0 0 0 2px var(--red),0 6px 12px rgba(40,22,6,.32)}
-  #note-list .memo .t{font-size:21px;line-height:1.3;color:var(--ink)}
-  #note-list .memo .m{color:#5b5147}
-  #note-list .memo .comment{background:rgba(255,255,255,.55)}
-  #note-list .memo .c-form input{background:rgba(255,255,255,.85)}
-  #note-list .memo .row-btns{border-top:1px dashed rgba(90,70,50,.3);padding-top:8px}
-  @media (max-width:760px){
-    #note-list{grid-template-columns:1fr;padding:24px 14px 20px;border-width:9px;gap:24px;min-height:200px}
-    #note-list .memo .t{font-size:20px}
-  }
-  @media (prefers-reduced-motion:reduce){ #note-list .item.memo{transition:none} }
   /* celebration pop-up */
   #celebrate{display:none;position:fixed;inset:0;z-index:80;align-items:center;justify-content:center;pointer-events:none}
   #celebrate.on{display:flex}
@@ -1117,11 +1067,58 @@
   html[data-bg] .card, html[data-bg] .item, html[data-bg] .kit-tile, html[data-bg] .kit-tile:hover, html[data-bg] .day-card{background:#ffffff !important}
   html[data-bg] body #v-home .kit-hero{background:#ffffff !important}
   html[data-bg="white"] .card, html[data-bg="white"] .item, html[data-bg="white"] .kit-tile{border-color:#e4ddd0 !important;box-shadow:0 2px 8px rgba(31,58,46,.07)}
-  /* the pets sit just left of the countdown, a little bigger (position set by placeDogs) */
+  /* ===== Notice board: sticky notes pinned to a cork board ===== */
+  #note-list{display:grid !important;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:26px 20px;align-items:start;align-content:start;padding:30px 22px 26px;min-height:240px;
+    background-color:#c49a6c;
+    background-image:radial-gradient(circle at 20% 30%,rgba(90,55,25,.35) 1px,transparent 1.6px),radial-gradient(circle at 70% 60%,rgba(90,55,25,.3) 1.2px,transparent 1.8px),radial-gradient(circle at 40% 80%,rgba(255,240,210,.25) 1px,transparent 1.6px),radial-gradient(circle at 85% 15%,rgba(90,55,25,.25) .8px,transparent 1.4px),linear-gradient(135deg,#caa173,#b98b5c);
+    background-size:9px 9px,13px 13px,11px 11px,7px 7px,100% 100%;
+    border:12px solid #7a4f2e;border-image:linear-gradient(135deg,#8a5a34,#5e3b20 50%,#8a5a34) 1;
+    box-shadow:inset 0 0 18px rgba(60,35,15,.45),0 6px 16px rgba(31,58,46,.18);position:relative}
+  #note-list::before{content:"";position:absolute;top:-22px;right:-18px;width:64px;height:64px;background:url(img/holly.png) center/contain no-repeat;z-index:3;transform:rotate(18deg)}
+  #note-list .item.sticky{position:relative;display:flex;flex-direction:column;gap:6px;border:0 !important;border-radius:2px;padding:24px 16px 14px;min-height:170px;
+    transform:rotate(var(--tilt,0deg));box-shadow:0 10px 14px -6px rgba(40,25,10,.45),0 2px 3px rgba(40,25,10,.25);transition:transform .2s ease,box-shadow .2s ease}
+  #note-list .item.sticky:hover{transform:rotate(0deg) scale(1.02);box-shadow:0 16px 22px -8px rgba(40,25,10,.5);z-index:2}
+  html #note-list .item.sticky.c0{background:linear-gradient(180deg,#fff6c9,#fdeeb0) !important}
+  html #note-list .item.sticky.c1{background:linear-gradient(180deg,#e6f1df,#d4e7cb) !important}
+  html #note-list .item.sticky.c2{background:linear-gradient(180deg,#fde4e1,#f8d2cd) !important}
+  html #note-list .item.sticky.c3{background:linear-gradient(180deg,#fffdf8,#f4ecdc) !important}
+  html #note-list .item.sticky.imp{background:linear-gradient(180deg,#b33a45,#9b2c37) !important;color:#fff}
+  #note-list .sticky.imp .t,#note-list .sticky.imp .m,#note-list .sticky.imp .c-meta{color:#fff !important}
+  #note-list .sticky.imp .tag-red{background:#fff !important;color:var(--red) !important}
+  #note-list .sticky.imp .ghost{color:#fff !important;border-color:#fff !important}
+  /* the pin */
+  #note-list .sticky::before{content:"";position:absolute;top:-8px;left:50%;width:20px;height:20px;margin-left:-10px;border-radius:50%;
+    box-shadow:0 3px 4px rgba(0,0,0,.35);background:radial-gradient(circle at 35% 30%,#fff 0 2px,#d8434f 3px,#8f1f29 100%)}
+  #note-list .sticky.p1::before{background:radial-gradient(circle at 35% 30%,#fff 0 2px,#3f7a55 3px,#1f3a2e 100%)}
+  #note-list .sticky.p2::before{background:radial-gradient(circle at 35% 30%,#fff 0 2px,#e3c06a 3px,#a8823f 100%)}
+  #note-list .sticky.imp::before{background:radial-gradient(circle at 35% 30%,#fff 0 2px,#e3c06a 3px,#a8823f 100%)}
+  #note-list .sticky .t{font-size:20px;line-height:1.3;color:#2a2520 !important}
+  #note-list .sticky .m{font-size:14px;color:#4e473e}
+  #note-list .sticky .comment{background:rgba(255,255,255,.55);border-left-color:rgba(122,79,46,.5);font-size:15px}
+  #note-list .sticky .c-form input{background:rgba(255,255,255,.85);font-size:15px !important}
+  #note-list .sticky .row-btns{margin-top:4px}
+  #note-list .sticky .row-btns .ghost{background:rgba(255,255,255,.5)}
+  #note-list .board-empty{grid-column:1/-1;align-self:center;justify-self:center;background:#fff6c9;padding:22px 26px;font-size:19px;transform:rotate(-1.5deg);box-shadow:0 10px 14px -6px rgba(40,25,10,.45);position:relative}
+  #note-list .board-empty::before{content:"";position:absolute;top:-8px;left:50%;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 2px,#d8434f 3px,#8f1f29 100%);box-shadow:0 3px 4px rgba(0,0,0,.35)}
+  #v-notes .pane-list{overflow:auto;padding:12px 14px 8px 2px}
+  @media (max-width:760px){ #note-list{grid-template-columns:1fr;padding:26px 16px 22px;border-width:9px} #note-list::before{width:50px;height:50px;top:-16px;right:-10px} }
+  @media (prefers-reduced-motion:reduce){ #note-list .item.sticky{transition:none} }
+  .day-card p.day-arrive{display:inline-block;font-size:19px;letter-spacing:.04em;color:#fff;background:var(--red);padding:3px 12px;border-radius:2px;margin:0 0 10px}
+  .day-card{grid-template-columns:1fr !important}
+  .day-card .day-intro{font-size:19px;margin:2px 0 6px;color:#2f2a25}
+  .day-card .to-lunch{display:inline-block;margin-top:12px;cursor:pointer}
   .dogs-wrap{width:min(19vw,280px) !important}
   @media (min-width:761px) and (max-height:700px){ .dogs-wrap{width:min(17vw,240px) !important} }
   @media (min-width:761px) and (max-height:620px){ .dogs-wrap{width:min(14vw,200px) !important} }
   @media (max-width:760px){ .dogs-wrap{width:220px !important} body #v-home .kit-hero{padding-bottom:118px !important} }
+  /* golden snowflakes instead of dots */
+  body #v-home .snow{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22260%22%20height%3D%22150%22%3E%3Cpath%20d%3D%22M87.0%2028.2L90.3%2032.1M88.8%2030.3L90.5%2030.6M88.8%2030.3L88.9%2032.0M87.0%2028.2L85.3%2033.0M86.1%2030.9L86.7%2032.4M86.1%2030.9L84.7%2031.7M87.0%2028.2L82.0%2029.2M84.3%2028.7L83.2%2030.0M84.3%2028.7L82.8%2027.9M87.0%2028.2L83.7%2024.3M85.2%2026.1L83.6%2025.8M85.2%2026.1L85.2%2024.5M87.0%2028.2L88.7%2023.4M87.9%2025.6L87.4%2024.0M87.9%2025.6L89.3%2024.7M87.0%2028.2L92.0%2027.3M89.8%2027.7L90.8%2026.4M89.8%2027.7L91.2%2028.5%22%20stroke%3D%22%23c9a55c%22%20stroke-width%3D%220.71%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22/%3E%3Cpath%20d%3D%22M31.0%2086.1L37.1%2086.3M34.3%2086.2L35.9%2085.0M34.3%2086.2L35.8%2087.5M31.0%2086.1L33.8%2091.5M32.5%2089.1L34.4%2089.8M32.5%2089.1L32.1%2091.0M31.0%2086.1L27.7%2091.3M29.2%2088.9L29.4%2090.9M29.2%2088.9L27.3%2089.5M31.0%2086.1L24.8%2085.9M27.6%2086.0L26.0%2087.2M27.6%2086.0L26.1%2084.6M31.0%2086.1L28.1%2080.7M29.4%2083.1L27.6%2082.4M29.4%2083.1L29.8%2081.2M31.0%2086.1L34.2%2080.9M32.8%2083.2L32.5%2081.3M32.8%2083.2L34.6%2082.6%22%20stroke%3D%22%23c9a55c%22%20stroke-width%3D%220.86%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22/%3E%3Cpath%20d%3D%22M113.8%2017.4L116.7%2017.5M115.4%2017.5L116.1%2016.9M115.4%2017.5L116.0%2018.1M113.8%2017.4L115.1%2019.9M114.5%2018.8L115.4%2019.1M114.5%2018.8L114.3%2019.7M113.8%2017.4L112.2%2019.7M112.9%2018.7L113.0%2019.6M112.9%2018.7L112.1%2018.9M113.8%2017.4L111.0%2017.2M112.2%2017.3L111.5%2017.8M112.2%2017.3L111.6%2016.6M113.8%2017.4L112.5%2014.8M113.1%2016.0L112.3%2015.6M113.1%2016.0L113.3%2015.1M113.8%2017.4L115.4%2015.0M114.7%2016.0L114.6%2015.1M114.7%2016.0L115.6%2015.8%22%20stroke%3D%22%23b08d57%22%20stroke-width%3D%220.60%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22/%3E%3Cpath%20d%3D%22M146.0%20135.0L148.7%20139.2M147.5%20137.3L149.0%20137.7M147.5%20137.3L147.3%20138.9M146.0%20135.0L143.7%20139.4M144.7%20137.4L145.1%20139.0M144.7%20137.4L143.2%20138.1M146.0%20135.0L141.0%20135.2M143.2%20135.1L142.0%20136.2M143.2%20135.1L141.9%20134.1M146.0%20135.0L143.2%20130.8M144.5%20132.6L142.9%20132.2M144.5%20132.6L144.7%20131.0M146.0%20135.0L148.2%20130.5M147.2%20132.5L146.9%20130.9M147.2%20132.5L148.7%20131.9M146.0%20135.0L151.0%20134.7M148.7%20134.8L149.9%20133.7M148.7%20134.8L150.0%20135.8%22%20stroke%3D%22%23d9b96f%22%20stroke-width%3D%220.70%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22/%3E%3Cpath%20d%3D%22M148.8%2061.2L154.2%2064.7M151.8%2063.1L153.8%2062.9M151.8%2063.1L152.3%2065.1M148.8%2061.2L148.4%2067.5M148.6%2064.7L149.8%2066.3M148.6%2064.7L147.2%2066.2M148.8%2061.2L143.1%2064.0M145.7%2062.7L144.8%2064.6M145.7%2062.7L143.7%2062.3M148.8%2061.2L143.5%2057.6M145.9%2059.2L143.8%2059.5M145.9%2059.2L145.3%2057.3M148.8%2061.2L149.2%2054.8M149.0%2057.6L147.8%2056.0M149.0%2057.6L150.4%2056.1M148.8%2061.2L154.5%2058.3M152.0%2059.6L152.8%2057.7M152.0%2059.6L154.0%2060.1%22%20stroke%3D%22%23c9a55c%22%20stroke-width%3D%220.90%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22/%3E%3Cpath%20d%3D%22M40.5%2064.2L44.9%2065.6M42.9%2065.0L44.3%2064.4M42.9%2065.0L43.7%2066.3M40.5%2064.2L41.4%2068.7M41.0%2066.7L42.2%2067.6M41.0%2066.7L40.3%2068.0M40.5%2064.2L37.0%2067.3M38.6%2065.9L38.4%2067.3M38.6%2065.9L37.1%2065.9M40.5%2064.2L36.1%2062.7M38.1%2063.4L36.7%2063.9M38.1%2063.4L37.3%2062.1M40.5%2064.2L39.6%2059.6M40.0%2061.7L38.8%2060.7M40.0%2061.7L40.7%2060.3M40.5%2064.2L44.0%2061.1M42.4%2062.5L42.6%2061.0M42.4%2062.5L43.9%2062.4%22%20stroke%3D%22%23d9b96f%22%20stroke-width%3D%220.65%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22/%3E%3Cpath%20d%3D%22M207.1%2032.2L211.9%2033.2M209.7%2032.7L211.1%2032.0M209.7%2032.7L210.7%2033.9M207.1%2032.2L208.7%2036.8M208.0%2034.7L209.3%2035.5M208.0%2034.7L207.4%2036.2M207.1%2032.2L204.0%2035.8M205.4%2034.2L205.3%2035.8M205.4%2034.2L203.9%2034.4M207.1%2032.2L202.4%2031.3M204.5%2031.7L203.2%2032.4M204.5%2031.7L203.6%2030.5M207.1%2032.2L205.6%2027.6M206.3%2029.7L205.0%2028.9M206.3%2029.7L206.8%2028.3M207.1%2032.2L210.3%2028.6M208.9%2030.2L208.9%2028.7M208.9%2030.2L210.4%2030.0%22%20stroke%3D%22%23d9b96f%22%20stroke-width%3D%220.68%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22/%3E%3C/svg%3E") !important;background-size:260px 150px !important;opacity:.95 !important}
+  body #v-home .snow::after{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22240%22%20height%3D%22150%22%3E%3Cpath%20d%3D%22M29.8%20103.4L32.8%20104.1M31.5%20103.8L32.3%20103.3M31.5%20103.8L32.1%20104.6M29.8%20103.4L30.7%20106.3M30.3%20105.0L31.2%20105.5M30.3%20105.0L30.0%20105.9M29.8%20103.4L27.8%20105.7M28.7%20104.7L28.7%20105.6M28.7%20104.7L27.7%20104.8M29.8%20103.4L26.9%20102.8M28.2%20103.1L27.3%20103.5M28.2%20103.1L27.6%20102.3M29.8%20103.4L28.9%20100.5M29.3%20101.8L28.5%20101.3M29.3%20101.8L29.7%20100.9M29.8%20103.4L31.9%20101.2M31.0%20102.2L31.0%20101.2M31.0%20102.2L31.9%20102.1%22%20stroke%3D%22%23d9b96f%22%20stroke-width%3D%220.60%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22/%3E%3Cpath%20d%3D%22M160.4%2065.3L161.8%2067.3M161.2%2066.4L162.0%2066.6M161.2%2066.4L161.1%2067.2M160.4%2065.3L159.3%2067.5M159.8%2066.5L160.0%2067.3M159.8%2066.5L159.1%2066.9M160.4%2065.3L157.9%2065.5M159.0%2065.4L158.5%2066.0M159.0%2065.4L158.4%2064.9M160.4%2065.3L159.0%2063.2M159.6%2064.2L158.9%2064.0M159.6%2064.2L159.7%2063.4M160.4%2065.3L161.5%2063.0M161.0%2064.1L160.8%2063.3M161.0%2064.1L161.7%2063.7M160.4%2065.3L162.9%2065.1M161.8%2065.2L162.3%2064.6M161.8%2065.2L162.4%2065.6%22%20stroke%3D%22%23d9b96f%22%20stroke-width%3D%220.60%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22/%3E%3Cpath%20d%3D%22M89.0%2041.3L91.2%2041.5M90.2%2041.4L90.8%2041.0M90.2%2041.4L90.7%2041.9M89.0%2041.3L89.9%2043.3M89.5%2042.4L90.1%2042.7M89.5%2042.4L89.3%2043.1M89.0%2041.3L87.7%2043.1M88.3%2042.3L88.4%2043.0M88.3%2042.3L87.6%2042.5M89.0%2041.3L86.8%2041.1M87.8%2041.2L87.2%2041.6M87.8%2041.2L87.3%2040.7M89.0%2041.3L88.1%2039.3M88.5%2040.2L87.8%2039.9M88.5%2040.2L88.7%2039.5M89.0%2041.3L90.3%2039.5M89.7%2040.3L89.6%2039.6M89.7%2040.3L90.4%2040.1%22%20stroke%3D%22%23c9a55c%22%20stroke-width%3D%220.60%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22/%3E%3Cpath%20d%3D%22M75.3%2074.3L77.7%2075.1M76.6%2074.8L77.4%2074.4M76.6%2074.8L77.0%2075.5M75.3%2074.3L75.8%2076.8M75.6%2075.7L76.2%2076.2M75.6%2075.7L75.2%2076.4M75.3%2074.3L73.4%2076.1M74.2%2075.3L74.1%2076.1M74.2%2075.3L73.4%2075.3M75.3%2074.3L72.8%2073.6M73.9%2073.9L73.2%2074.2M73.9%2073.9L73.5%2073.2M75.3%2074.3L74.7%2071.9M74.9%2073.0L74.3%2072.5M74.9%2073.0L75.3%2072.2M75.3%2074.3L77.1%2072.6M76.3%2073.4L76.4%2072.6M76.3%2073.4L77.1%2073.4%22%20stroke%3D%22%23b08d57%22%20stroke-width%3D%220.60%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22/%3E%3Cpath%20d%3D%22M227.6%2023.8L230.2%2024.3M229.0%2024.1L229.8%2023.6M229.0%2024.1L229.6%2024.7M227.6%2023.8L228.5%2026.4M228.1%2025.2L228.9%2025.6M228.1%2025.2L227.8%2026.0M227.6%2023.8L225.8%2025.9M226.6%2025.0L226.6%2025.9M226.6%2025.0L225.8%2025.1M227.6%2023.8L224.9%2023.4M226.1%2023.6L225.3%2024.0M226.1%2023.6L225.5%2022.9M227.6%2023.8L226.6%2021.3M227.0%2022.4L226.3%2022.0M227.0%2022.4L227.3%2021.6M227.6%2023.8L229.3%2021.7M228.5%2022.7L228.5%2021.8M228.5%2022.7L229.4%2022.5%22%20stroke%3D%22%23b08d57%22%20stroke-width%3D%220.60%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22/%3E%3C/svg%3E") !important;background-size:240px 150px !important;opacity:.85 !important}
+  /* pets a little bigger, beside the countdown */
+  .dogs-wrap{width:min(21vw,310px) !important}
+  @media (min-width:761px) and (max-height:700px){ .dogs-wrap{width:min(19vw,270px) !important} }
+  @media (min-width:761px) and (max-height:620px){ .dogs-wrap{width:min(16vw,220px) !important} }
+  @media (max-width:760px){ .dogs-wrap{width:240px !important} body #v-home .kit-hero{padding-bottom:128px !important} }
 </style>
 </head>
 <body>
@@ -1161,7 +1158,7 @@
     <a data-v="plans">Plans</a>
     <a data-v="lunch">Lunch</a>
     <a data-v="concert">Concert</a>
-    <a data-v="notes">Notes</a>
+    <a data-v="notes">Notice Board</a>
     <a data-v="ideas">Ideas</a>
     <a data-v="music">Music</a>
     <a data-v="photos">Photos &amp; Videos</a>
@@ -1185,7 +1182,7 @@
       </div>
       <div class="kit-count">
         <div class="countdown" id="countdown"></div>
-        <div class="kit-until" id="site-until">until Christmas Day</div>
+        <div class="kit-until" id="site-until">until Christmas lunch</div>
       </div>
     </div>
     <div class="ribbon" aria-hidden="true">
@@ -1196,7 +1193,7 @@
       <a class="kit-tile" data-v="plans" style="--a:twinkleA;--b:twinkleB;--c:twinkleI;--i:1"><img class="kit-ico" src="img/tree.png" alt=""><span class="kit-n">Plans &amp; Calendar</span><span class="kit-c">What's on in December</span></a>
       <a class="kit-tile" data-v="lunch" style="--a:hopA;--b:hopB;--c:hopI;--i:2"><img class="kit-ico" src="img/cake.png" alt=""><span class="kit-n">Christmas Lunch</span><span class="kit-c">Who's bringing what</span></a>
       <a class="kit-tile" data-v="concert" style="--a:ringA;--b:ringB;--c:ringI;--i:3"><img class="kit-ico" src="img/bell.png" alt=""><span class="kit-n">The Concert</span><span class="kit-c">Sign up to perform</span></a>
-      <a class="kit-tile" data-v="notes" style="--a:swingbA;--b:swingbB;--c:swingbI;--i:4"><img class="kit-ico" src="img/notes.png" alt=""><span class="kit-n">Family Notes</span><span class="kit-c">Good to know for everyone</span></a>
+      <a class="kit-tile" data-v="notes" style="--a:swingbA;--b:swingbB;--c:swingbI;--i:4"><img class="kit-ico" src="img/notes.png" alt=""><span class="kit-n">Notice Board</span><span class="kit-c">Good to know for everyone</span></a>
       <a class="kit-tile" data-v="ideas" style="--a:glowA;--b:glowB;--c:glowI;--i:5"><img class="kit-ico" src="img/idea-bauble.png" alt=""><span class="kit-n">Ideas</span><span class="kit-c">For everyone, and the kids</span></a>
       <a class="kit-tile" data-v="music" style="--a:swayA;--b:swayB;--c:swayI;--i:6"><img class="kit-ico" src="img/holly.png" alt=""><span class="kit-n">Music</span><span class="kit-c">Our Christmas playlist</span></a>
       <a class="kit-tile" data-v="photos" style="--a:swingbA;--b:swingbB;--c:swingbI;--i:7"><img class="kit-ico" src="img/stocking.png" alt=""><span class="kit-n">Photos &amp; Videos</span><span class="kit-c">Share the memories</span></a>
@@ -1211,22 +1208,25 @@
       <div class="card day-card"><div class="day-body">
         <div class="kicker">Where we gather</div>
         <h3 id="site-place">William &amp; Gill's Home</h3>
-        <p class="day-arrive" id="site-arrive">From 11am</p>
+        <p class="day-arrive" id="site-arrive">Lunch from 11am</p>
         <p id="site-address">82 Upper Duthie Drive<br>Belvidere, Knysna</p>
         <div class="link-row">
           <a class="map-link" id="site-map" href="https://www.google.com/maps/search/?api=1&amp;query=82%20Upper%20Duthie%20Drive%2C%20Belvidere%2C%20Knysna%2C%20South%20Africa" target="_blank" rel="noopener">Open in Google Maps</a>
           <a class="map-link wa-link" href="https://wa.me/27741608657?text=Hi%20Gill%2C%20about%20Christmas%3A%20" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v10H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>WhatsApp Gill</a>
         </div>
         <p class="note" id="site-note">Please confirm the address with William or Gill before the day.</p>
-      </div><img class="card-pet" src="img/miles-and-ella.png" alt="Miles and Ella"></div>
+      </div></div>
       <div class="card day-card"><div class="day-body">
         <div class="kicker">What to bring</div>
+        <p class="day-intro">Everyone brings something to share, so lunch is a feast.</p>
         <ul class="prev wrap bring" id="site-bring">
+          <li>Your share of the feast: the dish or drinks you've signed up for on the Lunch page</li>
           <li>Your Secret Santa gift (budget R300)</li>
           <li>Swimming costume and towel</li>
           <li>Lots of Christmas cheer</li>
         </ul>
-      </div><img class="card-pet" src="img/two-labs.png" alt="The two Labradors"></div>
+        <a class="map-link to-lunch" data-v="lunch">See who's bringing what</a>
+      </div></div>
     </div>
   </section>
 
@@ -1319,7 +1319,7 @@
   <section class="view" id="v-notes" data-pane="list">
     <div class="kicker">Good to know</div>
     <p class="lead">Anything the whole family should know: arrival times, lifts, allergies, who is sleeping where. Post it here instead of on WhatsApp.</p>
-    <div class="mtoggle"><button data-pane-btn="list">Notes</button><button data-pane-btn="form">Add a note</button></div>
+    <div class="mtoggle"><button data-pane-btn="list">The board</button><button data-pane-btn="form">Add a note</button></div>
     <div class="split">
       <div class="pane pane-form">
         <h2 class="pane-h"><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg>Add a Note</h2>
@@ -1335,7 +1335,7 @@
         <div class="pane-deco"><img src="img/white-cat.png" alt="The cat"></div>
       </div>
       <div class="pane pane-list">
-        <h2 class="pane-h"><img class="ico" src="img/notes.png" alt="">Family Notes</h2>
+        <h2 class="pane-h"><img class="ico" src="img/notes.png" alt="">Notice Board</h2>
         <div class="list" id="note-list"></div>
       </div>
     </div>
@@ -1461,7 +1461,6 @@
       <label>Spotify invite link, so people can add songs<input name="invite" placeholder="Paste the Invite collaborators link here"></label>
       </div><div class="site-col">
       <label>Where we gather<input name="place" required></label>
-      <label>Arrival time<input name="arrive" placeholder="e.g. From 11am"></label>
       <label>Address (one line each)<textarea name="address"></textarea></label>
       <label>What to bring (one item per line)<textarea name="bring"></textarea></label>
       </div></div>
@@ -1507,12 +1506,12 @@
   var SITE_DEFAULT = {
     title: 'The Christmas Survival Kit',
     lead: "One place for everything happening over the December holidays, especially Christmas lunch at Gill and William's. Everyone can add plans, dishes, songs, ideas and photos. Check here first, and spare the family WhatsApp groups.",
-    date: '2026-12-25', time: '00:00',
+    date: '2026-12-25', time: '11:00',
     place: "William & Gill's Home",
-    arrive: 'From 11am',
+    arrive: 'Lunch from 11am',
     address: '82 Upper Duthie Drive\nBelvidere, Knysna',
     note: 'Please confirm the address with William or Gill before the day.',
-    bring: 'Your Secret Santa gift (budget R300)\nSwimming costume and towel\nLots of Christmas cheer',
+    bring: "Your share of the feast: the dish or drinks you've signed up for on the Lunch page\nYour Secret Santa gift (budget R300)\nSwimming costume and towel\nLots of Christmas cheer",
     invite: ''
   };
   /* stored alongside the plans (the shared storage only accepts the existing lists); plans ignore this entry */
@@ -1572,6 +1571,8 @@
         delete site.id;
         /* old wording from before the Survival Kit name: use the new wording */
         if (site.title === 'Christmas Day 2026') site.title = SITE_DEFAULT.title;
+        if (!site.time || site.time === '00:00') site.time = SITE_DEFAULT.time;
+        if (site.bring === 'Your Secret Santa gift (budget R300)\nSwimming costume and towel\nLots of Christmas cheer') site.bring = SITE_DEFAULT.bring;
         if (site.place === "William & Gill's home") site.place = SITE_DEFAULT.place;
         if (/^Friday, 25 December\. Lunch is at William and Gill's/.test(site.lead || '') || site.lead === "One place for everything happening over the December holidays, especially Christmas lunch at Gill and William's. Check here first, and spare the family WhatsApp groups.") site.lead = SITE_DEFAULT.lead;
         renderSite();
@@ -1581,7 +1582,7 @@
   function openSiteEdit() {
     var f = document.getElementById('site-form');
     if (!f) return;
-    ['title', 'lead', 'date', 'time', 'place', 'arrive', 'address', 'note', 'bring', 'invite'].forEach(function (k) {
+    ['title', 'lead', 'date', 'time', 'place', 'address', 'note', 'bring', 'invite'].forEach(function (k) {
       if (f.elements[k]) f.elements[k].value = site[k] == null ? '' : site[k];
     });
     setMsg('site-msg', '');
@@ -1593,7 +1594,7 @@
     if (!e.target || e.target.id !== 'site-form') return;
     e.preventDefault();
     var f = e.target, data = {};
-    ['title', 'lead', 'date', 'time', 'place', 'arrive', 'address', 'note', 'bring', 'invite'].forEach(function (k) { data[k] = (f.elements[k].value || '').trim(); });
+    ['title', 'lead', 'date', 'time', 'place', 'address', 'note', 'bring', 'invite'].forEach(function (k) { data[k] = (f.elements[k].value || '').trim(); });
     if (!data.time) data.time = '00:00';
     if (data.invite && !/^https:\/\/(open\.spotify\.com|spotify\.link)\//.test(data.invite)) {
       setMsg('site-msg', 'That does not look like a Spotify link. Copy it from Invite collaborators in the Spotify app.', false);
@@ -1619,7 +1620,7 @@
     'idea-form': ['Brilliant!', 'Your idea has been added.'],
     'music-form': ["Let's dance!", 'Your song has been suggested.'],
     'photo-form': ['Lovely!', 'Your photos are in.'],
-    'note-form': ['Noted!', 'The whole family can see it now.'],
+    'note-form': ['Pinned up!', "It's on the notice board for everyone."],
     'comment': ['Thanks!', 'Your comment is in.']
   };
   var celTimer = null;
@@ -1664,7 +1665,6 @@
   window.addEventListener('resize', function () { setTimeout(checkDecos, 50); });
   setInterval(checkDecos, 1500);
 
-
   /* Pets: on computers, stand them just to the left of the countdown boxes */
   function placeDogs() {
     var d = document.querySelector('.dogs-wrap');
@@ -1672,11 +1672,11 @@
     var first = document.querySelector('#countdown > div');
     if (!d || !hero) return;
     var hr = hero.getBoundingClientRect(), fr = first ? first.getBoundingClientRect() : null;
-    if (!fr || !hr.width || !fr.width) return;      /* home page hidden: try again when it opens */
+    if (!fr || !hr.width || !fr.width) return;
     d.style.left = ''; d.style.right = '';
     if (window.matchMedia('(max-width:760px)').matches) return;
-    var room = fr.left - hr.left - 30;            /* space between the frame and the countdown */
-    if (room < d.offsetWidth) return;             /* not enough room: leave them in the corner */
+    var room = fr.left - hr.left - 30;
+    if (room < d.offsetWidth) return;
     d.style.left = 'auto';
     d.style.right = Math.round(hr.right - fr.left + 18) + 'px';
   }
@@ -2188,14 +2188,13 @@
     });
     el.innerHTML = rows.length ? rows.map(function (r) {
       var meta = [r.by ? 'From ' + r.by : '', fmtPosted(r.at)].filter(Boolean).join(' · ');
-      /* each memo keeps the same paper colour and tilt every time the board refreshes */
-      var h = 0, sid = String(r.id || '');
-      for (var k = 0; k < sid.length; k++) h = (h * 31 + sid.charCodeAt(k)) >>> 0;
-      return '<div class="item memo memo-c' + (h % 4) + ' memo-t' + ((h >> 3) % 5) + (r.important ? ' note-important' : '') + '"><div style="flex:1;min-width:0">' +
+      var h = 0; String(r.id).split('').forEach(function (ch) { h = (h * 31 + ch.charCodeAt(0)) % 997; });
+      var tilt = ((h % 9) - 4) * 0.6, colour = r.important ? 'imp' : 'c' + (h % 4), pin = 'p' + (h % 3);
+      return '<div class="item sticky ' + colour + ' ' + pin + (r.important ? ' note-important' : '') + '" style="--tilt:' + tilt.toFixed(1) + 'deg"><div style="flex:1;min-width:0">' +
         (r.important ? '<span class="tag tag-red">Important</span>' : '') +
         '<div class="t note-text"' + (r.important ? ' style="margin-top:4px"' : '') + '>' + esc(r.text) + '</div>' +
         (meta ? '<div class="m">' + esc(meta) + '</div>' : '') + commentsHtml(r) + '</div>' + editRemoveButtons('plans', r.id) + '</div>';
-    }).join('') : emptyHtml('No notes yet. Add the first one.');
+    }).join('') : '<div class="board-empty">Nothing pinned up yet. Add the first note.</div>';
     Object.keys(typed).forEach(function (id) {
       var f = el.querySelector('form[data-comment-for="' + id + '"]');
       if (f) f.elements.c.value = typed[id];
@@ -2232,9 +2231,15 @@
     if (!text) return;
     var who = savedName() || '';
     var btn = f.querySelector('button'); if (btn) btn.disabled = true;
-    changeComments(f.getAttribute('data-comment-for'), function (list) { list.push({ by: who, text: text, at: Date.now() }); return list; })
-      .then(function () { f.elements.c.value = ''; if (typeof celebrate === 'function') celebrate('comment'); },
-            function (err) { toast((err && err.message) || 'Could not add the comment.'); })
+    var noteId = f.getAttribute('data-comment-for');
+    f.elements.c.value = '';
+    changeComments(noteId, function (list) { list.push({ by: who, text: text, at: Date.now() }); return list; })
+      .then(function () { if (typeof celebrate === 'function') celebrate('comment'); },
+            function (err) {
+              var nf = document.querySelector('form[data-comment-for="' + noteId + '"]');
+              if (nf && !nf.elements.c.value) nf.elements.c.value = text;
+              toast((err && err.message) || 'Could not add the comment.');
+            })
       .then(function () { if (btn) btn.disabled = false; });
   }, true);
 
