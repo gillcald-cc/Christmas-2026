@@ -1170,6 +1170,7 @@
   @keyframes slideR{from{transform:translateX(40px);opacity:.2}to{transform:none;opacity:1}}
   @keyframes slideL{from{transform:translateX(-40px);opacity:.2}to{transform:none;opacity:1}}
   @media (prefers-reduced-motion:reduce){ .slide-from-right,.slide-from-left{animation:none} }
+  .pbtn.confirming{white-space:normal !important;line-height:1.1;letter-spacing:0 !important;font-size:11px !important;padding-left:4px !important;padding-right:4px !important;text-align:center}
 </style>
 </head>
 <body>
@@ -2985,10 +2986,11 @@
     if (b.getAttribute('data-sure') === '1') return;          /* second tap: let it through */
     e.preventDefault(); e.stopPropagation();
     var small = b.matches('[data-del-comment], [data-drop]');
+    var narrow = b.matches('.pbtn') || b.getBoundingClientRect().width < 110;
     b.setAttribute('data-sure', '1');
     b.setAttribute('data-was', b.innerHTML);
     b.classList.add('confirming');
-    b.innerHTML = small ? 'Remove?' : 'Tap again to remove';
+    b.innerHTML = small ? 'Remove?' : (narrow ? 'Tap again' : 'Tap again to remove');
     clearTimeout(b._sureT);
     b._sureT = setTimeout(function () {
       if (!b.isConnected) return;
