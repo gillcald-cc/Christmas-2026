@@ -7,6 +7,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <script>
+(function(){
+  var F={old:['Cormorant Garamond','EB Garamond','family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=EB+Garamond:wght@400;500;600'],
+         playfair:['Playfair Display','Lora','family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Lora:wght@400;500;600'],
+         caslon:['Libre Caslon Display','Libre Caslon Text','family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400'],
+         gilda:['Gilda Display','Crimson Pro','family=Gilda+Display&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400']};
+  try{var f=new URLSearchParams(location.search).get('font');if(f&&F[f]){
+    document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?'+F[f][2]+'&display=swap">');
+    document.documentElement.style.setProperty('--serif',"'"+F[f][0]+"', Georgia, serif");
+    document.documentElement.style.setProperty('--sans',"'"+F[f][1]+"', Georgia, serif");
+    document.documentElement.setAttribute('data-font',f);}}catch(e){}
+})();
 (function(){var b='offwhite';try{b=new URLSearchParams(location.search).get('bg')||'offwhite';}catch(e){}document.documentElement.setAttribute('data-bg',b);})();
 </script>
 <style>
@@ -997,7 +1008,8 @@
   @media (max-width:760px){ img.kit-ico{width:68px !important;height:68px !important} }
   @media (min-width:761px) and (min-height:761px) and (max-height:880px){ img.kit-ico{width:56px !important;height:56px !important} }
   /* everything in Fraunces SemiBold */
-  html body, html body *, button, input, select, textarea{font-family:'Fraunces', Georgia, 'Times New Roman', serif}
+  html body, html body *, button, input, select, textarea{font-family:var(--sans)}
+  html body h1, html body h2, html body h3, html body .brand, html body .kit-n, html body .big-date, html body .plan-title, html body .cel-big, html body .countdown b, html body .item .t, html body .playlist-name, html body .kit-sub{font-family:var(--serif)}
   /* Fraunces is wider: tile text a touch smaller so everything still fits */
   .kit-n{font-size:clamp(22px,1.75vw,30px) !important;line-height:1.1}
   .kit-c{font-size:clamp(15px,1.1vw,18px) !important}
