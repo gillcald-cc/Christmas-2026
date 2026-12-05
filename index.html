@@ -1219,7 +1219,7 @@
     plansStarted = true;
     try {
       db.collection('plans').onSnapshot(function (snap) {
-        plansRows = docsFrom(snap).filter(function (r) { return r.id !== SITE_ID; });
+        plansRows = docsFrom(snap).filter(function (r) { return r.id !== SITE_ID && r.kind !== 'note'; });
         renderPlans();
       });
     } catch (e) { plansStarted = false; }
