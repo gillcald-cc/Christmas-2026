@@ -178,6 +178,17 @@
   .drop{background:transparent;border:0;color:var(--wine);font-size:17px;line-height:1;padding:2px 5px;cursor:pointer;letter-spacing:0}
   .drop:hover{color:#fff;background:var(--wine);border-radius:2px}
   .join-box{margin-top:4px}
+  .hero{position:relative}
+  .site-edit-btn{position:absolute;top:10px;right:10px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;width:auto;z-index:2}
+  #site-dlg{display:none;position:fixed;inset:0;z-index:60;background:rgba(20,30,25,.6);padding:16px;align-items:center;justify-content:center}
+  #site-dlg.on{display:flex}
+  .site-cols,.site-col{display:grid;gap:10px}
+  @media (min-width:761px){ .site-cols{grid-template-columns:1fr 1fr;gap:18px;align-items:start} .site-card{width:min(940px,100%)} #site-form textarea[name=bring]{min-height:96px} }
+  .site-card{width:min(940px,100%);max-height:calc(100vh - 32px);overflow-y:auto;border-top:3px solid var(--red)}
+  #site-form{display:grid;gap:10px}
+  #site-form textarea{min-height:56px}
+  .site-btns{display:grid;grid-template-columns:2fr 1fr;gap:10px}
+  @media (max-width:760px){ .site-edit-btn{top:10px;right:10px;font-size:11px;padding:4px 8px} #v-home .hero{padding-top:38px} }
   #lightbox{display:none;position:fixed;inset:0;z-index:50;background:rgba(20,30,25,.92);padding:16px;align-items:center;justify-content:center}
   #lightbox.on{display:flex}
   .lb-inner{display:flex;flex-direction:column;gap:10px;max-width:100%;max-height:100%}
@@ -335,6 +346,7 @@
     #v-music .pane-play{order:1} #v-music .pane-form{order:2} #v-music .pane-list{order:3}
     #v-lunch .pane-list{order:1} #v-lunch .pane-form{order:2}
     #v-concert .pane-list{order:1} #v-concert .pane-form{order:2}
+    #v-kids .pane-list,#v-ideas .pane-list{order:1} #v-kids .pane-form,#v-ideas .pane-form{order:2}
     section.view.on{height:100%}
     .split{min-height:0}
     #v-photos .photos{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
@@ -579,30 +591,31 @@
   <section class="view on" id="v-home">
     <div class="home-left">
     <div class="hero">
+      <button type="button" class="ghost site-edit-btn" id="site-edit-open">Edit details</button>
       <div class="deco">
         <svg width="46" height="56" viewBox="0 0 54 64" aria-hidden="true"><rect x="23" y="0" width="8" height="6" fill="#b08d57"/><rect x="20" y="5" width="14" height="5" rx="1" fill="#b08d57"/><circle cx="27" cy="38" r="22" fill="#7d2b33"/><circle cx="27" cy="38" r="22" fill="none" stroke="#b08d57" stroke-width="1"/><path d="M14 30 Q27 24 40 30" stroke="#d9c7a3" stroke-width="1.2" fill="none" opacity=".8"/><ellipse cx="19" cy="30" rx="3.5" ry="7" fill="#fffdf8" opacity=".2" transform="rotate(20 19 30)"/></svg>
       </div>
       <div class="kicker">The Family Christmas</div>
-      <h1>Christmas Day 2026</h1>
-      <p class="lead">Friday, 25 December. Lunch is at William and Gill's, and everyone has a place at the table.</p>
+      <h1 id="site-title">Christmas Day 2026</h1>
+      <p class="lead" id="site-lead">Friday, 25 December. Lunch is at William and Gill's, and everyone has a place at the table.</p>
       <div class="countdown" id="countdown"></div>
     </div>
     <div class="home-info">
       <div class="card">
         <svg class="card-deco" aria-hidden="true"><use href="#i-wreath"/></svg>
         <div class="kicker">Where we gather</div>
-        <h3>William &amp; Gill's home</h3>
-        <p>82 Upper Duthie Drive<br>Belvidere, Knysna</p>
+        <h3 id="site-place">William &amp; Gill's home</h3>
+        <p id="site-address">82 Upper Duthie Drive<br>Belvidere, Knysna</p>
         <div class="link-row">
-          <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=82%20Upper%20Duthie%20Drive%2C%20Belvidere%2C%20Knysna%2C%20South%20Africa" target="_blank" rel="noopener">Open in Google Maps</a>
+          <a class="map-link" id="site-map" href="https://www.google.com/maps/search/?api=1&amp;query=82%20Upper%20Duthie%20Drive%2C%20Belvidere%2C%20Knysna%2C%20South%20Africa" target="_blank" rel="noopener">Open in Google Maps</a>
           <a class="map-link wa-link" href="https://wa.me/27741608657?text=Hi%20Gill%2C%20about%20Christmas%3A%20" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v10H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>WhatsApp Gill</a>
         </div>
-        <p class="note">Please confirm the address with William or Gill before the day.</p>
+        <p class="note" id="site-note">Please confirm the address with William or Gill before the day.</p>
       </div>
       <div class="card bring-card">
         <svg class="card-deco" aria-hidden="true"><use href="#i-present"/></svg>
         <div class="kicker">What to bring on Christmas Day</div>
-        <ul class="prev wrap bring">
+        <ul class="prev wrap bring" id="site-bring">
           <li>Your Secret Santa gift (budget R300)</li>
           <li>Swimming costume and towel</li>
           <li>Lots of Christmas cheer</li>
@@ -684,14 +697,13 @@
     </div>
   </section>
 
-  <section class="view" id="v-ideas" data-pane="form">
+  <section class="view" id="v-ideas" data-pane="list">
     <div class="kicker">Around Christmas</div>
-    <h2><svg class="ico" aria-hidden="true"><use href="#i-bulb"/></svg>Ideas and suggestions</h2>
-    <div class="rule"></div>
     <p class="lead">Games, outings, traditions or anything else you would like to try. Vote for the ideas you love.</p>
-    <div class="mtoggle"><button data-pane-btn="form">Suggest</button><button data-pane-btn="list">Ideas</button></div>
+    <div class="mtoggle"><button data-pane-btn="list">Ideas</button><button data-pane-btn="form">Suggest</button></div>
     <div class="split">
       <div class="pane pane-form">
+        <h2 class="pane-h"><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg>Add your idea</h2>
         <div class="card">
           <form id="idea-form">
             <label>Your name (optional)<input name="by"></label>
@@ -702,20 +714,19 @@
         </div>
       </div>
       <div class="pane pane-list">
-        <div class="kicker">Suggestions</div>
+        <h2 class="pane-h"><svg class="ico" aria-hidden="true"><use href="#i-bulb"/></svg>Ideas and suggestions</h2>
         <div class="list" id="idea-list"></div>
       </div>
     </div>
   </section>
 
-  <section class="view" id="v-kids" data-pane="form">
+  <section class="view" id="v-kids" data-pane="list">
     <div class="kicker">From the little ones</div>
-    <h2><svg class="ico" aria-hidden="true"><use href="#i-present"/></svg>Ideas for the kids</h2>
-    <div class="rule"></div>
     <p class="lead">What would you like to do this Christmas? Tell us, and we will try to make it happen.</p>
-    <div class="mtoggle"><button data-pane-btn="form">Send an idea</button><button data-pane-btn="list">Ideas</button></div>
+    <div class="mtoggle"><button data-pane-btn="list">Ideas</button><button data-pane-btn="form">Send an idea</button></div>
     <div class="split">
       <div class="pane pane-form">
+        <h2 class="pane-h"><svg class="ico" aria-hidden="true"><use href="#i-stocking"/></svg>Send your idea</h2>
         <div class="card">
           <form id="kid-form">
             <div class="row">
@@ -729,7 +740,7 @@
         </div>
       </div>
       <div class="pane pane-list">
-        <div class="kicker">Ideas</div>
+        <h2 class="pane-h"><svg class="ico" aria-hidden="true"><use href="#i-present"/></svg>Ideas for the kids</h2>
         <div class="list" id="kid-list"></div>
       </div>
     </div>
@@ -839,6 +850,28 @@
   </section>
 
 </main>
+<div id="site-dlg" role="dialog" aria-modal="true" aria-labelledby="site-dlg-h">
+  <div class="card site-card">
+    <h2 class="pane-h" id="site-dlg-h"><svg class="ico" aria-hidden="true"><use href="#i-wreath"/></svg>Edit the home page</h2>
+    <form id="site-form">
+      <div class="site-cols"><div class="site-col">
+      <label>Main heading<input name="title" required></label>
+      <label>Welcome line<textarea name="lead"></textarea></label>
+      <div class="row">
+        <label>Countdown to (date)<input name="date" type="date" required></label>
+        <label>Time<input name="time" type="time"></label>
+      </div>
+      <label>Note under the address<input name="note"></label>
+      </div><div class="site-col">
+      <label>Where we gather<input name="place" required></label>
+      <label>Address (one line each)<textarea name="address"></textarea></label>
+      <label>What to bring (one item per line)<textarea name="bring"></textarea></label>
+      </div></div>
+      <div class="site-btns"><button type="submit">Save changes</button><button type="button" class="ghost" id="site-cancel">Cancel</button></div>
+      <div class="msg" id="site-msg"></div>
+    </form>
+  </div>
+</div>
 <div id="lightbox"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -872,11 +905,97 @@
   }
   function newId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
 
+  /* ---------- Home page details (editable) ---------- */
+  var SITE_DEFAULT = {
+    title: 'Christmas Day 2026',
+    lead: "Friday, 25 December. Lunch is at William and Gill's, and everyone has a place at the table.",
+    date: '2026-12-25', time: '00:00',
+    place: "William & Gill's home",
+    address: '82 Upper Duthie Drive\nBelvidere, Knysna',
+    note: 'Please confirm the address with William or Gill before the day.',
+    bring: 'Your Secret Santa gift (budget R300)\nSwimming costume and towel\nLots of Christmas cheer'
+  };
+  /* stored alongside the plans (the shared storage only accepts the existing lists); plans ignore this entry */
+  var SITE_COLL = 'plans', SITE_ID = 'site-home';
+  var site = Object.assign({}, SITE_DEFAULT);
+  function lines(t) { return String(t || '').split(/\n+/).map(function (x) { return x.trim(); }).filter(Boolean); }
+  function siteTarget() {
+    var d = /^\d{4}-\d{2}-\d{2}$/.test(site.date) ? site.date : SITE_DEFAULT.date;
+    var t = /^\d{2}:\d{2}$/.test(site.time) ? site.time : '00:00';
+    var ms = new Date(d + 'T' + t + ':00+02:00').getTime();
+    return isNaN(ms) ? new Date('2026-12-25T00:00:00+02:00').getTime() : ms;
+  }
+  function setText(id, v) { var el = document.getElementById(id); if (el) el.textContent = v; }
+  function renderSite() {
+    setText('site-title', site.title || SITE_DEFAULT.title);
+    setText('site-lead', site.lead || '');
+    var lead = document.getElementById('site-lead'); if (lead) lead.style.display = site.lead ? '' : 'none';
+    setText('site-place', site.place || '');
+    var addr = lines(site.address);
+    var a = document.getElementById('site-address'); if (a) a.innerHTML = addr.map(esc).join('<br>');
+    var m = document.getElementById('site-map');
+    if (m) {
+      m.style.display = addr.length ? '' : 'none';
+      m.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(addr.join(', ') + ', South Africa');
+    }
+    setText('site-note', site.note || '');
+    var n = document.getElementById('site-note'); if (n) n.style.display = site.note ? '' : 'none';
+    var b = document.getElementById('site-bring');
+    if (b) {
+      var items = lines(site.bring);
+      b.innerHTML = items.length ? items.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') : '<li>Nothing listed yet</li>';
+    }
+    tick();
+    if (typeof fitPreviews === 'function') try { fitPreviews(); } catch (e) {}
+  }
+  var siteStarted = false;
+  function startSite() {
+    if (siteStarted || !db) return;
+    siteStarted = true;
+    try {
+      db.collection(SITE_COLL).onSnapshot(function (snap) {
+        var rows = docsFrom(snap);
+        var home = rows.filter(function (r) { return r.id === SITE_ID; }).sort(function (a, b) { return (a.updatedAt || 0) - (b.updatedAt || 0); }).pop();
+        site = Object.assign({}, SITE_DEFAULT, home || {});
+        delete site.id;
+        renderSite();
+      });
+    } catch (e) { siteStarted = false; }
+  }
+  function openSiteEdit() {
+    var f = document.getElementById('site-form');
+    if (!f) return;
+    ['title', 'lead', 'date', 'time', 'place', 'address', 'note', 'bring'].forEach(function (k) {
+      if (f.elements[k]) f.elements[k].value = site[k] == null ? '' : site[k];
+    });
+    setMsg('site-msg', '');
+    document.getElementById('site-dlg').classList.add('on');
+    try { f.elements.title.focus(); } catch (e) {}
+  }
+  function closeSiteEdit() { var d = document.getElementById('site-dlg'); if (d) d.classList.remove('on'); }
+  document.addEventListener('submit', function (e) {
+    if (!e.target || e.target.id !== 'site-form') return;
+    e.preventDefault();
+    var f = e.target, data = {};
+    ['title', 'lead', 'date', 'time', 'place', 'address', 'note', 'bring'].forEach(function (k) { data[k] = (f.elements[k].value || '').trim(); });
+    if (!data.time) data.time = '00:00';
+    data.updatedAt = Date.now();
+    var btn = f.querySelector('button[type="submit"]'); if (btn) btn.disabled = true;
+    saveDoc(SITE_COLL, SITE_ID, data).then(function () {
+      site = Object.assign({}, SITE_DEFAULT, data);
+      renderSite();
+      closeSiteEdit();
+      toast('Home page updated.');
+    }, function (err) {
+      setMsg('site-msg', (err && err.message) || 'Could not save. Please try again.', false);
+    }).then(function () { if (btn) btn.disabled = false; });
+  }, true);
+
   /* ---------- Countdown ---------- */
   function tick() {
     var el = document.getElementById('countdown');
     if (!el) return;
-    var target = new Date('2026-12-25T00:00:00+02:00').getTime();
+    var target = siteTarget();
     var d = Math.max(0, target - Date.now());
     var parts = [
       [Math.floor(d / 86400000), 'days'],
@@ -1051,6 +1170,7 @@
       .then(function () { subscribeAll(); })
       .then(function () {
         startPlans();
+        startSite();
         openSection(currentSection());
       });
   }
@@ -1082,7 +1202,7 @@
     plansStarted = true;
     try {
       db.collection('plans').onSnapshot(function (snap) {
-        plansRows = docsFrom(snap);
+        plansRows = docsFrom(snap).filter(function (r) { return r.id !== SITE_ID; });
         renderPlans();
       });
     } catch (e) { plansStarted = false; }
@@ -1890,7 +2010,7 @@
     var box = document.getElementById('lightbox');
     if (box) { box.classList.remove('on'); box.innerHTML = ''; }
   }
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePhoto(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closePhoto(); closeSiteEdit(); } });
 
   /* ---------- Clicks (event delegation) ---------- */
   document.addEventListener('click', function (e) {
@@ -1898,6 +2018,10 @@
     function near(sel) { return t.closest ? t.closest(sel) : null; }
 
     if (justDragged) { justDragged = false; return; }
+    if (near('#site-edit-open')) { openSiteEdit(); return; }
+    if (near('#site-cancel')) { closeSiteEdit(); return; }
+    if (near('#site-dlg') && !near('.site-card')) { closeSiteEdit(); return; }
+    if (near('#site-dlg')) return;
     /* full-size view: a click anywhere except on the photo itself closes it */
     if (near('#lightbox')) {
       if (!near('#lightbox img, #lightbox video')) closePhoto();
