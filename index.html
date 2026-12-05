@@ -219,7 +219,8 @@
   .pbtn:hover{background:var(--forest);color:var(--ivory)}
   .photo{position:relative}
   #photo-grid .photo img,#photo-grid .photo video{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
-  .photo.dragging{opacity:.45;outline:2px dashed var(--red);outline-offset:2px}
+  .photo.dragging,#concert-list .item.dragging{opacity:.45;outline:2px dashed var(--red);outline-offset:2px}
+  #concert-list .item[data-id]{cursor:grab;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
   body.is-dragging, body.is-dragging *{cursor:grabbing !important;user-select:none !important}
   .drag-hint{text-transform:none;letter-spacing:.02em;color:var(--muted);margin-left:10px}
   .photo img,.photo video{-webkit-user-drag:none;user-select:none}
@@ -678,7 +679,7 @@
         </div>
       </div>
       <div class="pane pane-list">
-        <div class="kicker pane-k">Running order</div>
+        <div class="kicker pane-k">Running order <span class="drag-hint">Press and hold an act, then drag it to change the order.</span></div>
         <div class="list" id="concert-list"></div>
       </div>
     </div>
@@ -1286,7 +1287,7 @@
   function previewFor(key, rows) {
     var empty = 'Nothing yet. Tap to add.';
     if (key === 'concert') {
-      rows = rows.slice().sort(function (a, b) { return (a.at || 0) - (b.at || 0); });
+      rows = concertSort(rows);
       setPreview(key, previewList(rows.map(function (r) { return [r.performer, r.song].filter(Boolean).map(esc).join(' · '); }), empty));
     } else if (key === 'lunch') {
       var order = ['Starter', 'Salad', 'Side', 'Main', 'Dessert', 'Drinks', 'Booze', 'Other'];
@@ -1408,12 +1409,20 @@
     markEditing();
   }
 
+  function concertSort(rows) {
+    return rows.slice().sort(function (a, b) {
+      var oa = a.order == null ? 1e9 : a.order, ob = b.order == null ? 1e9 : b.order;
+      return oa - ob || (a.at || 0) - (b.at || 0);
+    });
+  }
+  var pendingConcert = null;
   function renderConcert(rows, offline) {
     var el = document.getElementById('concert-list');
     if (offline) { el.innerHTML = offlineHtml(); return; }
-    rows.sort(function (a, b) { return (a.at || 0) - (b.at || 0); });
+    if (dragState && dragState.kind === 'concert') { pendingConcert = rows; return; }
+    rows = concertSort(rows);
     el.innerHTML = rows.length ? rows.map(function (r) {
-      return '<div class="item"><div style="flex:1;min-width:0">' +
+      return '<div class="item" data-id="' + esc(r.id) + '"><div style="flex:1;min-width:0">' +
         '<div class="t">' + esc(r.song) + '</div>' +
         '<div class="m">' + [r.performer, r.duration].filter(Boolean).map(esc).join(' · ') + '</div>' +
         '<div class="m"><span class="tag">Instruments</span>' + esc(r.instruments) + '</div>' +
@@ -1891,18 +1900,26 @@
   /* ---------- Reordering photos by dragging ---------- */
   var dragState = null;
   var justDragged = false;
-  function cardUnder(x, y) {
+  var DRAG_ITEM = { photos: '#photo-grid .photo', concert: '#concert-list .item[data-id]' };
+  function cardUnder(x, y, kind) {
     var el = document.elementFromPoint(x, y);
-    return el && el.closest ? el.closest('#photo-grid .photo') : null;
+    return el && el.closest ? el.closest(DRAG_ITEM[kind || 'photos']) : null;
+  }
+  /* what can be picked up: a photo's picture, or a running-order entry (not its buttons) */
+  function dragStart(target) {
+    if (!target || !target.closest) return null;
+    var pic = target.closest('#photo-grid .photo img, #photo-grid .photo video');
+    if (pic) return { kind: 'photos', card: pic.closest('.photo') };
+    var item = target.closest('#concert-list .item[data-id]');
+    if (item && !target.closest('button')) return { kind: 'concert', card: item };
+    return null;
   }
   document.addEventListener('pointerdown', function (e) {
-    var grip = null;
-    var pic = e.target.closest && e.target.closest('#photo-grid .photo img, #photo-grid .photo video');
-    if (!(pic && e.pointerType === 'mouse' && e.button === 0)) return;
-    var card = e.target.closest('.photo');
-    if (!card) return;
-    dragState = { card: card, x: e.clientX, y: e.clientY, active: false };
-    if (grip) { e.preventDefault(); beginDrag(); }
+    if (!(e.pointerType === 'mouse' && e.button === 0)) return;
+    var st = dragStart(e.target);
+    if (!st) return;
+    if (st.kind === 'concert') e.preventDefault();   /* no text selection while moving an entry */
+    dragState = { card: st.card, kind: st.kind, x: e.clientX, y: e.clientY, active: false };
   });
   function beginDrag() {
     dragState.active = true;
@@ -1919,10 +1936,10 @@
     dragTo(e.clientX, e.clientY);
   }, { passive: false });
   function dragTo(x, y) {
-    var over = cardUnder(x, y);
+    var over = cardUnder(x, y, dragState.kind);
     if (over && over !== dragState.card) {
       var r = over.getBoundingClientRect();
-      var after = x > r.left + r.width / 2;
+      var after = dragState.kind === 'concert' ? y > r.top + r.height / 2 : x > r.left + r.width / 2;
       over.parentNode.insertBefore(dragState.card, after ? over.nextSibling : over);
     }
     var main = document.querySelector('main');
@@ -1931,18 +1948,28 @@
       if (y < mb.top + 50) main.scrollTop -= 12;
       else if (y > mb.bottom - 50) main.scrollTop += 12;
     }
+    var pane = dragState.card.closest('.pane');
+    if (pane && pane.scrollHeight > pane.clientHeight) {
+      var pb = pane.getBoundingClientRect();
+      if (y < pb.top + 40) pane.scrollTop -= 12;
+      else if (y > pb.bottom - 40) pane.scrollTop += 12;
+    }
+    if (window.innerHeight && document.documentElement.scrollHeight > window.innerHeight) {
+      if (y < 60) window.scrollBy(0, -12);
+      else if (y > window.innerHeight - 60) window.scrollBy(0, 12);
+    }
   }
 
   /* Phones: press and hold a photo for half a second, then drag it. A quick swipe still scrolls. */
   var hold = null;
   document.addEventListener('touchstart', function (e) {
-    var pic = e.target.closest && e.target.closest('#photo-grid .photo img, #photo-grid .photo video');
-    if (!pic || e.touches.length !== 1) return;
+    var st = dragStart(e.target);
+    if (!st || e.touches.length !== 1) return;
     var t = e.touches[0];
-    var card = pic.closest('.photo');
+    var card = st.card;
     hold = { x: t.clientX, y: t.clientY, card: card, timer: setTimeout(function () {
       if (!hold) return;
-      dragState = { card: card, x: hold.x, y: hold.y, active: false, touch: true };
+      dragState = { card: card, kind: st.kind, x: hold.x, y: hold.y, active: false, touch: true };
       beginDrag();
       try { if (navigator.vibrate) navigator.vibrate(15); } catch (err) {}
     }, 450) };
@@ -1966,7 +1993,7 @@
   document.addEventListener('touchend', endHold);
   document.addEventListener('touchcancel', endHold);
   document.addEventListener('contextmenu', function (e) {
-    if (e.target.closest && e.target.closest('#photo-grid .photo')) e.preventDefault();
+    if (e.target.closest && e.target.closest('#photo-grid .photo, #concert-list .item[data-id]')) e.preventDefault();
   });
   function saveOrder(ids) {
     var rows = rowsByColl.photos || [];
@@ -1979,6 +2006,22 @@
       }
     });
     previewFor('photos', rows);
+  }
+  function saveConcertOrder() {
+    var rows = rowsByColl.concert || [];
+    var ids = Array.prototype.map.call(document.querySelectorAll('#concert-list .item[data-id]'), function (c) { return c.getAttribute('data-id'); });
+    ids.forEach(function (id, i) {
+      rows.forEach(function (r) {
+        if (r.id === id && r.order !== i) {
+          r.order = i;
+          if (db) updateDoc('concert', id, { order: i }).catch(function (err) { toast('Could not save the new order: ' + ((err && err.message) || 'unknown')); });
+        }
+      });
+    });
+    var latest = pendingConcert || rows; pendingConcert = null;
+    renderConcert(latest, false);
+    previewFor('concert', rows);
+    markEditing();
   }
   function movePhoto(id, step) {
     var ids = photoSort(rowsByColl.photos || []).map(function (r) { return r.id; });
@@ -1997,6 +2040,7 @@
     if (!st.active) return;
     justDragged = true;
     setTimeout(function () { justDragged = false; }, 50);
+    if (st.kind === 'concert') { saveConcertOrder(); return; }
     var ids = Array.prototype.map.call(document.querySelectorAll('#photo-grid .photo'), function (c) { return c.getAttribute('data-id'); });
     saveOrder(ids);
     renderPhotos(rowsByColl.photos || [], false);
