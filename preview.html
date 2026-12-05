@@ -1021,6 +1021,23 @@
   .playlist-card .kicker{font-size:14px !important;letter-spacing:.12em !important}
   @media (max-width:380px){ .brand{font-size:15px !important;letter-spacing:0 !important} .menu-toggle{padding:0 8px !important;font-size:15px !important} .home-btn{width:34px !important;height:34px !important} header.top{gap:6px !important;padding:10px 10px !important} }
   .tag.tag-gold{background:#c39a48 !important;color:#1f1a12 !important;border-color:#c39a48 !important}
+  /* the pets around the site */
+  .dogs-wrap{width:min(16vw,230px) !important}
+  .dogs-wrap .bub-m{left:0;top:-26px}
+  @media (min-width:761px) and (max-height:700px){ .dogs-wrap{width:min(14vw,200px) !important} }
+  @media (min-width:761px) and (max-height:620px){ .dogs-wrap{width:min(12vw,170px) !important} }
+  @media (max-width:760px){ .dogs-wrap{width:190px !important} body #v-home .kit-hero{padding-bottom:104px !important} }
+  .day-card{display:grid !important;grid-template-columns:minmax(0,1fr) minmax(0,38%);gap:14px;align-items:end}
+  .card-pet{width:100%;max-width:260px;height:auto;justify-self:end}
+  @media (max-width:760px){ .day-card{grid-template-columns:1fr} .card-pet{max-width:230px;justify-self:center} }
+  .pane-deco{display:none}
+  @media (min-width:761px){
+    .pane-form:has(.pane-deco){display:flex;flex-direction:column}
+    .pane-deco{display:flex;flex:1 1 0;min-height:0;align-items:center;justify-content:center;padding:10px 0 0;overflow:hidden}
+    .pane-deco img{max-width:min(80%,320px);max-height:100%;width:auto;height:auto;object-fit:contain}
+    .pane-deco.too-small{visibility:hidden}
+  }
+  .day-card{align-items:start !important} .card-pet{align-self:end}
 </style>
 </head>
 <body>
@@ -1076,7 +1093,7 @@
       <button type="button" class="ghost site-edit-btn" id="site-edit-open">Edit details</button>
       
       
-      <div class="dogs-wrap" title="Miles and Ella"><img class="dogs-img" src="img/miles-and-ella.png" alt="Miles and Ella, our two dachshunds"><span class="bub bub-m">Woof! I'm Miles</span><span class="bub bub-f">Yip! I'm Ella</span></div>
+      <div class="dogs-wrap"><img class="dogs-img" src="img/all-pets.png" alt="The family pets"><span class="bub bub-m">Merry Christmas from all of us!</span></div>
       <div class="kit-text">
         <div class="kit-kicker">Christmas 2026</div>
         <h1 id="site-title">The Christmas Survival Kit</h1>
@@ -1108,7 +1125,7 @@
     <h2><img class="ico" src="img/bauble.png" alt="">Christmas Day</h2>
     <div class="rule"></div>
     <div class="day-grid">
-      <div class="card day-card">
+      <div class="card day-card"><div class="day-body">
         <div class="kicker">Where we gather</div>
         <h3 id="site-place">William &amp; Gill's home</h3>
         <p id="site-address">82 Upper Duthie Drive<br>Belvidere, Knysna</p>
@@ -1117,8 +1134,8 @@
           <a class="map-link wa-link" href="https://wa.me/27741608657?text=Hi%20Gill%2C%20about%20Christmas%3A%20" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v10H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>WhatsApp Gill</a>
         </div>
         <p class="note" id="site-note">Please confirm the address with William or Gill before the day.</p>
-      </div>
-      <div class="card day-card">
+      </div><img class="card-pet" src="img/miles-and-ella.png" alt="Miles and Ella"></div>
+      <div class="card day-card"><div class="day-body">
         <div class="kicker">What to bring</div>
         <ul class="prev wrap bring" id="site-bring">
           <li>Your Secret Santa gift (budget R300)</li>
@@ -1126,7 +1143,7 @@
           <li>Lots of Christmas cheer</li>
         </ul>
         <button type="button" class="ghost day-edit" data-site-edit>Edit these details</button>
-      </div>
+      </div><img class="card-pet" src="img/two-labs.png" alt="The two Labradors"></div>
     </div>
   </section>
 
@@ -1178,6 +1195,7 @@
             <div class="msg" id="food-msg"></div>
           </form>
         </div>
+        <div class="pane-deco"><img src="img/two-labs.png" alt="The two Labradors"></div>
       </div>
       <div class="pane pane-list">
         <h2 class="pane-h"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg>Menu</h2>
@@ -1206,6 +1224,7 @@
             <div class="msg" id="idea-msg"></div>
           </form>
         </div>
+        <div class="pane-deco"><img src="img/miles-and-ella.png" alt="Miles and Ella"></div>
       </div>
       <div class="pane pane-list">
         <h2 class="pane-h"><img class="ico" src="img/idea-bauble.png" alt="">All ideas</h2>
@@ -1230,6 +1249,7 @@
             <div class="msg" id="note-msg"></div>
           </form>
         </div>
+        <div class="pane-deco"><img src="img/white-cat.png" alt="The cat"></div>
       </div>
       <div class="pane pane-list">
         <h2 class="pane-h"><img class="ico" src="img/notes.png" alt="">Family notes</h2>
@@ -1547,6 +1567,14 @@
     d.classList.remove('barking'); void d.getBoundingClientRect(); d.classList.add('barking');
     clearTimeout(d._t); d._t = setTimeout(function () { d.classList.remove('barking'); }, 1600);
   });
+
+  function checkDecos() {
+    Array.prototype.forEach.call(document.querySelectorAll('.pane-deco'), function (d) {
+      d.classList.toggle('too-small', d.clientHeight < 90);
+    });
+  }
+  window.addEventListener('resize', function () { setTimeout(checkDecos, 50); });
+  setInterval(checkDecos, 1500);
 
   /* ---------- Countdown ---------- */
   function tick() {
