@@ -548,6 +548,8 @@
     .photo .cap{font-size:16px}
     .photo a{font-size:15px}
   }
+  #v-kids p.lead,#v-ideas p.lead{display:block}
+  @media (max-width:760px){ #v-kids p.lead,#v-ideas p.lead{font-size:17px;margin:0 0 10px} }
 </style>
 </head>
 <body>
@@ -708,7 +710,7 @@
         <div class="card">
           <form id="idea-form">
             <label>Your name (optional)<input name="by"></label>
-            <label>Your idea<textarea name="text" required></textarea></label>
+            <label>Your idea<textarea name="text" required placeholder="e.g. a game, an outing or a tradition"></textarea></label>
             <button type="submit">Suggest</button>
             <div class="msg" id="idea-msg"></div>
           </form>
@@ -734,7 +736,7 @@
               <label>Name (optional)<input name="name"></label>
               <label>Age<input name="age" type="number" min="0" max="18"></label>
             </div>
-            <label>My Christmas idea<textarea name="idea" required></textarea></label>
+            <label>My Christmas idea<textarea name="idea" required placeholder="e.g. build a gingerbread house, a treasure hunt"></textarea></label>
             <button type="submit">Send my idea</button>
             <div class="msg" id="kid-msg"></div>
           </form>
