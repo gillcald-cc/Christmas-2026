@@ -1008,6 +1008,10 @@
   #v-home .sleigh{top:66px !important;width:min(22vw,290px) !important;animation:flyTop 14s linear infinite 1.2s !important}
   @keyframes flyTop{0%{transform:translate(-110%,6px) rotate(-3deg);opacity:1}12%{transform:translate(10vw,-4px) rotate(-1deg)}24%{transform:translate(30vw,6px) rotate(-3deg)}36%{transform:translate(50vw,-4px) rotate(-1deg)}48%{transform:translate(70vw,6px) rotate(-3deg)}60%{transform:translate(90vw,-4px) rotate(-2deg)}68%{transform:translate(105vw,0);opacity:1}69%,100%{transform:translate(110vw,0);opacity:0}}
   @media (max-width:760px){ #v-home .sleigh{top:66px !important;width:200px !important} }
+  /* calmer top menu in Fraunces */
+  @media (min-width:761px){ nav.menu a{font-size:clamp(15px,1.12vw,19px) !important} .brand{font-size:clamp(20px,1.6vw,25px) !important} }
+  header.top.open nav.menu a{font-size:19px !important}
+  @media (max-width:760px){ .brand{font-size:17px !important} }
 </style>
 </head>
 <body>
