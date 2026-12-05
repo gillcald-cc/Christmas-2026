@@ -1067,42 +1067,6 @@
   html[data-bg] .card, html[data-bg] .item, html[data-bg] .kit-tile, html[data-bg] .kit-tile:hover, html[data-bg] .day-card{background:#ffffff !important}
   html[data-bg] body #v-home .kit-hero{background:#ffffff !important}
   html[data-bg="white"] .card, html[data-bg="white"] .item, html[data-bg="white"] .kit-tile{border-color:#e4ddd0 !important;box-shadow:0 2px 8px rgba(31,58,46,.07)}
-  /* ===== Notice board: sticky notes pinned to a cork board ===== */
-  #note-list{display:grid !important;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:26px 20px;align-items:start;align-content:start;padding:30px 22px 26px;min-height:240px;
-    background-color:#c49a6c;
-    background-image:radial-gradient(circle at 20% 30%,rgba(90,55,25,.35) 1px,transparent 1.6px),radial-gradient(circle at 70% 60%,rgba(90,55,25,.3) 1.2px,transparent 1.8px),radial-gradient(circle at 40% 80%,rgba(255,240,210,.25) 1px,transparent 1.6px),radial-gradient(circle at 85% 15%,rgba(90,55,25,.25) .8px,transparent 1.4px),linear-gradient(135deg,#caa173,#b98b5c);
-    background-size:9px 9px,13px 13px,11px 11px,7px 7px,100% 100%;
-    border:12px solid #7a4f2e;border-image:linear-gradient(135deg,#8a5a34,#5e3b20 50%,#8a5a34) 1;
-    box-shadow:inset 0 0 18px rgba(60,35,15,.45),0 6px 16px rgba(31,58,46,.18);position:relative}
-  #note-list::before{content:"";position:absolute;top:-22px;right:-18px;width:64px;height:64px;background:url(img/holly.png) center/contain no-repeat;z-index:3;transform:rotate(18deg)}
-  #note-list .item.sticky{position:relative;display:flex;flex-direction:column;gap:6px;border:0 !important;border-radius:2px;padding:24px 16px 14px;min-height:170px;
-    transform:rotate(var(--tilt,0deg));box-shadow:0 10px 14px -6px rgba(40,25,10,.45),0 2px 3px rgba(40,25,10,.25);transition:transform .2s ease,box-shadow .2s ease}
-  #note-list .item.sticky:hover{transform:rotate(0deg) scale(1.02);box-shadow:0 16px 22px -8px rgba(40,25,10,.5);z-index:2}
-  html #note-list .item.sticky.c0{background:linear-gradient(180deg,#fff6c9,#fdeeb0) !important}
-  html #note-list .item.sticky.c1{background:linear-gradient(180deg,#e6f1df,#d4e7cb) !important}
-  html #note-list .item.sticky.c2{background:linear-gradient(180deg,#fde4e1,#f8d2cd) !important}
-  html #note-list .item.sticky.c3{background:linear-gradient(180deg,#fffdf8,#f4ecdc) !important}
-  html #note-list .item.sticky.imp{background:linear-gradient(180deg,#b33a45,#9b2c37) !important;color:#fff}
-  #note-list .sticky.imp .t,#note-list .sticky.imp .m,#note-list .sticky.imp .c-meta{color:#fff !important}
-  #note-list .sticky.imp .tag-red{background:#fff !important;color:var(--red) !important}
-  #note-list .sticky.imp .ghost{color:#fff !important;border-color:#fff !important}
-  /* the pin */
-  #note-list .sticky::before{content:"";position:absolute;top:-8px;left:50%;width:20px;height:20px;margin-left:-10px;border-radius:50%;
-    box-shadow:0 3px 4px rgba(0,0,0,.35);background:radial-gradient(circle at 35% 30%,#fff 0 2px,#d8434f 3px,#8f1f29 100%)}
-  #note-list .sticky.p1::before{background:radial-gradient(circle at 35% 30%,#fff 0 2px,#3f7a55 3px,#1f3a2e 100%)}
-  #note-list .sticky.p2::before{background:radial-gradient(circle at 35% 30%,#fff 0 2px,#e3c06a 3px,#a8823f 100%)}
-  #note-list .sticky.imp::before{background:radial-gradient(circle at 35% 30%,#fff 0 2px,#e3c06a 3px,#a8823f 100%)}
-  #note-list .sticky .t{font-size:20px;line-height:1.3;color:#2a2520 !important}
-  #note-list .sticky .m{font-size:14px;color:#4e473e}
-  #note-list .sticky .comment{background:rgba(255,255,255,.55);border-left-color:rgba(122,79,46,.5);font-size:15px}
-  #note-list .sticky .c-form input{background:rgba(255,255,255,.85);font-size:15px !important}
-  #note-list .sticky .row-btns{margin-top:4px}
-  #note-list .sticky .row-btns .ghost{background:rgba(255,255,255,.5)}
-  #note-list .board-empty{grid-column:1/-1;align-self:center;justify-self:center;background:#fff6c9;padding:22px 26px;font-size:19px;transform:rotate(-1.5deg);box-shadow:0 10px 14px -6px rgba(40,25,10,.45);position:relative}
-  #note-list .board-empty::before{content:"";position:absolute;top:-8px;left:50%;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 2px,#d8434f 3px,#8f1f29 100%);box-shadow:0 3px 4px rgba(0,0,0,.35)}
-  #v-notes .pane-list{overflow:auto;padding:12px 14px 8px 2px}
-  @media (max-width:760px){ #note-list{grid-template-columns:1fr;padding:26px 16px 22px;border-width:9px} #note-list::before{width:50px;height:50px;top:-16px;right:-10px} }
-  @media (prefers-reduced-motion:reduce){ #note-list .item.sticky{transition:none} }
   .day-card p.day-arrive{display:inline-block;font-size:19px;letter-spacing:.04em;color:#fff;background:var(--red);padding:3px 12px;border-radius:2px;margin:0 0 10px}
   .day-card{grid-template-columns:1fr !important}
   .day-card .day-intro{font-size:19px;margin:2px 0 6px;color:#2f2a25}
@@ -1119,26 +1083,7 @@
   @media (min-width:761px) and (max-height:700px){ .dogs-wrap{width:min(19vw,270px) !important} }
   @media (min-width:761px) and (max-height:620px){ .dogs-wrap{width:min(16vw,220px) !important} }
   @media (max-width:760px){ .dogs-wrap{width:240px !important} body #v-home .kit-hero{padding-bottom:128px !important} }
-  /* ===== Sticky notes: square, bright, handwritten ===== */
-  html #note-list .item.sticky{min-height:210px;padding:26px 16px 12px !important;border-radius:0 0 2px 2px;
-    box-shadow:0 1px 1px rgba(0,0,0,.12),0 12px 16px -10px rgba(40,25,10,.55),inset 0 -14px 18px -14px rgba(0,0,0,.12) !important}
-  html #note-list .item.sticky::after{content:"";position:absolute;right:0;bottom:0;width:28px;height:28px;
-    background:linear-gradient(135deg,rgba(0,0,0,0) 50%,rgba(0,0,0,.08) 50%,rgba(255,255,255,.55) 60%,rgba(0,0,0,.05) 100%);border-top-left-radius:6px}
-  html #note-list .item.sticky.c0{background:#fff27a !important}
-  html #note-list .item.sticky.c1{background:#c8f0b8 !important}
-  html #note-list .item.sticky.c2{background:#ffc9d6 !important}
-  html #note-list .item.sticky.c3{background:#ffdba6 !important}
-  html #note-list .item.sticky.imp{background:#ff8f8f !important;color:#2a1414}
-  html #note-list .sticky.imp .t, html #note-list .sticky.imp .m, html #note-list .sticky.imp .c-meta{color:#2a1414 !important}
-  html #note-list .sticky.imp .tag-red{background:#7d2b33 !important;color:#fff !important}
-  html #note-list .sticky.imp .ghost{color:#2a1414 !important;border-color:#2a1414 !important}
-  html body #note-list .sticky .t, html body #note-list .sticky .c-text{font-family:'Caveat','Segoe Print','Bradley Hand',cursive !important;font-weight:700 !important}
-  html body #note-list .sticky .t{font-size:30px !important;line-height:1.1 !important;color:#2a2520}
-  html body #note-list .sticky .c-text{font-size:22px;line-height:1.1}
-  html body #note-list .sticky .m{font-family:'Caveat',cursive !important;font-size:19px !important;font-weight:500 !important}
-  html #note-list .sticky .comment{background:rgba(255,255,255,.45)}
-  /* clear Edit and Remove on every note */
-  html #note-list .sticky .row-btns{display:flex;gap:8px;margin-top:auto;padding-top:8px;border-top:1px dashed rgba(60,40,20,.25)}
+  html #note-list .sticky .row-btns{display:flex;gap:8px;margin-top:auto;padding-top:8px}
   html #note-list .sticky .row-btns .ghost{background:rgba(255,255,255,.7) !important;color:#2a2520 !important;border:1px solid rgba(42,37,32,.55) !important;font-size:12px !important;padding:5px 12px !important}
   html #note-list .sticky .row-btns .ghost[data-edit]::before{content:"✎ "}
   html #note-list .sticky .row-btns .ghost[data-remove]::before{content:"✕ "}
@@ -1149,6 +1094,48 @@
   @media (max-width:760px){ .ribbon img.bow{width:96px !important} }
   /* no pets on the landing page */
   @media (max-width:760px){ body #v-home .kit-hero{padding-bottom:22px !important} }
+  /* ===== Notice Board v3: illustrated cork board + ivory memo cards ===== */
+  #note-list{display:grid !important;align-items:start;align-content:start;flex:0 0 auto !important;overflow:visible !important;position:relative}
+  #note-list .item.sticky{position:relative;display:flex;flex-direction:column;gap:6px;border:0 !important;transition:transform .2s ease,box-shadow .2s ease}
+  #note-list .sticky .m{font-size:14px;color:#4e473e}
+  #note-list .sticky .c-form input{background:rgba(255,255,255,.85);font-size:15px !important}
+  #note-list .board-empty{grid-column:1/-1;justify-self:center;position:relative;transform:rotate(-1.5deg);box-shadow:0 10px 14px -6px rgba(40,25,10,.45)}
+  #note-list .sticky::before,#note-list .board-empty::before{content:"";position:absolute;left:50%;border-radius:50%}
+  #note-list .board-empty::before{top:-10px;width:24px;height:24px;margin-left:-12px;background:radial-gradient(circle at 34% 30%,#fff 0 2.5px,#b0414b 3.5px,#8e2632 60%,#6d1a24 100%);box-shadow:0 3px 4px rgba(0,0,0,.35)}
+  #note-list .item.sticky::after{content:"";position:absolute}
+  @media (prefers-reduced-motion:reduce){ #note-list .item.sticky{transition:none} }
+  html #note-list{background:none !important;box-shadow:0 6px 16px rgba(31,58,46,.18) !important;border-style:solid !important;border-width:40px !important;
+    border-image:url(img/corkboard.jpg) 52 fill / 40px stretch !important;padding:18px 14px 20px !important;gap:30px 22px !important;
+    grid-template-columns:repeat(auto-fill,minmax(250px,1fr)) !important;min-height:260px}
+  html #note-list::before{display:none !important}
+  html #note-list .item.sticky{background:linear-gradient(180deg,#fbf3e4,#f5ead6) !important;color:#2a2520;border-radius:12px !important;
+    padding:30px 18px 12px 34px !important;min-height:0 !important;transform:rotate(calc(var(--tilt,0deg) * .4));
+    box-shadow:0 1px 2px rgba(60,35,15,.2),0 10px 18px -8px rgba(60,35,15,.45) !important;
+    background-image:linear-gradient(90deg,transparent 21px,rgba(200,80,80,.55) 21px,rgba(200,80,80,.55) 22.5px,transparent 22.5px),
+      linear-gradient(180deg,transparent 15px,rgba(201,165,92,.75) 15px,rgba(201,165,92,.75) 16.5px,transparent 16.5px),
+      linear-gradient(180deg,#fbf3e4,#f5ead6) !important}
+  html #note-list .item.sticky:hover{transform:rotate(0) scale(1.015)}
+  /* burgundy drawing pin */
+  html #note-list .item.sticky::before{top:-10px !important;width:24px !important;height:24px !important;margin-left:-12px !important;
+    background:radial-gradient(circle at 34% 30%,#fff 0 2.5px,#b0414b 3.5px,#8e2632 60%,#6d1a24 100%) !important;box-shadow:0 3px 4px rgba(0,0,0,.35) !important}
+  /* folded gold corner */
+  html #note-list .item.sticky::after{width:30px !important;height:30px !important;right:0;bottom:0;border-radius:0 0 12px 0;
+    background:linear-gradient(135deg,transparent 50%,#c9a55c 50%,#b08d57 100%) !important;box-shadow:-2px -2px 4px rgba(60,35,15,.15)}
+  /* holly accent */
+  html #note-list .item.sticky .memo-holly{position:absolute;top:4px;right:10px;width:34px;height:34px;background:url(img/holly.png) center/contain no-repeat}
+  html body #note-list .sticky .t{font-family:'Caveat',cursive !important;font-weight:700 !important;font-size:31px !important;line-height:1.12 !important;color:#24432f !important;margin-top:4px}
+  html body #note-list .sticky .memo-sign{font-family:'Caveat',cursive !important;font-weight:700 !important;font-size:26px;color:#24432f;margin-top:10px}
+  html body #note-list .sticky .memo-date{font-size:13px;color:#6b6155;letter-spacing:.04em}
+  html #note-list .item.sticky.imp{box-shadow:0 0 0 2px #8e2632,0 10px 18px -8px rgba(60,35,15,.45) !important}
+  html #note-list .sticky.imp .t, html #note-list .sticky.imp .memo-sign{color:#24432f !important}
+  html #note-list .sticky.imp .ghost{color:#2a2520 !important;border-color:rgba(42,37,32,.55) !important}
+  html #note-list .sticky .tag-red{align-self:flex-start}
+  html #note-list .sticky .comments{margin-top:10px}
+  html #note-list .sticky .comment{background:rgba(255,255,255,.6);border-left-color:#c9a55c}
+  html body #note-list .sticky .c-text{font-family:'Caveat',cursive !important;font-weight:700 !important;font-size:23px;color:#24432f}
+  html #note-list .sticky .row-btns{border-top:1px dashed rgba(122,79,46,.3)}
+  html #note-list .board-empty{background:#fbf3e4;border-radius:12px;font-family:'Caveat',cursive;font-size:28px;color:#24432f;padding:26px 30px}
+  @media (max-width:760px){ html #note-list{border-width:28px !important;border-image:url(img/corkboard.jpg) 52 fill / 28px stretch !important;padding:16px 6px 18px !important;grid-template-columns:1fr !important} }
 </style>
 </head>
 <body>
@@ -2218,12 +2205,13 @@
     });
     el.innerHTML = rows.length ? rows.map(function (r) {
       var meta = [r.by ? 'From ' + r.by : '', fmtPosted(r.at)].filter(Boolean).join(' · ');
+      var sign = (r.by ? '<div class="memo-sign">Love, ' + esc(r.by) + '</div>' : '') + (r.at ? '<div class="memo-date">' + esc(fmtPosted(r.at)) + '</div>' : '');
       var h = 0; String(r.id).split('').forEach(function (ch) { h = (h * 31 + ch.charCodeAt(0)) % 997; });
       var tilt = ((h % 9) - 4) * 0.6, colour = r.important ? 'imp' : 'c' + (h % 4), pin = 'p' + (h % 3);
-      return '<div class="item sticky ' + colour + ' ' + pin + (r.important ? ' note-important' : '') + '" style="--tilt:' + tilt.toFixed(1) + 'deg"><div style="flex:1;min-width:0">' +
+      return '<div class="item sticky ' + colour + ' ' + pin + (r.important ? ' note-important' : '') + '" style="--tilt:' + tilt.toFixed(1) + 'deg"><span class="memo-holly" aria-hidden="true"></span><div style="flex:1;min-width:0">' +
         (r.important ? '<span class="tag tag-red">Important</span>' : '') +
         '<div class="t note-text"' + (r.important ? ' style="margin-top:4px"' : '') + '>' + esc(r.text) + '</div>' +
-        (meta ? '<div class="m">' + esc(meta) + '</div>' : '') + commentsHtml(r) + '</div>' + editRemoveButtons('plans', r.id) + '</div>';
+        sign + commentsHtml(r) + '</div>' + editRemoveButtons('plans', r.id) + '</div>';
     }).join('') : '<div class="board-empty">Nothing pinned up yet. Add the first note.</div>';
     Object.keys(typed).forEach(function (id) {
       var f = el.querySelector('form[data-comment-for="' + id + '"]');
