@@ -316,7 +316,8 @@
     .explore .prev{font-size:14px}
     .explore .prev-empty{font-size:14px}
     .prev{font-size:15px;line-height:1.2}
-    .prev li:nth-child(n+3){display:none}
+    .explore .prev li:nth-child(n+3){display:none}
+    #prev-before li:nth-child(n+5){display:none}
     .prev-empty{font-size:14px}
     .prev-photos{gap:4px}
     .view[data-pane] .pane-form form{gap:6px}
@@ -1126,6 +1127,7 @@
         var items = list.children;
         for (var i = 0; i < items.length; i++) items[i].style.display = '';
         if (!boxes[b].offsetParent || boxes[b].clientHeight < 10) continue;   /* hidden page: measure later */
+        if (boxes[b].id === 'prev-before' && window.matchMedia('(max-width:760px)').matches) continue;   /* phone page scrolls: no trimming */
         var room = boxes[b].clientHeight - 2;
         var shown = items.length;
         while (shown > 0 && list.scrollHeight > room) {
