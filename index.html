@@ -550,6 +550,18 @@
   }
   #v-kids p.lead,#v-ideas p.lead{display:block}
   @media (max-width:760px){ #v-kids p.lead,#v-ideas p.lead{font-size:17px;margin:0 0 10px} }
+  .menu-toggle{display:none}
+  @media (max-width:760px){
+    header.top{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px}
+    .lhs{gap:8px;justify-content:flex-start}
+    .menu-toggle{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:auto;height:38px;margin:0;padding:0 12px;background:transparent;border:1px solid var(--gold);border-radius:19px;color:var(--gold-soft);font-family:var(--serif);font-size:17px;letter-spacing:.02em;text-transform:none;box-shadow:none}
+    .menu-toggle:hover,.menu-toggle[aria-expanded="true"]{background:var(--forest-2);color:#fff}
+    nav.menu{display:none}
+    header.top.open nav.menu{display:flex;flex-direction:column;flex-basis:100%;gap:2px;padding:6px 0 2px;border-top:1px solid rgba(176,141,87,.45)}
+    header.top.open nav.menu a{font-size:21px;padding:11px 12px;text-align:left}
+    header.top.open nav.menu a.on{box-shadow:inset 3px 0 0 var(--red)}
+  }
+  @media (max-width:370px){ .brand{font-size:18px} .menu-toggle{padding:0 10px;font-size:16px} .home-btn{padding:0 9px} }
 </style>
 </head>
 <body>
@@ -576,7 +588,8 @@
     </a>
     <div class="brand">Christmas <span>2026</span></div>
   </div>
-  <nav class="menu">
+  <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="main-menu"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button>
+  <nav class="menu" id="main-menu">
     <a data-v="home" class="menu-home" aria-label="Home" title="Home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg></a>
     <a data-v="plans">Plans</a>
     <a data-v="lunch">Lunch</a>
@@ -2015,12 +2028,23 @@
   }
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closePhoto(); closeSiteEdit(); } });
 
+  /* ---------- Phone menu button ---------- */
+  function setMenu(open) {
+    var h = document.querySelector('header.top'), b = document.getElementById('menu-toggle');
+    if (!h || !b) return;
+    h.classList.toggle('open', !!open);
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  window.addEventListener('hashchange', function () { setMenu(false); });
+
   /* ---------- Clicks (event delegation) ---------- */
   document.addEventListener('click', function (e) {
     var t = e.target;
     function near(sel) { return t.closest ? t.closest(sel) : null; }
 
     if (justDragged) { justDragged = false; return; }
+    if (near('#menu-toggle')) { setMenu(!document.querySelector('header.top').classList.contains('open')); return; }
+    if (!near('header.top')) setMenu(false);
     if (near('#site-edit-open')) { openSiteEdit(); return; }
     if (near('#site-cancel')) { closeSiteEdit(); return; }
     if (near('#site-dlg') && !near('.site-card')) { closeSiteEdit(); return; }
@@ -2053,7 +2077,7 @@
     if (editBtn && !EDITABLE[editBtn.getAttribute('data-edit')]) { startEdit(editBtn.getAttribute('data-edit')); return; }
 
     var link = near('[data-v]');
-    if (link) { e.preventDefault(); showSection(link.getAttribute('data-v')); return; }
+    if (link) { e.preventDefault(); setMenu(false); showSection(link.getAttribute('data-v')); return; }
 
     var btn = near('button');
     if (!btn) return;
