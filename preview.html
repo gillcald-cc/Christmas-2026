@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Christmas Survival Kit</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&display=swap" rel="stylesheet">
 <style>
   :root{
     --ivory:#f7f3ea; --paper:#fffdf8; --forest:#1f3a2e; --forest-2:#2d4a3c;
@@ -1038,6 +1038,23 @@
     .pane-deco.too-small{visibility:hidden}
   }
   .day-card{align-items:start !important} .card-pet{align-self:end}
+  /* classier weights: titles SemiBold, everything else regular */
+  html body *{font-weight:400 !important}
+  html body h1, html body h2, html body h3, html body .brand, html body .kit-n, html body .big-date, html body .plan-title, html body .playlist-name,
+  html body .cel-big, html body .countdown b, html body .item .t, html body .tile .n{font-weight:600 !important}
+  html body .kicker, html body .kit-kicker, html body .kit-until, html body .tag, html body .mtoggle button, html body button[type="submit"], html body .bub, html body label{font-weight:500 !important}
+  html body .kit-sub{font-style:italic;font-weight:400 !important}
+  .ev.ev-off{text-decoration:line-through;opacity:.6}
+  .dot.dot-off{background:transparent !important;border:1.5px solid var(--red)}
+  .plan-off .plan-title{text-decoration:line-through;color:#8a7f73 !important}
+  .plan-off .plan-line{opacity:.7}
+  .plan-danger{display:grid;gap:8px;margin-top:6px;padding-top:10px;border-top:1px dashed var(--line)}
+  .btn-red{background:var(--red) !important;color:#fff !important}
+  .btn-red-outline{color:var(--red) !important;border-color:var(--red) !important}
+  .plan-danger .hint{font-size:15px;color:#4e473e}
+  .confirming{background:var(--red) !important;color:#fff !important;border-color:var(--red) !important;width:auto !important;padding-left:10px !important;padding-right:10px !important;font-size:12px !important;white-space:nowrap}
+  .comment .c-del.confirming{position:absolute;right:4px;top:4px;height:auto;padding:3px 8px !important;border-radius:3px}
+  .plan-off .tag{align-self:flex-start;display:inline-block;width:auto}
 </style>
 </head>
 <body>
@@ -1888,7 +1905,7 @@
     var today = keyFor(t.getFullYear(), t.getMonth(), t.getDate());
     var rows = plansRows.filter(function (r) { return r.date >= today; })
       .sort(function (a, b) { return (a.date || '').localeCompare(b.date || '') || (a.time || '').localeCompare(b.time || ''); });
-    setPreview('plans', previewList(rows.map(function (r) { return esc(fmtDate(r.date)) + ' · ' + esc(r.title); }), 'Nothing coming up. Tap to add.', 12));
+    setPreview('plans', previewList(rows.map(function (r) { return esc(fmtDate(r.date)) + ' · ' + esc(r.title) + (r.cancelled ? ' (cancelled)' : ''); }), 'Nothing coming up. Tap to add.', 12));
     var before = document.getElementById('prev-before');
     if (before) {
       var soon = rows.slice(0, 8).map(function (r) {
@@ -2240,11 +2257,11 @@
       var xmas = calYear === 2026 && calMonth === 11 && n === 25;
       var dots = '';
       if (xmas) dots += '<span class="dot wine"></span>';
-      for (var k = 0; k < count; k++) dots += '<span class="dot"></span>';
+      plansOn(key).forEach(function (r) { dots += '<span class="dot' + (r.cancelled ? ' dot-off' : '') + '"></span>'; });
       var evs = '';
       if (xmas) evs += '<span class="ev xmas-ev">Christmas Day</span>';
       plansOn(key).forEach(function (r) {
-        evs += '<span class="ev">' + esc(r.title) + '</span>';
+        evs += '<span class="ev' + (r.cancelled ? ' ev-off' : '') + '">' + esc(r.title) + '</span>';
       });
       html += '<button class="day' + (xmas ? ' xmas' : '') + (key === selectedDay ? ' sel' : '') + '" data-day="' + key + '">' +
         '<span class="num">' + n + '</span>' +
@@ -2269,6 +2286,15 @@
   }
   function planCard(r) {
     var joiners = r.joiners || [];
+    if (r.cancelled) {
+      return '<div class="plan-big plan-off">' +
+        '<span class="tag tag-red">Cancelled</span>' +
+        '<div class="plan-title">' + esc(r.title) + '</div>' +
+        (r.time ? '<div class="plan-line">Time: ' + esc(r.time) + '</div>' : '') +
+        (r.location ? '<div class="plan-line">Where: ' + esc(r.location) + '</div>' : '') +
+        '<button class="ghost big-btn" data-edit="' + esc(r.id) + '">Edit this plan</button>' +
+        '</div>';
+    }
     return '<div class="plan-big">' +
       '<div class="plan-title">' + esc(r.title) + '</div>' +
       (r.time ? '<div class="plan-line">Time: ' + esc(r.time) + '</div>' : '') +
@@ -2303,7 +2329,7 @@
     var items = plansOn(selectedDay);
     list.innerHTML = items.length ? items.map(planCard).join('') : '<div class="empty">Nothing planned for this day yet.</div>';
     var jb = document.querySelector('.join-box');
-    if (jb) jb.style.display = items.some(wantsRsvp) ? '' : 'none';
+    if (jb) jb.style.display = items.some(function (r) { return wantsRsvp(r) && !r.cancelled; }) ? '' : 'none';
     if (!addingPlan) {
       addBox.innerHTML = '<button class="big-btn" id="open-add">+ Add a plan for this day</button>';
     }
@@ -2343,6 +2369,32 @@
     f.elements.rsvp.checked = wantsRsvp(item);
     var sb = f.querySelector('button[type="submit"]');
     if (sb) sb.textContent = 'Save changes';
+    var close = document.getElementById('cancel-add');
+    if (close) {
+      close.textContent = 'Close without saving';
+      var extra = document.createElement('div');
+      extra.className = 'plan-danger';
+      extra.innerHTML = (item.cancelled
+        ? '<button type="button" class="big-btn" id="plan-uncancel">It\'s back on: undo the cancellation</button>'
+        : '<button type="button" class="big-btn btn-red" id="plan-cancel">Cancel this plan</button>') +
+        '<button type="button" class="ghost big-btn btn-red-outline" id="plan-delete">Delete it from the calendar</button>' +
+        '<div class="hint">Cancelling keeps it on the calendar, crossed out, so everyone knows it is off.</div>';
+      close.parentNode.insertBefore(extra, close.nextSibling);
+    }
+  }
+  function setCancelled(id, on) {
+    for (var i = 0; i < plansRows.length; i++) { if (plansRows[i].id === id) plansRows[i].cancelled = on; }
+    editingPlanId = null; addingPlan = false; renderPlans();
+    if (!db) return;
+    updateDoc('plans', id, { cancelled: on }).then(function () { toast(on ? 'Plan cancelled. Everyone will see it crossed out.' : 'The plan is back on.'); },
+      function (err) { toast('Could not save that: ' + (err && err.message ? err.message : 'unknown error')); });
+  }
+  function deletePlan(id) {
+    plansRows = plansRows.filter(function (r) { return r.id !== id; });
+    editingPlanId = null; addingPlan = false; renderPlans();
+    if (!db) return;
+    deleteDoc('plans', id).then(function () { toast('Plan deleted.'); },
+      function (err) { toast('Could not delete it: ' + (err && err.message ? err.message : 'unknown error')); });
   }
 
   function saveEdit(form) {
@@ -2743,6 +2795,24 @@
   }
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closePhoto(); closeSiteEdit(); } });
 
+  /* ---------- Remove buttons need a second tap ---------- */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-remove], [data-del-comment], [data-drop]');
+    if (!b) return;
+    if (b.getAttribute('data-sure') === '1') return;          /* second tap: let it through */
+    e.preventDefault(); e.stopPropagation();
+    var small = b.matches('[data-del-comment], [data-drop]');
+    b.setAttribute('data-sure', '1');
+    b.setAttribute('data-was', b.innerHTML);
+    b.classList.add('confirming');
+    b.innerHTML = small ? 'Remove?' : 'Tap again to remove';
+    clearTimeout(b._sureT);
+    b._sureT = setTimeout(function () {
+      if (!b.isConnected) return;
+      b.removeAttribute('data-sure'); b.classList.remove('confirming'); b.innerHTML = b.getAttribute('data-was');
+    }, 4000);
+  }, true);
+
   /* ---------- Phone menu button ---------- */
   function setMenu(open) {
     var h = document.querySelector('header.top'), b = document.getElementById('menu-toggle');
@@ -2788,6 +2858,13 @@
     if (near('#day-back')) { setPane(document.getElementById('v-plans'), 'cal'); return; }
     if (near('#open-add')) { editingPlanId = null; openAddForm(); return; }
     if (near('#cancel-add')) { addingPlan = false; editingPlanId = null; renderPlans(); return; }
+    if (near('#plan-cancel')) { setCancelled(editingPlanId, true); return; }
+    if (near('#plan-uncancel')) { setCancelled(editingPlanId, false); return; }
+    var del = near('#plan-delete');
+    if (del) {
+      if (del.getAttribute('data-sure') !== '1') { del.setAttribute('data-sure', '1'); del.textContent = 'Tap again to delete it for everyone'; return; }
+      deletePlan(editingPlanId); return;
+    }
     var editBtn = near('[data-edit]');
     if (editBtn && !EDITABLE[editBtn.getAttribute('data-edit')]) { startEdit(editBtn.getAttribute('data-edit')); return; }
 
