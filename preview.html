@@ -1143,6 +1143,12 @@
   html #note-list .sticky .row-btns .ghost[data-edit]::before{content:"✎ "}
   html #note-list .sticky .row-btns .ghost[data-remove]::before{content:"✕ "}
   html #note-list .sticky .row-btns .ghost.confirming::before{content:""}
+  /* the new bow picture */
+  .ribbon img.bow{width:104px !important;height:auto !important;transform:translate(-50%,-50%) !important;animation:bowIn2 .9s cubic-bezier(.3,1.5,.5,1) both .2s !important}
+  @keyframes bowIn2{from{transform:translate(-50%,-160%) scale(.4);opacity:0}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
+  @media (max-width:760px){ .ribbon img.bow{width:96px !important} }
+  /* no pets on the landing page */
+  @media (max-width:760px){ body #v-home .kit-hero{padding-bottom:22px !important} }
 </style>
 </head>
 <body>
@@ -1197,7 +1203,7 @@
       <svg class="kit-bauble" viewBox="0 0 54 64" aria-hidden="true"><rect x="23" y="0" width="8" height="6" fill="#b08d57"/><rect x="20" y="5" width="14" height="5" rx="1" fill="#b08d57"/><circle cx="27" cy="38" r="22" fill="#7d2b33"/><circle cx="27" cy="38" r="22" fill="none" stroke="#b08d57" stroke-width="1"/><path d="M14 30 Q27 24 40 30" stroke="#d9c7a3" stroke-width="1.2" fill="none" opacity=".8"/><ellipse cx="19" cy="30" rx="3.5" ry="7" fill="#fffdf8" opacity=".2" transform="rotate(20 19 30)"/></svg>
       
       
-      <div class="dogs-wrap"><img class="dogs-img" src="img/all-pets.png" alt="The family pets"><span class="bub bub-m">Woof!</span></div>
+      
       <div class="kit-text">
         <div class="kit-kicker">Christmas 2026</div>
         <h1 id="site-title">The Christmas Survival Kit</h1>
@@ -1210,7 +1216,7 @@
       </div>
     </div>
     <div class="ribbon" aria-hidden="true">
-      <svg class="bow" viewBox="0 0 120 64"><path d="M60 30C44 8 18 4 12 14s8 30 48 20z" fill="#9c2f3a" stroke="#d4b06a" stroke-width="2"/><path d="M60 30C76 8 102 4 108 14s-8 30-48 20z" fill="#9c2f3a" stroke="#d4b06a" stroke-width="2"/><path d="M56 34l-14 28 10-3 6 5 2-28zM64 34l14 28-10-3-6 5-2-28z" fill="#86252f" stroke="#d4b06a" stroke-width="1.6"/><circle cx="60" cy="31" r="9" fill="#86252f" stroke="#d4b06a" stroke-width="2"/></svg>
+      <img class="bow" src="img/bow.png" alt="">
     </div>
     <div class="kit-tiles">
       <a class="kit-tile" data-v="day" style="--a:spinA;--b:spinB;--c:spinI;--i:0"><img class="kit-ico" src="img/bauble.png" alt=""><span class="kit-n">Christmas Day</span><span class="kit-c">Where, when and what to bring</span></a>
