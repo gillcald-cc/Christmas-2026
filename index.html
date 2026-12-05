@@ -1148,6 +1148,13 @@
   html #note-list .sticky .row-btns{border-top:1px dashed rgba(122,79,46,.3)}
   html #note-list .board-empty{background:#fbf3e4;border-radius:12px;font-family:'Caveat',cursive;font-size:28px;color:#24432f;padding:26px 30px}
   @media (max-width:760px){ html #note-list{border-width:28px !important;border-image:url(img/corkboard.jpg) 52 fill / 28px stretch !important;padding:16px 6px 18px !important;grid-template-columns:1fr !important} }
+  /* smaller, neater controls on the memo cards */
+  html body #note-list .sticky .c-form{gap:6px}
+  html body #note-list .sticky .c-form input{font-size:14px !important;padding:4px 8px !important;height:30px}
+  html body #note-list .sticky .c-form button{font-size:10.5px !important;padding:4px 9px !important;letter-spacing:.08em;height:30px}
+  html body #note-list .sticky .row-btns{gap:6px;padding-top:6px}
+  html body #note-list .sticky .row-btns .ghost{font-size:10.5px !important;padding:3px 8px !important;letter-spacing:.06em}
+  html body #note-list .sticky .memo-date{font-size:12px}
 </style>
 </head>
 <body>
@@ -1237,7 +1244,7 @@
       <div class="card day-card"><div class="day-body">
         <div class="kicker">Where we gather</div>
         <h3 id="site-place">William &amp; Gill's Home</h3>
-        <p class="day-arrive" id="site-arrive">Lunch from 11am</p>
+        <p class="day-arrive" id="site-arrive">Come any time from 11am</p>
         <p id="site-address">82 Upper Duthie Drive<br>Belvidere, Knysna</p>
         <div class="link-row">
           <a class="map-link" id="site-map" href="https://www.google.com/maps/search/?api=1&amp;query=82%20Upper%20Duthie%20Drive%2C%20Belvidere%2C%20Knysna%2C%20South%20Africa" target="_blank" rel="noopener">Open in Google Maps</a>
@@ -1537,7 +1544,7 @@
     lead: "One place for everything happening over the December holidays, especially Christmas lunch at Gill and William's. Everyone can add plans, dishes, songs, ideas and photos. Check here first, and spare the family WhatsApp groups.",
     date: '2026-12-25', time: '11:00',
     place: "William & Gill's Home",
-    arrive: 'Lunch from 11am',
+    arrive: 'Come any time from 11am',
     address: '82 Upper Duthie Drive\nBelvidere, Knysna',
     note: 'Please confirm the address with William or Gill before the day.',
     bring: "Your share of the feast: the dish or drinks you've signed up for on the Lunch page\nYour Secret Santa gift (budget R300)\nSwimming costume and towel\nLots of Christmas cheer",
@@ -1601,6 +1608,7 @@
         /* old wording from before the Survival Kit name: use the new wording */
         if (site.title === 'Christmas Day 2026') site.title = SITE_DEFAULT.title;
         if (!site.time || site.time === '00:00') site.time = SITE_DEFAULT.time;
+        if (!site.arrive || site.arrive === 'From 11am' || site.arrive === 'Lunch from 11am') site.arrive = SITE_DEFAULT.arrive;
         if (site.bring === 'Your Secret Santa gift (budget R300)\nSwimming costume and towel\nLots of Christmas cheer') site.bring = SITE_DEFAULT.bring;
         if (site.place === "William & Gill's home") site.place = SITE_DEFAULT.place;
         if (/^Friday, 25 December\. Lunch is at William and Gill's/.test(site.lead || '') || site.lead === "One place for everything happening over the December holidays, especially Christmas lunch at Gill and William's. Check here first, and spare the family WhatsApp groups.") site.lead = SITE_DEFAULT.lead;
