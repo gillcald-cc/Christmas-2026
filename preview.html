@@ -1165,6 +1165,11 @@
   @media (min-width:761px) and (max-height:700px){ .tap-hint{font-size:18px;padding:6px 12px;margin:2px 0 8px} }
   @media (min-width:761px) and (max-height:600px){ .tap-hint{font-size:16px;padding:4px 10px;margin:0 0 6px} }
   @media (max-width:760px){ .tap-hint{font-size:19px;margin:6px 0 12px} #v-plans[data-pane="day"] .tap-hint{display:none} }
+  .slide-from-right{animation:slideR .32s ease-out}
+  .slide-from-left{animation:slideL .32s ease-out}
+  @keyframes slideR{from{transform:translateX(40px);opacity:.2}to{transform:none;opacity:1}}
+  @keyframes slideL{from{transform:translateX(-40px);opacity:.2}to{transform:none;opacity:1}}
+  @media (prefers-reduced-motion:reduce){ .slide-from-right,.slide-from-left{animation:none} }
 </style>
 </head>
 <body>
@@ -1780,15 +1785,35 @@
     if (main) main.scrollTop = 0;
     clearEditing();
     openSection(name);
+    swipeTip(name);
     if (name === 'home') { fitPreviews(); setTimeout(fitPreviews, 150); placeDogs(); setTimeout(placeDogs, 150); }
     if (!fromHistory) {
       var want = '#' + name;
-      if (location.hash !== want) {
-        navLock = true;
-        try { location.hash = name; } catch (e) {}
-        setTimeout(function () { navLock = false; }, 0);
-      }
+      try {
+        if (history.state && history.state.sub) history.replaceState({ p: name }, '', want);
+        else if (location.hash !== want || !history.state) history.pushState({ p: name }, '', want);
+      } catch (e) { location.hash = name; }
     }
+  }
+  /* Small "inside a page" steps (a day on the calendar, a form, a photo, the phone menu)
+     get their own history entry, so Back closes them first instead of leaving the page. */
+  function inSub() { return !!(history.state && history.state.sub); }
+  function pushSub() {
+    if (inSub()) return;
+    try { history.pushState({ sub: true, p: currentSection() }, '', '#' + currentSection()); } catch (e) {}
+  }
+  function leaveSub() { if (inSub()) { try { history.back(); } catch (e) {} } }
+  function isPhone() { return window.matchMedia('(max-width:760px)').matches; }
+  function closeAllSub() {
+    setMenu(false);
+    closePhoto(true);
+    if (typeof closeSiteEdit === 'function') closeSiteEdit();
+    var plans = document.getElementById('v-plans');
+    if (addingPlan || editingPlanId) { addingPlan = false; editingPlanId = null; renderPlans(); }
+    if (plans && plans.getAttribute('data-pane') === 'day') setPane(plans, 'cal');
+    var open = document.querySelector('section.view.on');
+    var home = open && open.getAttribute('data-home-pane');
+    if (open && home && open.id !== 'v-plans' && open.getAttribute('data-pane') !== home) { clearEditing(); setPane(open, home); }
   }
   /* Back on a phone should step back inside the app, not leave it. */
   function closeSubView() {
@@ -2487,6 +2512,7 @@
   function openAddForm() {
     var addBox = document.getElementById('day-add');
     if (!addBox) return;
+    pushSub();
     addingPlan = true;
     addBox.innerHTML =
       '<form id="add-form" class="add-form">' +
@@ -2534,6 +2560,7 @@
   function setCancelled(id, on) {
     for (var i = 0; i < plansRows.length; i++) { if (plansRows[i].id === id) plansRows[i].cancelled = on; }
     editingPlanId = null; addingPlan = false; renderPlans();
+    if (!isPhone()) leaveSub();
     if (!db) return;
     updateDoc('plans', id, { cancelled: on }).then(function () { toast(on ? 'Plan cancelled. Everyone will see it crossed out.' : 'The plan is back on.'); },
       function (err) { toast('Could not save that: ' + (err && err.message ? err.message : 'unknown error')); });
@@ -2541,6 +2568,7 @@
   function deletePlan(id) {
     plansRows = plansRows.filter(function (r) { return r.id !== id; });
     editingPlanId = null; addingPlan = false; renderPlans();
+    if (!isPhone()) leaveSub();
     if (!db) return;
     deleteDoc('plans', id).then(function () { toast('Plan deleted.'); },
       function (err) { toast('Could not delete it: ' + (err && err.message ? err.message : 'unknown error')); });
@@ -2567,6 +2595,7 @@
     editingPlanId = null;
     addingPlan = false;
     renderPlans();
+    if (!isPhone()) leaveSub();
     if (!db) { toast('Shared calendar is not connected yet, so this change is only on this screen.'); return; }
     updateDoc('plans', id, changes).catch(function (err) {
       toast('Could not save the change: ' + (err && err.message ? err.message : 'unknown error'));
@@ -2583,6 +2612,7 @@
     selectedDay = key;
     addingPlan = false;
     editingPlanId = null;
+    if (isPhone()) pushSub();
     setPane(document.getElementById('v-plans'), 'day');
     renderPlans();
   }
@@ -2731,6 +2761,7 @@
     plansRows.push(item);
     addingPlan = false;
     renderPlans();
+    if (!isPhone()) leaveSub();
     if (!db) { toast('Shared calendar is not connected yet, so this is only on this screen.'); return; }
     var data = { title: item.title, date: item.date, time: item.time, location: item.location, by: item.by, rsvp: item.rsvp, joiners: [], at: item.at };
     celebrate('add-form');
@@ -2937,10 +2968,13 @@
       '<button class="pbtn" id="lb-close">Close</button>' +
       '</div></div>';
     box.classList.add('on');
+    pushSub();
   }
-  function closePhoto() {
+  function closePhoto(fromHistory) {
     var box = document.getElementById('lightbox');
+    var wasOpen = box && box.classList.contains('on');
     if (box) { box.classList.remove('on'); box.innerHTML = ''; }
+    if (wasOpen && !fromHistory) leaveSub();
   }
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closePhoto(); closeSiteEdit(); } });
 
@@ -2962,14 +2996,51 @@
     }, 4000);
   }, true);
 
+  /* ---------- Phone: swipe sideways to move between pages ---------- */
+  var SWIPE_ORDER = ['home', 'day', 'plans', 'lunch', 'concert', 'notes', 'ideas', 'music', 'photos'];
+  var sw = null;
+  document.addEventListener('touchstart', function (e) {
+    sw = null;
+    if (!isPhone() || e.touches.length !== 1) return;
+    var t = e.target;
+    if (t.closest && t.closest('input, textarea, select, iframe, video, .photo, header.top, #lightbox, #site-dlg, #celebrate, .c-form')) return;
+    if (document.querySelector('header.top.open')) return;
+    sw = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now() };
+  }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (!sw) return;
+    var start = sw; sw = null;
+    if (typeof dragState !== 'undefined' && dragState) return;      /* moving a photo or an act */
+    var p = e.changedTouches[0], dx = p.clientX - start.x, dy = p.clientY - start.y;
+    if (Date.now() - start.t > 800 || Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.8) return;
+    var i = SWIPE_ORDER.indexOf(currentSection());
+    if (i < 0) i = 0;
+    var next = SWIPE_ORDER[(i + (dx < 0 ? 1 : -1) + SWIPE_ORDER.length) % SWIPE_ORDER.length];
+    closeAllSub();
+    showSection(next);
+    var sec = document.getElementById('v-' + next);
+    if (sec) {
+      sec.classList.remove('slide-from-right', 'slide-from-left'); void sec.offsetWidth;
+      sec.classList.add(dx < 0 ? 'slide-from-right' : 'slide-from-left');
+      setTimeout(function () { sec.classList.remove('slide-from-right', 'slide-from-left'); }, 400);
+    }
+  }, { passive: true });
+  /* tell phone users once that they can swipe */
+  function swipeTip(name) {
+    if (!isPhone() || name === 'home') return;
+    try { if (localStorage.getItem('swipeTipShown')) return; localStorage.setItem('swipeTipShown', '1'); } catch (e) { return; }
+    setTimeout(function () { toast('Tip: swipe left or right to move to the next page.'); }, 700);
+  }
+
   /* ---------- Phone menu button ---------- */
   function setMenu(open) {
     var h = document.querySelector('header.top'), b = document.getElementById('menu-toggle');
     if (!h || !b) return;
+    if (open && !h.classList.contains('open')) pushSub();
     h.classList.toggle('open', !!open);
     b.setAttribute('aria-expanded', open ? 'true' : 'false');
   }
-  window.addEventListener('hashchange', function () { setMenu(false); });
+
 
   /* ---------- Clicks (event delegation) ---------- */
   document.addEventListener('click', function (e) {
@@ -2977,8 +3048,12 @@
     function near(sel) { return t.closest ? t.closest(sel) : null; }
 
     if (justDragged) { justDragged = false; return; }
-    if (near('#menu-toggle')) { setMenu(!document.querySelector('header.top').classList.contains('open')); return; }
-    if (!near('header.top')) setMenu(false);
+    if (near('#menu-toggle')) {
+      if (document.querySelector('header.top').classList.contains('open')) { setMenu(false); leaveSub(); }
+      else setMenu(true);
+      return;
+    }
+    if (!near('header.top') && document.querySelector('header.top').classList.contains('open')) { setMenu(false); leaveSub(); }
     if (near('#site-edit-open') || near('[data-site-edit]')) { openSiteEdit(); return; }
     if (near('#site-cancel')) { closeSiteEdit(); return; }
     if (near('#site-dlg') && !near('.site-card')) { closeSiteEdit(); return; }
@@ -2997,16 +3072,23 @@
     }
 
     var paneBtn = near('[data-pane-btn]');
-    if (paneBtn) { setPane(paneBtn.closest('section.view'), paneBtn.getAttribute('data-pane-btn')); return; }
+    if (paneBtn) {
+      var psec = paneBtn.closest('section.view'), want = paneBtn.getAttribute('data-pane-btn');
+      var homePane = psec.getAttribute('data-home-pane');
+      if (want === homePane) { if (inSub()) { leaveSub(); return; } setPane(psec, want); return; }
+      if (isPhone()) pushSub();
+      setPane(psec, want);
+      return;
+    }
 
     if (near('#cal-prev')) { shiftMonth(-1); return; }
     if (near('#cal-next')) { shiftMonth(1); return; }
     var dayBtn = near('[data-day]');
     if (dayBtn) { openPlansDay(dayBtn.getAttribute('data-day')); return; }
 
-    if (near('#day-back')) { setPane(document.getElementById('v-plans'), 'cal'); return; }
+    if (near('#day-back')) { if (inSub()) { leaveSub(); return; } setPane(document.getElementById('v-plans'), 'cal'); return; }
     if (near('#open-add')) { editingPlanId = null; openAddForm(); return; }
-    if (near('#cancel-add')) { addingPlan = false; editingPlanId = null; renderPlans(); return; }
+    if (near('#cancel-add')) { addingPlan = false; editingPlanId = null; renderPlans(); if (!isPhone()) leaveSub(); return; }
     if (near('#plan-cancel')) { setCancelled(editingPlanId, true); return; }
     if (near('#plan-uncancel')) { setCancelled(editingPlanId, false); return; }
     var del = near('#plan-delete');
@@ -3108,6 +3190,7 @@
         if (!saveBtn.getAttribute('data-label')) saveBtn.setAttribute('data-label', saveBtn.textContent);
         saveBtn.textContent = 'Save changes';
       }
+      if (isPhone()) pushSub();
       setPane(editForm.closest('section.view'), 'form');
       editForm.scrollIntoView({ block: 'nearest' });
       return;
@@ -3160,15 +3243,11 @@
   });
 
   /* ---------- Start ---------- */
-  window.addEventListener('hashchange', function () {
-    if (navLock) return;
-    if (closeSubView()) {
-      navLock = true;
-      try { location.hash = currentSection(); } catch (e) {}
-      setTimeout(function () { navLock = false; }, 0);
-      return;
-    }
-    showSection((location.hash || '#home').slice(1), true);
+  window.addEventListener('popstate', function () {
+    closeAllSub();
+    var name = (location.hash || '#home').slice(1);
+    if (SECTIONS.indexOf(name) === -1) name = 'home';
+    if (name !== currentSection()) showSection(name, true);
   });
   var allSections = document.querySelectorAll('section.view');
   for (var s = 0; s < allSections.length; s++) {
@@ -3178,7 +3257,15 @@
   setPane(document.getElementById('v-plans'), 'cal');
   tick();
   setInterval(tick, 1000);
-  showSection((location.hash || '#home').slice(1), true);
+  (function () {
+    var first = (location.hash || '#home').slice(1);
+    if (SECTIONS.indexOf(first) === -1) first = 'home';
+    try {
+      history.replaceState({ p: 'home' }, '', '#home');
+      if (first !== 'home') history.pushState({ p: first }, '', '#' + first);
+    } catch (e) {}
+    showSection(first, true);
+  })();
   renderPlans();
   connectStorage();
 })();
