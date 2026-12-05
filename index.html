@@ -1,0 +1,2047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Christmas 2026 · Family Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#f7f3ea; --paper:#fffdf8; --forest:#1f3a2e; --forest-2:#2d4a3c;
+    --gold:#b08d57; --gold-soft:#d9c7a3; --wine:#7d2b33; --red:#7d2b33; --red-deep:#7d2b33; --ink:#2a2723; --muted:#7a7166; --line:#e6dccb;
+    --serif:'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    --sans:'EB Garamond', Georgia, 'Times New Roman', serif;
+  }
+  *{box-sizing:border-box;font-weight:400 !important}
+  h1,h2,h3,.tile .n,.big-date,.plan-title,.playlist-name,.brand{font-weight:600 !important}
+  .kicker{font-weight:500 !important}
+  h2,.tile .n,.big-date,.plan-title{color:var(--red-deep) !important}
+  html,body{margin:0;height:100%;background:var(--ivory);color:var(--ink);font-family:var(--sans);line-height:1.5;overflow:hidden}
+  body{display:flex;flex-direction:column}
+  header.top{flex:0 0 auto;background:var(--forest);color:var(--ivory);padding:12px 22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+  .lhs{display:flex;align-items:center;gap:14px}
+  .brand{font-family:var(--serif);font-size:26px;letter-spacing:.04em;white-space:nowrap}
+  .brand span{color:var(--gold-soft)}
+  nav.menu{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+  nav.menu a{font-size:19px;letter-spacing:.01em;padding:8px 12px;border-radius:2px;color:var(--gold-soft);cursor:pointer;white-space:nowrap;text-decoration:none}
+  nav.menu a:hover,nav.menu a.on{color:#fff;background:var(--forest-2)}
+  .home-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:38px;height:38px;border:1px solid var(--gold);border-radius:50%;color:var(--gold-soft);cursor:pointer;text-decoration:none}
+  .home-btn:hover{background:var(--gold);color:var(--forest)}
+  .home-label{display:none}
+  main{flex:1 1 auto;min-height:0;position:relative;max-width:1100px;width:100%;margin:0 auto;padding:18px 28px 22px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  section.view{display:none;min-height:100%;flex-direction:column}
+  section.view.on{display:flex}
+  h1,h2,h3{font-family:var(--serif);margin:0;color:var(--forest)}
+  h1{font-size:46px;line-height:1.1}
+  h2{font-size:36px;margin-bottom:2px}
+  h3{font-size:24px;margin-bottom:8px}
+  .kicker{font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+  .rule{width:56px;height:1px;background:var(--gold);margin:10px 0 14px;position:relative}
+  .rule::after{content:"✦";position:absolute;left:50%;top:-9px;transform:translateX(-50%);background:var(--ivory);color:var(--wine);padding:0 8px;font-size:12px}
+  p.lead{font-size:20px;color:#4a443c;max-width:680px;margin:0 0 14px}
+  p{margin:0}
+  .card{background:var(--paper);border:1px solid var(--line);padding:18px;border-radius:2px}
+  .note{font-size:15px;color:var(--muted);margin-top:8px}
+
+  /* layout panes */
+  .split{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .pane{min-height:0;overflow:auto;display:flex;flex-direction:column;gap:10px}
+  .mtoggle{display:none}
+
+  /* home */
+  .hero{background:linear-gradient(180deg,var(--paper),var(--ivory));border:1px solid var(--line);padding:24px;text-align:center;margin-bottom:14px}
+  .deco{display:flex;justify-content:center;margin-bottom:8px}
+  .hero .kicker{margin-bottom:4px}
+  .hero p.lead{margin:8px auto 0}
+  .countdown{display:flex;gap:12px;justify-content:center;margin:16px 0 0}
+  .countdown div{min-width:86px;padding:10px 8px;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold)}
+  .countdown b{display:block;font-family:var(--serif);font-size:42px;color:var(--forest);line-height:1}
+  .countdown span{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .home-info{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+  .explore{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .tile{text-decoration:none;color:inherit;display:block;cursor:pointer}
+  .tile:hover{border-color:var(--gold)}
+  .tile .n{font-family:var(--serif);font-size:24px;color:var(--forest)}
+  .tile p{margin:4px 0 0;color:var(--muted);font-size:17px}
+
+  /* compact home page so it fits one computer screen */
+  .hero{padding:16px 20px;margin-bottom:10px}
+  .deco svg{width:30px;height:38px}
+  .deco{margin-bottom:4px}
+  .hero h1{font-size:40px}
+  .hero p.lead{font-size:18px;margin-top:4px}
+  .countdown{margin-top:10px}
+  .countdown div{min-width:72px;padding:6px 8px}
+  .countdown b{font-size:34px}
+  .home-info{margin-bottom:10px;gap:10px}
+  .home-info .card{padding:12px 16px}
+  .home-info h3{font-size:21px;margin-bottom:2px}
+  .home-info .card p{font-size:17px}
+  .home-info .note{display:none}
+  .home-info .kicker{margin-bottom:2px}
+  .explore{gap:10px}
+  .explore .card{padding:10px 14px}
+  .explore .tile p{display:none}
+  .explore .n{font-size:21px}
+
+  /* forms and lists */
+  form{display:grid;gap:10px}
+  .row{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+  label{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:grid;gap:5px}
+  input,select,textarea{font:inherit;font-size:19px;color:var(--ink);background:#fff;border:1px solid var(--line);padding:9px 11px;border-radius:2px;width:100%;min-width:0}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
+  textarea{min-height:64px;resize:vertical}
+  button{font:inherit;font-size:14px;letter-spacing:.12em;text-transform:uppercase;background:var(--forest);color:var(--ivory);border:0;padding:10px 16px;cursor:pointer;border-radius:2px}
+  button:hover{background:var(--forest-2)}
+  button.ghost{background:transparent;color:var(--forest);border:1px solid var(--forest)}
+  button.ghost:hover{background:var(--forest);color:var(--ivory)}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  .list{display:grid;gap:10px;margin-top:4px}
+  .item{background:var(--paper);border:1px solid var(--line);padding:12px 14px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start;min-width:0;overflow-wrap:anywhere}
+  .item > div{min-width:0}
+  .item{flex-direction:column;align-items:stretch;gap:6px}
+  .item .row-btns{justify-content:flex-start;width:100%}
+  .item .row-btns button{font-size:11px;letter-spacing:.06em;padding:4px 10px;line-height:1.3}
+  .item .t{font-family:var(--serif);font-size:23px;color:var(--forest);line-height:1.2}
+  .item .m{font-size:16px;color:var(--muted);overflow-wrap:anywhere}
+  .tag{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold-soft);padding:1px 6px;margin-right:6px}
+  .empty{color:var(--muted);font-style:italic;padding:10px 0}
+  .msg{font-size:15px;color:var(--forest);min-height:18px}
+
+  /* calendar: equal squares, no white fill */
+  .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-content:start}
+  .cal .dow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:center;padding:4px 0}
+  .cal .day{text-transform:none;letter-spacing:normal;aspect-ratio:1/1;background:transparent;border:1px solid var(--gold-soft);padding:4px 5px;display:flex;flex-direction:column;gap:2px;cursor:pointer;min-width:0;overflow:hidden;color:var(--ink);font:inherit;text-align:left}
+  .cal .day:hover{border-color:var(--gold)}
+  .cal .day.blank{background:transparent;border-color:transparent;cursor:default}
+  .cal .day.xmas{border-color:var(--wine)}
+  .cal .day.sel{background:var(--forest);border-color:var(--forest)}
+  .cal .num{font-family:var(--serif);font-size:22px;line-height:1;color:var(--forest)}
+  .cal .day.xmas .num{color:var(--wine)}
+  .cal .day.sel .num{color:var(--ivory)}
+  .cal .num{flex:none}
+  .cal .evs{display:flex;flex-direction:column;gap:1px;flex:1 1 auto;min-height:0;overflow:hidden}
+  .cal .ev{text-transform:none;letter-spacing:0;font-size:11.5px;line-height:1.18;color:var(--forest-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:2px solid var(--gold);padding-left:3px}
+  .cal .ev.xmas-ev{color:var(--wine);border-left-color:var(--wine)}
+  .cal .evs .ev:only-child{white-space:normal;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+  .cal .day.sel .ev{color:var(--gold-soft);border-left-color:var(--gold-soft)}
+  .cal .dots{display:none;gap:3px;flex-wrap:wrap}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--forest)}
+  .row-btns{display:flex;gap:6px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end;min-width:0}
+  .row-btns button{white-space:nowrap}
+  .dot.wine{background:var(--wine)}
+  .cal .day.sel .dot{background:var(--gold-soft)}
+  /* calendar squares: green outlines, no fill */
+  .cal .day{border-color:var(--forest)}
+  .cal .day:hover{border-color:var(--gold);background:#fbf6ea}
+  .cal .day.xmas{border:2px solid var(--wine)}
+  .cal .day.sel{border-color:var(--forest)}
+
+  /* day view */
+  .big-date{font-family:var(--serif);font-size:36px;color:var(--forest);line-height:1.1}
+  .plan-big{background:var(--paper);border:1px solid var(--line);padding:16px 18px;display:grid;gap:6px}
+  .plan-title{font-family:var(--serif);font-size:32px;color:var(--forest);line-height:1.2}
+  .plan-line{font-size:20px;color:#4a443c;overflow-wrap:anywhere}
+  .big-btn{width:100%;padding:14px;font-size:19px;text-align:center}
+  .add-form{display:grid;gap:12px;background:var(--paper);border:1px solid var(--line);padding:16px}
+  .add-form .check{display:flex;align-items:center;gap:10px;text-transform:none;letter-spacing:0;font-size:17px;color:var(--ink)}
+  .add-form .check input{width:22px;height:22px;flex:none;accent-color:var(--forest)}
+  .only-phone{display:none}
+  .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--forest);color:var(--ivory);padding:12px 18px;border-radius:2px;font-size:18px;display:none;z-index:20;max-width:90vw;text-align:center}
+
+  /* photos */
+  .photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;align-content:start}
+  .photo{background:var(--paper);border:1px solid var(--line);padding:6px;min-width:0}
+  .playlist-card{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .sleeve{width:84px;height:84px;flex:none;border:1px solid var(--gold-soft)}
+  .playlist-text{flex:1 1 140px;min-width:0}
+  .playlist-name{font-family:var(--serif);font-size:23px;color:var(--forest);line-height:1.1}
+  .playlist-note{font-size:15px;color:var(--muted)}
+  .playlist-link{font-size:14px;letter-spacing:.12em;text-transform:uppercase;background:var(--forest);color:var(--ivory);padding:10px 14px;border-radius:2px;text-decoration:none;flex:none}
+  @media (min-width:761px) and (max-height:700px){ .sleeve{width:64px;height:64px} .playlist-note{display:none} }
+  .edit-bar{display:flex;align-items:center;gap:10px;padding:6px 8px;border:1px solid var(--gold);background:#fdf6e8}
+  .edit-bar img{width:46px;height:34px;object-fit:cover;flex:none;border:1px solid var(--line)}
+  .edit-bar-text{flex:1 1 auto;min-width:0;font-size:15px;color:var(--forest);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .edit-bar button{font-size:11px;padding:4px 8px;flex:none;letter-spacing:.04em}
+  .item.editing,.photo.editing{outline:2px solid var(--gold);outline-offset:1px;background:#fdf6e8}
+  .map-link{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:14px;letter-spacing:.06em;text-transform:uppercase;
+    text-decoration:none;color:var(--forest);border:1px solid var(--forest);border-radius:2px;padding:6px 10px;align-self:flex-start}
+  .map-link:hover{background:var(--forest);color:var(--ivory)}
+  .going{display:inline-flex;flex-wrap:wrap;gap:6px;vertical-align:middle}
+  .who{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--gold-soft);border-radius:2px;padding:1px 4px 1px 8px;background:#fdf6e8}
+  .drop{background:transparent;border:0;color:var(--wine);font-size:17px;line-height:1;padding:2px 5px;cursor:pointer;letter-spacing:0}
+  .drop:hover{color:#fff;background:var(--wine);border-radius:2px}
+  .join-box{margin-top:4px}
+  #lightbox{display:none;position:fixed;inset:0;z-index:50;background:rgba(20,30,25,.92);padding:16px;align-items:center;justify-content:center}
+  #lightbox.on{display:flex}
+  .lb-inner{display:flex;flex-direction:column;gap:10px;max-width:100%;max-height:100%}
+  .lb-inner img{max-width:100%;max-height:76vh;object-fit:contain;border:1px solid var(--gold-soft);background:#000}
+  .lb-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+  .lb-tip{color:var(--ivory);font-size:15px;flex:1 1 100%;text-align:center}
+  .lb-bar .pbtn{flex:0 0 auto;background:var(--ivory);padding:7px 14px;font-size:13px}
+  .home-info .card{position:relative}
+  .card-deco{position:absolute;right:22px;top:50%;transform:translateY(-50%);width:60px;height:60px;opacity:.95;pointer-events:none}
+  .home-info .card .kicker{padding-right:60px}
+  #prev-before{padding-right:70px}
+  .home-info .card > p,.home-info .card > h3{padding-right:70px}
+  @media (max-width:760px){ .card-deco{width:34px;height:34px;right:12px;top:16px;transform:none} .home-info .card .kicker{padding-right:44px} #prev-before{padding-right:44px} }
+  .chosen{margin:-2px 0 2px}
+  .chosen-head{font-size:14px;color:var(--forest);margin-bottom:3px}
+  .chosen-row{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--muted);padding:1px 0;border-left:2px solid var(--gold);padding-left:6px}
+  .chosen-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .chosen-size{flex:none}
+  .photo.broken::before{content:'This photo could not be shown';display:block;padding:20px 8px;font-size:14px;color:var(--muted);border:1px dashed var(--line);text-align:center}
+  .photo-foot{display:flex;gap:4px;margin-top:3px;flex-wrap:nowrap}
+  .pbtn{display:inline-flex;align-items:center;justify-content:center;flex:1 1 0;min-width:0;font:inherit;font-size:11px;letter-spacing:.04em;text-transform:uppercase;text-align:center;text-decoration:none;
+    background:transparent;color:var(--forest);border:1px solid var(--forest);border-radius:2px;padding:4px 2px;line-height:1.3;cursor:pointer;white-space:nowrap}
+  .pbtn:hover{background:var(--forest);color:var(--ivory)}
+  .photo{position:relative}
+  #photo-grid .photo img,#photo-grid .photo video{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+  .photo.dragging{opacity:.45;outline:2px dashed var(--red);outline-offset:2px}
+  body.is-dragging, body.is-dragging *{cursor:grabbing !important;user-select:none !important}
+  .drag-hint{text-transform:none;letter-spacing:.02em;color:var(--muted);margin-left:10px}
+  .photo img,.photo video{-webkit-user-drag:none;user-select:none}
+  .photo video{width:100%;height:130px;object-fit:cover;display:block;background:#000}
+  .photo img,.photo video{cursor:zoom-in}
+  #lightbox{cursor:pointer}
+  #lightbox img,#lightbox video{cursor:default}
+  .vtag{position:absolute;top:6px;left:6px;background:rgba(20,30,25,.85);color:var(--ivory);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:2px 6px;border-radius:2px}
+  .lb-inner video{max-width:100%;max-height:76vh;background:#000;border:1px solid var(--gold-soft)}
+  .photo .cap{margin:5px 0 2px}
+  .photo img{width:100%;height:130px;object-fit:cover;display:block}
+  .photo .cap{font-size:15px;color:var(--muted);margin:6px 0 4px;overflow-wrap:anywhere}
+  .photo a{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--forest);white-space:nowrap;flex:none}
+
+  /* extra Christmas touches: green and gold */
+  header.top{border-bottom:4px solid var(--gold);box-shadow:inset 0 -6px 0 var(--forest-2),0 2px 0 var(--red)}
+  .hero{box-shadow:inset 0 0 0 5px var(--paper),inset 0 0 0 6px var(--gold)}
+  .hero .kicker{color:var(--forest-2)}
+  .tile{border-top:3px solid var(--forest)}
+  .tile:hover{border-top-color:var(--gold)}
+  .rule::after{color:var(--forest)}
+  .countdown div{background:linear-gradient(180deg,#fffdf8,#f3ead6);border-top:2px solid var(--gold);border-bottom:2px solid var(--forest)}
+  .tag{background:var(--forest);color:#e6cf9c;border:1px solid var(--gold);border-radius:2px;padding:2px 8px 1px;box-shadow:inset 0 0 0 1px rgba(176,141,87,.35)}
+  .item{border-left:3px solid var(--red)}
+  .pane-form .card,.add-form{border-top:3px solid var(--red)}
+  nav.menu a.on{box-shadow:inset 0 -3px 0 var(--red)}
+  .rule::before{background:linear-gradient(90deg,var(--gold) 0 40%,transparent 40% 60%,var(--gold) 60%)}
+
+  /* desktop home: use the side margins so the whole page fits without scrolling */
+  @media (min-width:761px){
+    main{max-width:none;padding:10px 4vw 12px}
+    section.view.on#v-home{display:grid;grid-template-columns:1fr 1.5fr;gap:3vw;align-items:stretch}
+    .home-left,.home-right{display:flex;flex-direction:column;gap:10px;min-height:0}
+    .home-left .home-info{grid-template-columns:1fr;margin-bottom:0;gap:10px}
+    .home-right .kicker{margin-bottom:0}
+    .explore{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-rows:1fr;gap:10px;flex:0 0 auto}
+    .explore .card{padding:10px 16px}
+    .explore .tile p{display:block;font-size:16px;line-height:1.25;margin-top:4px}
+    .explore .n{font-size:21px}
+    .home-info .card{padding:10px 16px}
+    .home-info h3{font-size:20px;margin-bottom:0}
+    .home-info .card p{font-size:16px}
+    .hero{padding:12px 20px;margin-bottom:0}
+    .hero h1{font-size:36px}
+    .countdown{margin-top:8px}
+    .countdown b{font-size:30px}
+  }
+
+  /* home previews */
+  .prev-box{margin-top:4px}
+  .explore .tile{display:flex;flex-direction:column}
+  .explore .tile .n{flex:none}
+  .explore .prev-box{flex:1 1 auto;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+  .explore .prev-empty{flex:1 1 auto;display:flex;align-items:center;justify-content:center;text-align:center;margin:0}
+  .explore .prev-photos{align-items:center}
+  .prev{list-style:none;margin:0;padding:0;font-size:17px;line-height:1.3;color:var(--ink)}
+  .prev li{white-space:normal;overflow:hidden;padding:1px 0}
+  .prev li::before{content:"✦ ";color:var(--gold)}
+  .prev-empty{font-size:16px;color:var(--muted);margin-top:4px}
+  .prev-photos{display:flex;gap:6px;margin-top:4px}
+  .prev-photos img{width:72px;height:52px;object-fit:cover;border:1px solid var(--line)}
+
+  /* short laptop screens: tighten section spacing so each page fits without scrolling */
+  @media (min-width:761px) and (max-height:860px){
+    main{padding-top:8px;padding-bottom:8px}
+    h2{font-size:32px}
+    .rule{margin:6px 0 8px}
+    p.lead{font-size:17px;margin-bottom:8px}
+    .kicker{margin-bottom:2px}
+    .card{padding:12px 16px}
+    form{gap:7px}
+    label{gap:3px}
+    input,select,textarea{padding:6px 10px}
+    .pane{gap:8px}
+    .cal{gap:4px}
+    .cal .day{padding:2px}
+    .item{padding:8px 12px}
+    .item .t{font-size:21px}
+  }
+
+  /* phone: keep every page within one screen where possible */
+  @media (max-width:760px){
+    main{padding:8px 12px 8px;overflow-x:hidden}
+    h2{font-size:24px}
+    .kicker{margin-bottom:2px}
+    .mtoggle{margin:6px 0 8px}
+    form{gap:6px}
+    label{font-size:13px;gap:2px}
+    input,select,textarea{padding:6px 9px;font-size:17px}
+    .card{padding:10px 12px}
+    .item{padding:7px 10px}
+    .item .t{font-size:20px}
+    .item .m{font-size:14px}
+    .hero{padding:10px 10px}
+    .hero h1{font-size:26px}
+    .countdown b{font-size:22px}
+    .home-info{gap:6px;margin-bottom:6px}
+    .home-info .card{padding:8px 10px}
+    .home-info h3{font-size:17px}
+    .home-info .card p{font-size:15px}
+    .explore{gap:6px}
+    .explore .card{padding:8px 10px}
+    .explore .n{font-size:17px;line-height:1.15;align-items:flex-start}
+    .explore .tile{min-width:0}
+    .explore .ico{width:22px;height:22px;margin-right:6px;margin-top:1px}
+    .explore .prev{font-size:14px}
+    .explore .prev-empty{font-size:14px}
+    .prev{font-size:15px;line-height:1.2}
+    .prev li:nth-child(n+3){display:none}
+    .prev-empty{font-size:14px}
+    .prev-photos img{width:56px;height:42px}
+    .view[data-pane] .pane-form form{gap:6px}
+  }
+
+  /* desktop plans: size calendar rows to the screen height so the page fits without scrolling */
+  @media (min-width:761px){
+    #v-plans .split{grid-template-columns:1.35fr 1fr;gap:18px}
+    header.top{flex-wrap:nowrap;justify-content:flex-start;padding-left:5.5vw;padding-right:5.5vw}
+    nav.menu{flex:1 1 auto;justify-content:space-between;flex-wrap:nowrap;gap:6px;margin-left:clamp(80px,calc(17vw - 80px),300px)}
+    nav.menu a{font-size:clamp(17px,1.5vw,24px);padding:8px clamp(6px,.6vw,12px);white-space:nowrap}
+    #v-photos .split{grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px}
+    #v-music .split{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:18px}
+    section.view.on{height:100%}
+    .split{min-height:0}
+    #v-photos .photos{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+    .cal .day{aspect-ratio:auto;height:clamp(40px, calc((100vh - 300px) / 6), 98px)}
+    .cal .ev{font-size:10.5px}
+    .cal{gap:4px}
+    .pane-day .big-date{font-size:30px}
+    .pane-day .card{padding:12px 14px}
+    .pane-day .item{padding:8px 12px}
+    .pane-day{gap:6px}
+    .pane-day input{padding:5px 10px}
+    .pane-day .big-date{line-height:1.05}
+  }
+  @media (min-width:761px) and (max-width:1050px){
+    header.top{padding-left:2.5vw;padding-right:2.5vw}
+    nav.menu{margin-left:28px}
+    nav.menu a{font-size:16px;padding:6px 5px}
+    .brand{font-size:22px}
+  }
+
+  /* home icon in the menu (hidden on phones, where the Home button sits beside the title) */
+  nav.menu a.menu-home{display:inline-flex;align-items:center;padding:8px 12px}
+  nav.menu a.menu-home svg{display:block}
+
+  /* very short laptop windows: tighten further so pages still fit */
+  @media (min-width:761px) and (max-height:700px){
+    header.top{padding-top:6px;padding-bottom:6px}
+    main{padding-top:6px;padding-bottom:6px}
+    p.lead{display:none}
+    h2{font-size:28px}
+    .rule{margin:4px 0 6px}
+    .card{padding:10px 14px}
+    form{gap:5px}
+    input,select,textarea{padding:5px 10px}
+  }
+
+  /* small decorative icons */
+  .ico{width:34px;height:34px;vertical-align:-8px;margin-right:10px;flex:none}
+  .tile .n{display:flex;align-items:center}
+  .tile .ico{width:30px;height:30px;vertical-align:middle;margin-right:10px}
+  @media (max-width:760px){ .ico{width:26px;height:26px;vertical-align:-5px;margin-right:8px} .tile .ico{width:24px;height:24px;margin-right:6px} }
+
+  /* home info cards: match the tiles (green top line, green headings) */
+  .home-info .card{border-top:3px solid var(--forest)}
+  .home-info .kicker{color:var(--forest-2)}
+  .prev.wrap li{white-space:normal;overflow:visible;text-overflow:clip;padding:3px 0}
+
+  /* desktop home: both columns end on the same line at the bottom */
+  @media (min-width:761px){
+    section.view.on#v-home{height:100%}
+    .home-left .home-info{flex:1 1 auto;grid-template-rows:1fr 1fr}
+    .home-right .explore{flex:1 1 auto}
+    .explore .tile:first-child{grid-column:1 / -1}
+  }
+  @media (min-width:761px) and (max-height:700px){
+    .map-link{font-size:12px;padding:4px 8px;margin-top:5px}
+    .home-right{gap:6px}
+    .explore{gap:6px}
+    .explore .card{padding:6px 14px}
+    .explore .tile .n{font-size:19px}
+    .explore .ico{width:24px;height:24px}
+    .prev{line-height:1.15;font-size:16px}
+    .prev-empty{margin-top:0}
+  }
+
+  /* desktop home: always exactly the window height, both sides end on the same line, never scrolls */
+  @media (min-width:761px){
+    section.view.on#v-home{height:100%;grid-template-rows:minmax(0,1fr)}
+    .home-left,.home-right{min-height:0;overflow:hidden}
+    .hero{flex:0 0 auto}
+    .home-left .home-info{flex:1 1 0;min-height:0;grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
+    .home-info .card{min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start}
+    #prev-before{flex:1 1 auto;min-height:0;overflow:hidden}
+    .home-right .explore{flex:1 1 0;min-height:0;grid-template-rows:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(0,1fr)}
+    .explore .tile{min-height:0;overflow:hidden}
+  }
+  @media (min-width:761px) and (max-height:700px){
+    .hero{padding:8px 16px}
+    .hero h1{font-size:30px}
+    .hero p.lead{font-size:16px;margin-top:2px}
+    .deco svg{width:22px;height:28px}
+    .countdown{margin-top:4px}
+    .countdown b{font-size:26px}
+    .countdown div{padding:3px 8px}
+    .home-info .card{padding:8px 14px}
+    .home-info h3{font-size:18px}
+    .home-info .card p,.prev.wrap li{font-size:15px}
+  }
+
+  @media (min-width:761px) and (max-height:620px){
+    nav.menu a{font-size:18px;padding:4px 8px}
+    .brand{font-size:22px}
+    .map-link{font-size:11px;padding:3px 7px;margin-top:3px;letter-spacing:.02em}
+    .home-info .card p{line-height:1.3}
+    textarea{height:44px;min-height:0;resize:none}
+    h2{font-size:24px;margin-bottom:0}
+    .ico{width:26px;height:26px;vertical-align:-5px}
+    .kicker{font-size:11px;margin-bottom:0}
+    label{font-size:11px;gap:1px}
+    input,select,textarea{padding:3px 9px;font-size:17px}
+    form{gap:4px}
+    .card{padding:8px 12px}
+    .item{padding:5px 10px}
+    .item .t{font-size:19px}
+    .item .m{font-size:14px}
+    main{padding-top:4px;padding-bottom:4px}
+    header.top{padding-top:4px;padding-bottom:4px}
+  }
+
+  /* phone */
+  @media (max-width:760px){
+    nav.menu a.menu-home{display:none}
+    header.top{flex-direction:column;align-items:stretch;gap:12px;padding:12px 14px}
+    .lhs{justify-content:center;gap:10px}
+    .brand{font-size:22px}
+    .home-btn{width:auto;height:38px;padding:0 12px;border-radius:19px}
+    .home-label{display:inline}
+    nav.menu{justify-content:center;flex-wrap:wrap;gap:4px 8px}
+    nav.menu a{font-size:18px;letter-spacing:0;padding:8px 10px;color:var(--gold-soft)}
+    nav.menu a.on,nav.menu a:hover{color:#fff;background:var(--forest-2)}
+    main{padding:12px 14px 14px;max-width:none}
+    p.lead,.rule,.deco{display:none}
+    .hero p.lead{display:block;font-size:17px;margin:6px auto 0}
+    h2{font-size:30px}
+    .mtoggle{display:flex;gap:6px;margin:8px 0 10px}
+    .mtoggle button{flex:1 1 0;padding:12px 6px;font-size:17px;letter-spacing:0;background:transparent;color:var(--forest);border:1px solid var(--forest)}
+    .mtoggle button.active{background:var(--forest);color:var(--ivory)}
+    .split{display:flex;flex-direction:column;gap:0;min-height:0}
+    .pane{display:none;flex:0 0 auto;overflow:visible;min-height:0}
+    section.view{min-height:0}
+    main{overflow-y:auto;-webkit-overflow-scrolling:touch}
+    .list{overflow:visible}
+    .view[data-pane="cal"] .pane-cal,
+    .view[data-pane="form"] .pane-form,
+    .view[data-pane="list"] .pane-list,
+    .view[data-pane="play"] .pane-play,
+    .view[data-pane="day"] .pane-day{display:flex}
+    .only-phone{display:inline-block}
+    .cal{gap:4px}
+    .cal .day{padding:3px}
+    .cal .num{font-size:19px}
+    .playlist-card{gap:10px;padding:8px 10px}
+    .sleeve{width:52px;height:52px}
+    .playlist-note{display:none}
+    .playlist-name{font-size:20px}
+    .playlist-link{font-size:13px;padding:8px 10px}
+    header.top{padding:8px 10px;gap:8px}
+    .brand{font-size:20px}
+    .home-btn{height:32px;padding:0 10px;border-radius:16px}
+    .home-btn svg{width:15px;height:15px}
+    nav.menu{gap:2px 4px}
+    nav.menu a{font-size:16px;padding:5px 8px}
+    #cal-prev,#cal-next{font-size:12px;padding:6px 8px;letter-spacing:0;line-height:1.2}
+    #cal-title{font-size:13px;letter-spacing:.08em;white-space:nowrap;text-align:center}
+    .mtoggle button{padding:9px 6px;font-size:16px}
+    h2{font-size:26px}
+    .photo-foot [data-open]{display:none}
+    .pbtn{font-size:11px;padding:5px 2px}
+    .drag-hint{display:block;margin:2px 0 0}
+    .cal .evs{display:none}
+    .cal .dots{display:flex}
+    .cal .day{justify-content:space-between}
+    .cal .dow{font-size:14px;letter-spacing:.04em}
+    .big-date{font-size:30px}
+    .plan-title{font-size:28px}
+    .hero{padding:14px 12px;margin-bottom:10px}
+    .hero h1{font-size:34px}
+    .countdown{gap:6px;margin-top:10px}
+    .countdown div{min-width:0;flex:1;padding:6px 2px}
+    .countdown b{font-size:30px}
+    .home-info{grid-template-columns:1fr;gap:8px;margin-bottom:10px}
+    .home-info .card{padding:10px 12px}
+    .home-info .note{display:none}
+    .home-info h3{font-size:22px;margin-bottom:2px}
+    .home-info .card p{font-size:19px}
+    .explore{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-rows:1fr;gap:8px}
+    .explore .tile:first-child{grid-column:1 / -1}
+    .explore .card{padding:10px 12px}
+    .explore .tile p{display:none}
+    .explore .n{font-size:22px}
+    .explore .kicker{margin-bottom:6px}
+    #v-home{overflow-y:auto}
+    .row{grid-template-columns:1fr}
+    .photos{grid-template-columns:1fr 1fr;gap:10px}
+    .photo img{height:110px}
+    .big-btn{font-size:17px;letter-spacing:.04em;padding:12px}
+    .item{padding:10px 12px;flex-direction:column;align-items:stretch;gap:8px}
+    .item .row-btns button{flex:0 0 auto;padding:7px 12px;font-size:13px;letter-spacing:.04em}
+    .list{overflow-x:hidden}
+    body{overflow-x:hidden}
+    label{font-size:16px}
+    button{font-size:17px;padding:12px 16px}
+    .item .t{font-size:24px}
+    .item .m{font-size:17px}
+    .tag{font-size:14px}
+    .kicker{font-size:15px}
+    .empty,.msg{font-size:18px}
+    .countdown span{font-size:13px}
+    .photo .cap{font-size:16px}
+    .photo a{font-size:15px}
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-bell" viewBox="0 0 48 48"><circle cx="24" cy="7" r="2.5" fill="#b08d57"/><path d="M24 9c-8 0-11 7-11 15v6l-4 5h30l-4-5v-6c0-8-3-15-11-15z" fill="#7d2b33"/><path d="M17 17q2-5 6-6" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/><rect x="9" y="33.5" width="30" height="2.2" rx="1" fill="#5e1f27"/><circle cx="24" cy="40" r="3.5" fill="#b08d57"/></symbol>
+<symbol id="i-cake" viewBox="0 0 48 48"><rect x="5" y="38" width="38" height="3.5" rx="1.7" fill="#b08d57"/><rect x="8" y="26" width="32" height="12" rx="2" fill="#7d2b33"/><path d="M8 26q4-4 8 0q4 4 8 0q4-4 8 0q4 4 8 0v-2q0-4-4-4H12q-4 0-4 4z" fill="#fffdf8" stroke="#d9c7a3"/><path d="M19 19q5-7 10 0q-5 3-10 0z" fill="#2d4a3c"/><circle cx="24" cy="18" r="2.2" fill="#7d2b33"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 48 48"><g stroke="#b08d57" stroke-width="2" stroke-linecap="round"><path d="M6 20h4M38 20h4M10 9l3 3M38 9l-3 3M24 2v0"/></g><circle cx="24" cy="4.5" r="2.2" fill="none" stroke="#b08d57" stroke-width="1.6"/><rect x="19" y="7" width="10" height="8" rx="1.5" fill="#b08d57"/><path d="M19 10h10M19 12.5h10" stroke="#8a6a3a" stroke-width="1"/><path d="M19.5 15C19.5 19 11 21.5 11 30.5a13 13 0 0 0 26 0C37 21.5 28.5 19 28.5 15z" fill="#2d4a3c"/><path d="M19.5 30l2.2-4 2.3 4 2.3-4 2.2 4" fill="none" stroke="#e6cf9c" stroke-width="1.6" stroke-linejoin="round"/><path d="M22.5 30v-6M25.5 30v-6" stroke="#e6cf9c" stroke-width="1"/><ellipse cx="17" cy="27" rx="2.2" ry="4.5" fill="#fff" fill-opacity=".35" transform="rotate(20 17 27)"/><circle cx="30" cy="38" r="1.6" fill="#7d2b33"/><circle cx="18" cy="39" r="1.3" fill="#b08d57"/></symbol>
+<symbol id="i-star" viewBox="0 0 48 48"><path d="M24 5l4.8 13 13.7.6-10.8 8.6 3.7 13.3L24 32.5 12.6 40.5l3.7-13.3L5.5 18.6 19.2 18z" fill="#b08d57"/></symbol>
+<symbol id="i-present" viewBox="0 0 48 48"><rect x="9" y="23" width="30" height="17" fill="#2d4a3c"/><rect x="7" y="17" width="34" height="8" fill="#2d4a3c"/><rect x="22" y="17" width="4" height="23" fill="#b08d57"/><path d="M24 17q-11-11-13-3q2 7 13 3zM24 17q11-11 13-3q-2 7-13 3z" fill="none" stroke="#b08d57" stroke-width="2.5"/></symbol>
+<symbol id="i-tree" viewBox="0 0 48 48"><path d="M24 3l2 4.5 4.8.5-3.6 3.2 1 4.8L24 13.6l-4.2 2.4 1-4.8-3.6-3.2 4.8-.5z" fill="#b08d57"/><path d="M24 10l11 13H13z" fill="#2d4a3c"/><path d="M24 18l14 16H10z" fill="#2d4a3c"/><path d="M24 27l17 16H7z" fill="#2d4a3c"/><rect x="21.5" y="43" width="5" height="4" fill="#8a6a3a"/><circle cx="21" cy="22" r="1.8" fill="#7d2b33"/><circle cx="29" cy="31" r="2" fill="#7d2b33"/><circle cx="19" cy="37" r="2" fill="#b08d57"/><circle cx="30" cy="41" r="1.8" fill="#b08d57"/></symbol>
+<symbol id="i-stocking" viewBox="0 0 48 48"><path d="M17 11h14v16q0 3 3 5l7 5q4 4-1 8-4 3-8 0l-13-10q-3-3-3-7z" fill="#7d2b33"/><rect x="15" y="5" width="18" height="8" rx="1.5" fill="#fffdf8" stroke="#b08d57" stroke-width="1.5"/><path d="M34 41q4 3 7 1" fill="none" stroke="#b08d57" stroke-width="2.5"/></symbol>
+<symbol id="i-wreath" viewBox="0 0 48 48"><ellipse cx="24" cy="9" rx="4.2" ry="7" fill="#2d4a3c" transform="rotate(0 24 24)"/><ellipse cx="24" cy="9" rx="4.2" ry="7" fill="#2d4a3c" transform="rotate(30 24 24)"/><ellipse cx="24" cy="9" rx="4.2" ry="7" fill="#2d4a3c" transform="rotate(60 24 24)"/><ellipse cx="24" cy="9" rx="4.2" ry="7" fill="#2d4a3c" transform="rotate(90 24 24)"/><ellipse cx="24" cy="9" rx="4.2" ry="7" fill="#2d4a3c" transform="rotate(120 24 24)"/><ellipse cx="24" cy="9" rx="4.2" ry="7" fill="#2d4a3c" transform="rotate(150 24 24)"/><ellipse cx="24" cy="9" rx="4.2" ry="7" fill="#2d4a3c" transform="rotate(180 24 24)"/><ellipse cx="24" cy="9" rx="4.2" ry="7" fill="#2d4a3c" transform="rotate(210 24 24)"/><ellipse cx="24" cy="9" rx="4.2" ry="7" fill="#2d4a3c" transform="rotate(240 24 24)"/><ellipse cx="24" cy="9" rx="4.2" ry="7" fill="#2d4a3c" transform="rotate(270 24 24)"/><ellipse cx="24" cy="9" rx="4.2" ry="7" fill="#2d4a3c" transform="rotate(300 24 24)"/><ellipse cx="24" cy="9" rx="4.2" ry="7" fill="#2d4a3c" transform="rotate(330 24 24)"/><ellipse cx="24" cy="10" rx="3" ry="5.5" fill="#3d6b52" transform="rotate(15 24 24)"/><ellipse cx="24" cy="10" rx="3" ry="5.5" fill="#3d6b52" transform="rotate(45 24 24)"/><ellipse cx="24" cy="10" rx="3" ry="5.5" fill="#3d6b52" transform="rotate(75 24 24)"/><ellipse cx="24" cy="10" rx="3" ry="5.5" fill="#3d6b52" transform="rotate(105 24 24)"/><ellipse cx="24" cy="10" rx="3" ry="5.5" fill="#3d6b52" transform="rotate(135 24 24)"/><ellipse cx="24" cy="10" rx="3" ry="5.5" fill="#3d6b52" transform="rotate(165 24 24)"/><ellipse cx="24" cy="10" rx="3" ry="5.5" fill="#3d6b52" transform="rotate(195 24 24)"/><ellipse cx="24" cy="10" rx="3" ry="5.5" fill="#3d6b52" transform="rotate(225 24 24)"/><ellipse cx="24" cy="10" rx="3" ry="5.5" fill="#3d6b52" transform="rotate(255 24 24)"/><ellipse cx="24" cy="10" rx="3" ry="5.5" fill="#3d6b52" transform="rotate(285 24 24)"/><ellipse cx="24" cy="10" rx="3" ry="5.5" fill="#3d6b52" transform="rotate(315 24 24)"/><ellipse cx="24" cy="10" rx="3" ry="5.5" fill="#3d6b52" transform="rotate(345 24 24)"/><circle cx="24" cy="24" r="8.5" fill="#fffdf8"/><circle cx="11.8" cy="19.6" r="1.8" fill="#b08d57"/><circle cx="19.6" cy="11.8" r="1.8" fill="#b08d57"/><circle cx="28.4" cy="11.8" r="1.8" fill="#b08d57"/><circle cx="36.2" cy="19.6" r="1.8" fill="#b08d57"/><circle cx="36.2" cy="28.4" r="1.8" fill="#b08d57"/><circle cx="30.5" cy="35.3" r="1.8" fill="#b08d57"/><circle cx="19.6" cy="36.2" r="1.8" fill="#b08d57"/><circle cx="11.8" cy="28.4" r="1.8" fill="#b08d57"/><path d="M24 37l-5 9 5-3 5 3z" fill="#7d2b33"/><path d="M24 37q-8-5-9 0 2 4 9 0zM24 37q8-5 9 0-2 4-9 0z" fill="#7d2b33"/><circle cx="24" cy="37" r="2" fill="#7d2b33"/></symbol>
+<symbol id="i-candle" viewBox="0 0 48 48"><path d="M24 4q5 7 0 12-5-5 0-12z" fill="#b08d57"/><path d="M24 8q2.5 4 0 7-2.5-3 0-7z" fill="#fffdf8"/><rect x="23.3" y="15" width="1.4" height="3" fill="#3a2a1a"/><rect x="18" y="18" width="12" height="20" rx="1.5" fill="#7d2b33"/><rect x="18" y="18" width="12" height="2.5" fill="#94404a"/><path d="M24 38Q12 36 9 30q9-1 15 8z" fill="#2d4a3c"/><path d="M24 38q12-2 15-8-9-1-15 8z" fill="#2d4a3c"/><circle cx="21" cy="40" r="2.4" fill="#7d2b33"/><circle cx="26" cy="41" r="2.4" fill="#7d2b33"/><rect x="10" y="42.5" width="28" height="2.5" rx="1.2" fill="#b08d57"/></symbol>
+<symbol id="i-holly" viewBox="0 0 48 48"><path d="M24 30Q10 26 6 13q13-2 18 17z" fill="#2d4a3c"/><path d="M24 30q14-4 18-17-13-2-18 17z" fill="#2d4a3c"/><circle cx="21" cy="33" r="4.2" fill="#7d2b33"/><circle cx="28" cy="34" r="4.2" fill="#7d2b33"/><circle cx="24.5" cy="39" r="4.2" fill="#7d2b33"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="lhs">
+    <a data-v="home" class="home-btn" aria-label="Home" title="Home">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg>
+      <span class="home-label">Home</span>
+    </a>
+    <div class="brand">Christmas <span>2026</span></div>
+  </div>
+  <nav class="menu">
+    <a data-v="home" class="menu-home" aria-label="Home" title="Home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg></a>
+    <a data-v="plans">Plans</a>
+    <a data-v="lunch">Lunch</a>
+    <a data-v="concert">Concert</a>
+    <a data-v="kids">Kids</a>
+    <a data-v="ideas">Ideas</a>
+    <a data-v="music">Music</a>
+    <a data-v="photos">Photos &amp; video</a>
+  </nav>
+</header>
+
+<main>
+
+  <section class="view on" id="v-home">
+    <div class="home-left">
+    <div class="hero">
+      <div class="deco">
+        <svg width="46" height="56" viewBox="0 0 54 64" aria-hidden="true"><rect x="23" y="0" width="8" height="6" fill="#b08d57"/><rect x="20" y="5" width="14" height="5" rx="1" fill="#b08d57"/><circle cx="27" cy="38" r="22" fill="#7d2b33"/><circle cx="27" cy="38" r="22" fill="none" stroke="#b08d57" stroke-width="1"/><path d="M14 30 Q27 24 40 30" stroke="#d9c7a3" stroke-width="1.2" fill="none" opacity=".8"/><ellipse cx="19" cy="30" rx="3.5" ry="7" fill="#fffdf8" opacity=".2" transform="rotate(20 19 30)"/></svg>
+      </div>
+      <div class="kicker">The Family Christmas</div>
+      <h1>Christmas Day 2026</h1>
+      <p class="lead">Friday, 25 December. Lunch is at William and Gill's, and everyone has a place at the table.</p>
+      <div class="countdown" id="countdown"></div>
+    </div>
+    <div class="home-info">
+      <div class="card">
+        <svg class="card-deco" aria-hidden="true"><use href="#i-wreath"/></svg>
+        <div class="kicker">Where we gather</div>
+        <h3>William &amp; Gill's home</h3>
+        <p>82 Upper Duthie Drive<br>Belvidere, Knysna</p>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=82%20Upper%20Duthie%20Drive%2C%20Belvidere%2C%20Knysna%2C%20South%20Africa" target="_blank" rel="noopener">Open in Google Maps</a>
+        <p class="note">Please confirm the address with William or Gill before the day.</p>
+      </div>
+      <div class="card">
+        <svg class="card-deco" aria-hidden="true"><use href="#i-candle"/></svg>
+        <div class="kicker">Coming up</div>
+        <div id="prev-before"><div class="prev-empty">Loading…</div></div>
+      </div>
+    </div>
+    </div>
+    <div class="home-right">
+    <div class="kicker" style="margin-bottom:10px">Explore</div>
+    <div class="explore">
+      <a class="card tile" data-v="plans"><div class="n"><svg class="ico" aria-hidden="true"><use href="#i-tree"/></svg>Plans &amp; Calendar</div><div class="prev-box" id="prev-plans"><div class="prev-empty">Loading…</div></div></a>
+      <a class="card tile" data-v="lunch"><div class="n"><svg class="ico" aria-hidden="true"><use href="#i-cake"/></svg>Christmas Lunch</div><div class="prev-box" id="prev-lunch"><div class="prev-empty">Loading…</div></div></a>
+      <a class="card tile" data-v="concert"><div class="n"><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg>The Concert</div><div class="prev-box" id="prev-concert"><div class="prev-empty">Loading…</div></div></a>
+      <a class="card tile" data-v="kids"><div class="n"><svg class="ico" aria-hidden="true"><use href="#i-present"/></svg>For the Kids</div><div class="prev-box" id="prev-kids"><div class="prev-empty">Loading…</div></div></a>
+      <a class="card tile" data-v="ideas"><div class="n"><svg class="ico" aria-hidden="true"><use href="#i-bulb"/></svg>Ideas</div><div class="prev-box" id="prev-ideas"><div class="prev-empty">Loading…</div></div></a>
+      <a class="card tile" data-v="music"><div class="n"><svg class="ico" aria-hidden="true"><use href="#i-holly"/></svg>Christmas Music</div><div class="prev-box" id="prev-music"><div class="prev-empty">Loading…</div></div></a>
+      <a class="card tile" data-v="photos"><div class="n"><svg class="ico" aria-hidden="true"><use href="#i-stocking"/></svg>Photos &amp; video</div><div class="prev-box" id="prev-photos"><div class="prev-empty">Loading…</div></div></a>
+    </div>
+      </div>
+  </section>
+
+  <section class="view" id="v-concert" data-pane="form">
+    <div class="kicker">The Christmas Concert</div>
+    <h2><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg>Sign up to perform</h2>
+    <div class="rule"></div>
+    <p class="lead">Tell us your song, the instruments you need and who is playing with you, so the stage can be set in time.</p>
+    <div class="mtoggle"><button data-pane-btn="form">Sign up</button><button data-pane-btn="list">Running order</button></div>
+    <div class="split">
+      <div class="pane pane-form">
+        <div class="card">
+          <form id="concert-form">
+            <label>Your name (optional)<input name="performer"></label>
+            <label>Song title<input name="song" required></label>
+            <label>Instruments needed<input name="instruments" placeholder="e.g. piano, guitar, cajón" required></label>
+            <label>Who else is involved<textarea name="others" placeholder="Anyone singing or playing with you"></textarea></label>
+            <label>Approximate length<input name="duration" placeholder="e.g. 3 minutes"></label>
+            <button type="submit">Sign up</button>
+            <div class="msg" id="concert-msg"></div>
+          </form>
+        </div>
+      </div>
+      <div class="pane pane-list">
+        <div class="kicker">Running order</div>
+        <div class="list" id="concert-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="v-lunch" data-pane="form">
+    <div class="kicker">Christmas Day · Lunch</div>
+    <h2><svg class="ico" aria-hidden="true"><use href="#i-cake"/></svg>The table</h2>
+    <div class="rule"></div>
+    <p class="lead">Lunch is at William and Gill's. Choose a dish to bring, or add one the table is missing.</p>
+    <div class="mtoggle"><button data-pane-btn="form">Add a dish</button><button data-pane-btn="list">Menu</button></div>
+    <div class="split">
+      <div class="pane pane-form">
+        <div class="card">
+          <form id="food-form">
+            <label>Your name<input name="by" required></label>
+            <label>Course
+              <select name="course">
+                <option>Starter</option><option>Salad</option><option>Side</option><option>Main</option><option>Dessert</option><option>Drinks</option><option>Booze</option><option>Other</option>
+              </select>
+            </label>
+            <label>Details<input name="dish" required placeholder="e.g. roast potatoes, 2 litres of juice"></label>
+            <label>Note<input name="note" placeholder="Serves, dietary notes, anything else"></label>
+            <button type="submit">Add to the table</button>
+            <div class="msg" id="food-msg"></div>
+          </form>
+        </div>
+      </div>
+      <div class="pane pane-list">
+        <div class="kicker">Menu</div>
+        <div class="list" id="food-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="v-ideas" data-pane="form">
+    <div class="kicker">Around Christmas</div>
+    <h2><svg class="ico" aria-hidden="true"><use href="#i-bulb"/></svg>Ideas and suggestions</h2>
+    <div class="rule"></div>
+    <p class="lead">Games, outings, traditions or anything else you would like to try. Vote for the ideas you love.</p>
+    <div class="mtoggle"><button data-pane-btn="form">Suggest</button><button data-pane-btn="list">Ideas</button></div>
+    <div class="split">
+      <div class="pane pane-form">
+        <div class="card">
+          <form id="idea-form">
+            <label>Your name (optional)<input name="by"></label>
+            <label>Your idea<textarea name="text" required></textarea></label>
+            <button type="submit">Suggest</button>
+            <div class="msg" id="idea-msg"></div>
+          </form>
+        </div>
+      </div>
+      <div class="pane pane-list">
+        <div class="kicker">Suggestions</div>
+        <div class="list" id="idea-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="v-kids" data-pane="form">
+    <div class="kicker">From the little ones</div>
+    <h2><svg class="ico" aria-hidden="true"><use href="#i-present"/></svg>Ideas for the kids</h2>
+    <div class="rule"></div>
+    <p class="lead">What would you like to do this Christmas? Tell us, and we will try to make it happen.</p>
+    <div class="mtoggle"><button data-pane-btn="form">Send an idea</button><button data-pane-btn="list">Ideas</button></div>
+    <div class="split">
+      <div class="pane pane-form">
+        <div class="card">
+          <form id="kid-form">
+            <div class="row">
+              <label>Name (optional)<input name="name"></label>
+              <label>Age<input name="age" type="number" min="0" max="18"></label>
+            </div>
+            <label>My Christmas idea<textarea name="idea" required></textarea></label>
+            <button type="submit">Send my idea</button>
+            <div class="msg" id="kid-msg"></div>
+          </form>
+        </div>
+      </div>
+      <div class="pane pane-list">
+        <div class="kicker">Ideas</div>
+        <div class="list" id="kid-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="v-plans" data-pane="cal">
+    <div class="kicker" id="plan-kicker">December 2026</div>
+    <h2><svg class="ico" aria-hidden="true"><use href="#i-tree"/></svg>Plans &amp; calendar</h2>
+    <div class="rule"></div>
+    <div class="split">
+      <div class="pane pane-cal">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+          <button class="ghost" id="cal-prev">← Previous</button>
+          <div class="kicker" id="cal-title" style="margin:0"></div>
+          <button class="ghost" id="cal-next">Next →</button>
+        </div>
+        <div class="cal" id="cal"></div>
+        <p class="note">Tap a day to see what is planned, or add something.</p>
+      </div>
+      <div class="pane pane-day" id="day-pane">
+        <button class="ghost only-phone" id="day-back" style="align-self:flex-start">← Back to calendar</button>
+        <div class="big-date" id="day-title">Tap a day</div>
+        <div id="day-list" style="display:grid;gap:12px"></div>
+        <label class="join-box">Your first name<input id="join-name" placeholder="Type your name to say you're going"></label>
+        <div id="day-add"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="v-photos" data-pane="form">
+    <div class="kicker">Share the memories</div>
+    <h2><svg class="ico" aria-hidden="true"><use href="#i-stocking"/></svg>Photos &amp; video</h2>
+    <div class="rule"></div>
+    <p class="lead">Upload your photos and videos so everyone can see them. Open any one to save it, so nobody has to send them on WhatsApp.</p>
+    <div class="mtoggle"><button data-pane-btn="form">Upload</button><button data-pane-btn="list">Gallery</button></div>
+    <div class="split">
+      <div class="pane pane-form">
+        <div class="card">
+          <form id="photo-form">
+            <label>Your name (optional)<input name="by"></label>
+            <label>Photos or videos<input name="files" type="file" accept="image/*,video/*" multiple required></label>
+            <div class="chosen" id="photo-chosen"></div>
+            <label>Caption (optional)<input name="caption"></label>
+            <button type="submit">Upload</button>
+            <div class="msg" id="photo-msg"></div>
+          </form>
+        </div>
+      </div>
+      <div class="pane pane-list">
+        <div class="kicker">Shared photos and videos <span class="drag-hint">Tap a photo to open it. Press and hold, then drag, to move it.</span></div>
+        <div class="photos" id="photo-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="v-music" data-pane="form">
+    <div class="kicker">The soundtrack</div>
+    <h2><svg class="ico" aria-hidden="true"><use href="#i-holly"/></svg>Music for Christmas Day</h2>
+    <div class="rule"></div>
+    <p class="lead">Suggest a song for the day. Vote for the ones you want to hear over lunch.</p>
+    <div class="mtoggle"><button data-pane-btn="form">Suggest</button><button data-pane-btn="list">Songs</button><button data-pane-btn="play">On playlist</button></div>
+    <div class="split">
+      <div class="pane pane-form">
+        <div class="card playlist-card">
+          <svg class="sleeve" viewBox="0 0 120 120" role="img" aria-label="Playlist cover">
+            <rect width="120" height="120" fill="#1f3a2e"/>
+            <circle cx="60" cy="60" r="40" fill="none" stroke="#b08d57" stroke-width="1"/>
+            <circle cx="60" cy="60" r="31" fill="none" stroke="#b08d57" stroke-width="1" opacity=".75"/>
+            <circle cx="60" cy="60" r="22" fill="none" stroke="#b08d57" stroke-width="1" opacity=".5"/>
+            <circle cx="60" cy="60" r="12" fill="#7d2b33"/>
+            <circle cx="60" cy="60" r="2.4" fill="#f7f3ea"/>
+            <path d="M86 26q-11 3-14 13 10 1 14-13z" fill="#2d4a3c"/>
+            <path d="M86 26q3 11 13 14-1-10-13-14z" fill="#2d4a3c"/>
+            <circle cx="84" cy="44" r="3" fill="#7d2b33"/>
+            <circle cx="90" cy="41" r="2.4" fill="#7d2b33"/>
+          </svg>
+          <div class="playlist-text">
+            <div class="kicker" style="margin-bottom:2px">Our playlist</div>
+            <div class="playlist-name">Christmas 2026</div>
+            <div class="playlist-note">On Spotify. Add your own songs to it.</div>
+          </div>
+          <a class="playlist-link" href="https://open.spotify.com/playlist/3EsrGHAo9CnaXGnnJ94BNW" target="_blank" rel="noopener">Open playlist</a>
+        </div>
+        <div class="card">
+          <form id="music-form">
+            <label>Your name (optional)<input name="by"></label>
+            <label>Song<input name="song" required></label>
+            <label>Artist<input name="artist"></label>
+            <button type="submit">Suggest</button>
+            <div class="msg" id="music-msg"></div>
+          </form>
+        </div>
+      </div>
+      <div class="pane pane-list">
+        <div class="kicker">Suggestions</div>
+        <div class="list" id="music-list"></div>
+      </div>
+      <div class="pane pane-play">
+        <div class="kicker">On the playlist</div>
+        <div class="list" id="playlist-list"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<div id="lightbox"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  var NAME_KEY = 'xmas2026-name';
+  var SECTIONS = ['home', 'concert', 'lunch', 'ideas', 'kids', 'plans', 'photos', 'music'];
+
+  function $(sel) { return document.querySelector(sel); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function savedName() { try { return localStorage.getItem(NAME_KEY) || ''; } catch (e) { return ''; } }
+  function rememberName(n) { try { if (n) localStorage.setItem(NAME_KEY, n); } catch (e) {} }
+  function setMsg(id, text, ok) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = text;
+    el.style.color = ok === false ? '#8a3b2f' : 'var(--forest)';
+  }
+  var toastTimer = null;
+  function toast(text) {
+    var t = document.getElementById('toast');
+    if (!t) return;
+    t.textContent = text;
+    t.style.display = 'block';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.style.display = 'none'; }, 3500);
+  }
+  function newId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+
+  /* ---------- Countdown ---------- */
+  function tick() {
+    var el = document.getElementById('countdown');
+    if (!el) return;
+    var target = new Date('2026-12-25T00:00:00+02:00').getTime();
+    var d = Math.max(0, target - Date.now());
+    var parts = [
+      [Math.floor(d / 86400000), 'days'],
+      [Math.floor(d / 3600000) % 24, 'hours'],
+      [Math.floor(d / 60000) % 60, 'minutes'],
+      [Math.floor(d / 1000) % 60, 'seconds']
+    ];
+    el.innerHTML = parts.map(function (p) {
+      return '<div><b>' + p[0] + '</b><span>' + p[1] + '</span></div>';
+    }).join('');
+  }
+
+  /* ---------- Sections and panes ---------- */
+  function setPane(sec, pane) {
+    if (!sec) return;
+    sec.setAttribute('data-pane', pane);
+    var btns = sec.querySelectorAll('[data-pane-btn]');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.toggle('active', btns[i].getAttribute('data-pane-btn') === pane);
+    }
+  }
+
+  function currentSection() {
+    var on = document.querySelector('section.view.on');
+    return on ? on.id.replace('v-', '') : 'home';
+  }
+
+  var navLock = false;
+  function showSection(name, fromHistory) {
+    if (SECTIONS.indexOf(name) === -1) name = 'home';
+    var sections = document.querySelectorAll('section.view');
+    for (var i = 0; i < sections.length; i++) {
+      sections[i].classList.toggle('on', sections[i].id === 'v-' + name);
+    }
+    var links = document.querySelectorAll('nav.menu a[data-v]');
+    for (var j = 0; j < links.length; j++) {
+      links[j].classList.toggle('on', links[j].getAttribute('data-v') === name);
+    }
+    var main = document.querySelector('main');
+    if (main) main.scrollTop = 0;
+    clearEditing();
+    openSection(name);
+    if (name === 'home') { fitPreviews(); setTimeout(fitPreviews, 150); }
+    if (!fromHistory) {
+      var want = '#' + name;
+      if (location.hash !== want) {
+        navLock = true;
+        try { location.hash = name; } catch (e) {}
+        setTimeout(function () { navLock = false; }, 0);
+      }
+    }
+  }
+  /* Back on a phone should step back inside the app, not leave it. */
+  function closeSubView() {
+    var plans = document.getElementById('v-plans');
+    if (plans && plans.classList.contains('on')) {
+      if (addingPlan || editingPlanId) { addingPlan = false; editingPlanId = null; renderPlans(); return true; }
+      if (plans.getAttribute('data-pane') === 'day') { setPane(plans, 'cal'); return true; }
+    }
+    var open = document.querySelector('section.view.on');
+    if (open && window.matchMedia('(max-width:760px)').matches &&
+        open.getAttribute('data-pane') === 'list' && open.querySelector('.pane-form')) {
+      setPane(open, 'form');
+      return true;
+    }
+    return false;
+  }
+
+  /* ---------- Shared storage ---------- */
+  var db = null;
+  var assets = null;
+  var unsubs = {};
+  var plansRows = [];
+  var plansStarted = false;
+  var selectedDay = null;
+  var addingPlan = false;
+  var editingPlanId = null;
+
+  /* ---------- Storage: Claude's own when hosted on claude.ai, Supabase everywhere else ---------- */
+  var SB_URL = 'https://eotesbtmqomdoczmrqxn.supabase.co';
+  var SB_KEY = 'sb_publishable_BT05SFTl918JY0JhI5yGMw_-ybP97kh';
+  var MAX_MB = 20;
+  function loadScript(src) {
+    return new Promise(function (ok, fail) {
+      var el = document.createElement('script');
+      el.src = src; el.onload = ok; el.onerror = function () { fail(new Error('Could not load ' + src)); };
+      document.head.appendChild(el);
+    });
+  }
+  function supabaseBackend() {
+    return loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2').then(function () {
+      var sb = window.supabase.createClient(SB_URL, SB_KEY);
+      var listeners = {};
+      function fetchColl(coll) {
+        return sb.from('items').select('id,data').eq('coll', coll).then(function (res) {
+          if (res.error) throw res.error;
+          return (res.data || []).map(function (r) { return Object.assign({ id: r.id }, r.data || {}); });
+        });
+      }
+      function refresh(coll) {
+        (listeners[coll] || []).forEach(function (cb) {
+          fetchColl(coll).then(function (rows) { cb({ docs: rows }); }, function () {});
+        });
+      }
+      sb.channel('items-live')
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'items' }, function (p) {
+          var c = (p.new && p.new.coll) || (p.old && p.old.coll);
+          if (c) refresh(c); else Object.keys(listeners).forEach(refresh);
+        })
+        .subscribe();
+      setInterval(function () { Object.keys(listeners).forEach(refresh); }, 30000);
+      function check(res) { if (res && res.error) throw res.error; return res; }
+      var dbApi = {
+        collection: function (coll) {
+          return {
+            onSnapshot: function (cb) {
+              (listeners[coll] = listeners[coll] || []).push(cb);
+              fetchColl(coll).then(function (rows) { cb({ docs: rows }); }, function () { cb({ docs: [] }); });
+              return function () { listeners[coll] = (listeners[coll] || []).filter(function (f) { return f !== cb; }); };
+            },
+            doc: function (id) {
+              return {
+                set: function (data) {
+                  return sb.from('items').upsert({ coll: coll, id: id, data: data, updated_at: new Date().toISOString() })
+                    .then(check).then(function () { refresh(coll); });
+                },
+                update: function (data) {
+                  return sb.rpc('merge_item', { p_coll: coll, p_id: id, p_patch: data })
+                    .then(check).then(function () { refresh(coll); });
+                },
+                'delete': function () {
+                  return sb.from('items').delete().eq('coll', coll).eq('id', id)
+                    .then(check).then(function () { refresh(coll); });
+                },
+                get: function () {
+                  return sb.from('items').select('data').eq('coll', coll).eq('id', id).maybeSingle()
+                    .then(check).then(function (res) { return (res.data && res.data.data) || {}; });
+                }
+              };
+            }
+          };
+        }
+      };
+      var assetApi = {
+        upload: function (file) {
+          var ext = ((file.name || '').split('.').pop() || 'bin').toLowerCase().replace(/[^a-z0-9]/g, '');
+          var path = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8) + '.' + ext;
+          return sb.storage.from('media').upload(path, file, { contentType: file.type || undefined, upsert: false })
+            .then(check).then(function () {
+              var url = sb.storage.from('media').getPublicUrl(path).data.publicUrl;
+              return { id: path, url: url, contentType: file.type || '', sizeBytes: file.size };
+            });
+        },
+        'delete': function (id) { return sb.storage.from('media').remove([id]).then(check); },
+        list: function () { return Promise.resolve({ assets: [], usage: {} }); }
+      };
+      MAX_MB = 50;
+      return { db: dbApi, assets: assetApi };
+    });
+  }
+  function connectStorage() {
+    var onClaude = !!(window.claude && typeof window.claude.use === 'function');
+    var start = onClaude
+      ? Promise.resolve()
+          .then(function () { return window.claude.use('db'); })
+          .then(function (d) { db = d; return window.claude.use('assets'); })
+          .then(function (a) { assets = a; }, function () {})
+      : supabaseBackend().then(function (b) { db = b.db; assets = b.assets; },
+          function () { toast('Could not reach the shared storage. Check your connection and reload.'); });
+    start
+      .then(function () { subscribeAll(); })
+      .then(function () {
+        startPlans();
+        openSection(currentSection());
+      });
+  }
+
+  function docsFrom(snap) {
+    var docs = Array.isArray(snap) ? snap : (snap.docs || snap.items || []);
+    return docs.map(function (d) {
+      var data = typeof d.data === 'function' ? d.data() : d;
+      return Object.assign({ id: d.id }, data);
+    });
+  }
+
+  function watch(key, coll, render) {
+    if (unsubs[key]) return; // already listening; keep the same subscription
+    if (!db) { render([], true); return; }
+    try {
+      unsubs[key] = db.collection(coll).onSnapshot(function (snap) {
+        var rows = docsFrom(snap);
+        rowsByColl[coll] = rows;
+        render(rows, false);
+        previewFor(key, rows);
+        markEditing();
+      });
+    } catch (e) { render([], true); }
+  }
+
+  function startPlans() {
+    if (plansStarted || !db) return;
+    plansStarted = true;
+    try {
+      db.collection('plans').onSnapshot(function (snap) {
+        plansRows = docsFrom(snap);
+        renderPlans();
+      });
+    } catch (e) { plansStarted = false; }
+  }
+
+  function saveDoc(coll, id, data) {
+    if (!db) return Promise.reject(new Error('Shared storage is not connected, so this could not be saved.'));
+    return Promise.resolve(db.collection(coll).doc(id).set(data));
+  }
+  function saveNew(coll, data) { return saveDoc(coll, newId(), data); }
+  function updateDoc(coll, id, data) {
+    if (!db) return Promise.reject(new Error('Shared storage is not connected.'));
+    return Promise.resolve(db.collection(coll).doc(id).update(data));
+  }
+  function deleteDoc(coll, id) {
+    if (!db) return Promise.reject(new Error('Shared storage is not connected.'));
+    return Promise.resolve(db.collection(coll).doc(id).delete());
+  }
+  function getDoc(coll, id) {
+    return Promise.resolve(db.collection(coll).doc(id).get()).then(function (d) {
+      return typeof d.data === 'function' ? d.data() : d;
+    });
+  }
+
+  var OFFLINE = 'Shared storage is not connected yet, so entries cannot be saved or shown.';
+  function offlineHtml() { return '<div class="empty">' + OFFLINE + '</div>'; }
+  function emptyHtml(text) { return '<div class="empty">' + text + '</div>'; }
+
+  /* ---------- Renderers for list sections ---------- */
+  /* ---------- Home page previews (top few items per section) ---------- */
+  function setPreview(key, html) {
+    var el = document.getElementById('prev-' + key);
+    if (el) el.innerHTML = html;
+    fitPreviews();
+  }
+  var fitTimer = null;
+  function fitPreviews() {
+    clearTimeout(fitTimer);
+    fitTimer = setTimeout(function () {
+      var boxes = document.querySelectorAll('.explore .prev-box, #prev-before');
+      for (var b = 0; b < boxes.length; b++) {
+        var list = boxes[b].querySelector('ul.prev');
+        if (!list) continue;
+        var items = list.children;
+        for (var i = 0; i < items.length; i++) items[i].style.display = '';
+        if (!boxes[b].offsetParent || boxes[b].clientHeight < 10) continue;   /* hidden page: measure later */
+        var room = boxes[b].clientHeight - 2;
+        var shown = items.length;
+        while (shown > 0 && list.scrollHeight > room) {
+          shown--;
+          items[shown].style.display = 'none';
+        }
+      }
+    }, 0);
+  }
+  window.addEventListener('resize', fitPreviews);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitPreviews);
+  setTimeout(fitPreviews, 400);
+  setTimeout(fitPreviews, 1500);
+  function previewList(items, emptyText, max) {
+    if (!items.length) return '<div class="prev-empty">' + emptyText + '</div>';
+    return '<ul class="prev">' + items.slice(0, max || 12).map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
+  }
+  function previewFor(key, rows) {
+    var empty = 'Nothing yet. Tap to add.';
+    if (key === 'concert') {
+      rows = rows.slice().sort(function (a, b) { return (a.at || 0) - (b.at || 0); });
+      setPreview(key, previewList(rows.map(function (r) { return [r.performer, r.song].filter(Boolean).map(esc).join(' · '); }), empty));
+    } else if (key === 'lunch') {
+      var order = ['Starter', 'Salad', 'Side', 'Main', 'Dessert', 'Drinks', 'Booze', 'Other'];
+      rows = rows.slice().sort(function (a, b) { return order.indexOf(a.course) - order.indexOf(b.course) || (a.at || 0) - (b.at || 0); });
+      setPreview('lunch', previewList(rows.map(function (r) { return esc(r.course) + ' · ' + esc(r.by); }), empty));
+    } else if (key === 'ideas') {
+      rows = rows.slice().sort(function (a, b) { return (b.likes || []).length - (a.likes || []).length; });
+      setPreview(key, previewList(rows.map(function (r) { return esc(r.text); }), empty));
+    } else if (key === 'kids') {
+      rows = rows.slice().sort(function (a, b) { return (a.at || 0) - (b.at || 0); });
+      setPreview(key, previewList(rows.map(function (r) { return [r.idea, r.name].filter(Boolean).map(esc).join(' · '); }), empty));
+    } else if (key === 'music') {
+      rows = rows.slice().sort(function (a, b) {
+        return (b.onList ? 1 : 0) - (a.onList ? 1 : 0) || (b.likes || []).length - (a.likes || []).length;
+      });
+      setPreview(key, previewList(rows.map(function (r) { return esc(r.song) + (r.artist ? ' · ' + esc(r.artist) : ''); }), empty));
+    } else if (key === 'photos') {
+      rows = photoSort(rows).slice(0, 3);
+      setPreview(key, rows.length
+        ? '<div class="prev-photos">' + rows.map(function (r) { return '<img src="' + esc(r.url) + '" alt="">'; }).join('') + '</div>'
+        : '<div class="prev-empty">' + empty + '</div>');
+    }
+  }
+  function previewPlans() {
+    var t = new Date();
+    var today = keyFor(t.getFullYear(), t.getMonth(), t.getDate());
+    var rows = plansRows.filter(function (r) { return r.date >= today; })
+      .sort(function (a, b) { return (a.date || '').localeCompare(b.date || '') || (a.time || '').localeCompare(b.time || ''); });
+    setPreview('plans', previewList(rows.map(function (r) { return esc(fmtDate(r.date)) + ' · ' + esc(r.title); }), 'Nothing coming up. Tap to add.', 12));
+    var before = document.getElementById('prev-before');
+    if (before) {
+      var soon = rows.slice(0, 8).map(function (r) {
+        return esc(fmtDate(r.date)) + ' · ' + esc(r.title) +
+          (r.time ? ', ' + esc(r.time) : '') + (r.location ? ', at ' + esc(r.location) : '');
+      });
+      before.innerHTML = soon.length
+        ? '<ul class="prev wrap">' + soon.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'
+        : '<div class="prev-empty">Nothing on the calendar yet.</div>';
+      fitPreviews();
+    }
+  }
+  function subscribeAll() {
+    watch('concert', 'concert', renderConcert);
+    watch('lunch', 'food', renderFood);
+    watch('ideas', 'ideas', renderIdeas);
+    watch('kids', 'kids', renderKids);
+    watch('photos', 'photos', renderPhotos);
+    watch('music', 'music', renderMusic);
+  }
+
+  /* ---------- Editing entries (all sections) ---------- */
+  var rowsByColl = {};
+  var editingDocs = {};
+  var EDITABLE = {
+    concert: { form: 'concert-form', fields: ['performer', 'song', 'instruments', 'others', 'duration'], nameField: 'performer', label: 'song' },
+    food: { form: 'food-form', fields: ['by', 'course', 'dish', 'note'], nameField: 'by', label: 'dish' },
+    ideas: { form: 'idea-form', fields: ['by', 'text'], nameField: 'by', label: 'text' },
+    kids: { form: 'kid-form', fields: ['name', 'age', 'idea'], nameField: 'name', label: 'idea' },
+    music: { form: 'music-form', fields: ['by', 'song', 'artist'], nameField: 'by', label: 'song' },
+    photos: { form: 'photo-form', fields: ['by', 'caption'], nameField: 'by', label: 'caption' }
+  };
+  function editRemoveButtons(coll, id, extra) {
+    return '<div class="row-btns">' + (extra || '') +
+      '<button class="ghost" data-edit="' + coll + '" data-id="' + esc(id) + '">Edit</button>' +
+      '<button class="ghost" data-remove="' + coll + '" data-id="' + esc(id) + '">Remove</button></div>';
+  }
+  function labelFor(coll, row) {
+    var key = EDITABLE[coll] && EDITABLE[coll].label;
+    var text = key && row[key] ? String(row[key]) : '';
+    if (!text) text = coll === 'photos' ? ('photo from ' + (row.by || 'the family')) : 'this entry';
+    return text.length > 60 ? text.slice(0, 57) + '…' : text;
+  }
+  function showEditBar(coll, row) {
+    var form = document.getElementById(EDITABLE[coll].form);
+    if (!form) return;
+    hideEditBar(coll);
+    var bar = document.createElement('div');
+    bar.className = 'edit-bar';
+    bar.id = 'edit-bar-' + coll;
+    bar.innerHTML = (coll === 'photos' && row.url ? '<img src="' + esc(row.url) + '" alt="">' : '') +
+      '<span class="edit-bar-text">Editing: ' + esc(labelFor(coll, row)) + '</span>' +
+      '<button type="button" class="ghost" data-cancel-edit="' + coll + '">Cancel</button>';
+    form.insertBefore(bar, form.firstChild);
+  }
+  function hideEditBar(coll) {
+    var bar = document.getElementById('edit-bar-' + coll);
+    if (bar && bar.parentNode) bar.parentNode.removeChild(bar);
+  }
+  function markEditing() {
+    var on = document.querySelectorAll('.item.editing, .photo.editing');
+    for (var i = 0; i < on.length; i++) on[i].classList.remove('editing');
+    Object.keys(editingDocs).forEach(function (coll) {
+      var btn = document.querySelector('[data-edit="' + coll + '"][data-id="' + editingDocs[coll] + '"]');
+      var box = btn && btn.closest ? btn.closest('.item, .photo') : null;
+      if (box) box.classList.add('editing');
+    });
+  }
+
+  function clearEditing() {
+    Object.keys(editingDocs).forEach(function (coll) {
+      var f = document.getElementById(EDITABLE[coll].form);
+      var b = f && f.querySelector('button[type="submit"]');
+      if (b && b.getAttribute('data-label')) b.textContent = b.getAttribute('data-label');
+      hideEditBar(coll);
+      if (f) {
+        f.reset();
+        var ni = f.querySelector('[name="' + EDITABLE[coll].nameField + '"]');
+        if (ni) ni.value = savedName();
+      }
+      if (coll === 'photos') {
+        var fileInput = f && f.querySelector('input[type="file"]');
+        if (fileInput) fileInput.required = true;
+        showChosen();
+      }
+    });
+    editingDocs = {};
+    markEditing();
+  }
+
+  function renderConcert(rows, offline) {
+    var el = document.getElementById('concert-list');
+    if (offline) { el.innerHTML = offlineHtml(); return; }
+    rows.sort(function (a, b) { return (a.at || 0) - (b.at || 0); });
+    el.innerHTML = rows.length ? rows.map(function (r) {
+      return '<div class="item"><div style="flex:1;min-width:0">' +
+        '<div class="t">' + esc(r.song) + '</div>' +
+        '<div class="m">' + [r.performer, r.duration].filter(Boolean).map(esc).join(' · ') + '</div>' +
+        '<div class="m"><span class="tag">Instruments</span>' + esc(r.instruments) + '</div>' +
+        (r.others ? '<div class="m"><span class="tag">With</span>' + esc(r.others) + '</div>' : '') +
+        '</div>' + editRemoveButtons('concert', r.id) + '</div>';
+    }).join('') : emptyHtml('No performers yet.');
+  }
+
+  function renderFood(rows, offline) {
+    var el = document.getElementById('food-list');
+    if (offline) { el.innerHTML = offlineHtml(); return; }
+    var order = ['Starter', 'Salad', 'Side', 'Main', 'Dessert', 'Drinks', 'Booze', 'Other'];
+    rows.sort(function (a, b) {
+      return order.indexOf(a.course) - order.indexOf(b.course) || (a.at || 0) - (b.at || 0);
+    });
+    el.innerHTML = rows.length ? rows.map(function (r) {
+      return '<div class="item"><div style="flex:1;min-width:0">' +
+        '<span class="tag">' + esc(r.course) + '</span>' +
+        '<div class="t" style="margin-top:4px">' + esc(r.dish) + '</div>' +
+        '<div class="m">Brought by ' + esc(r.by) + (r.note ? ' · ' + esc(r.note) : '') + '</div>' +
+        '</div>' + editRemoveButtons('food', r.id) + '</div>';
+    }).join('') : emptyHtml('Nothing on the table yet.');
+  }
+
+  function renderIdeas(rows, offline) {
+    var el = document.getElementById('idea-list');
+    if (offline) { el.innerHTML = offlineHtml(); return; }
+    rows.sort(function (a, b) { return (b.likes || []).length - (a.likes || []).length; });
+    el.innerHTML = rows.length ? rows.map(function (r) {
+      return '<div class="item"><div style="flex:1;min-width:0"><div class="t">' + esc(r.text) + '</div>' +
+        (r.by ? '<div class="m">From ' + esc(r.by) + '</div>' : '') + '</div>' +
+        editRemoveButtons('ideas', r.id, '<button class="ghost" data-like="ideas" data-id="' + esc(r.id) + '">♡ ' + (r.likes || []).length + '</button>') + '</div>';
+    }).join('') : emptyHtml('No ideas yet. Be the first.');
+  }
+
+  function renderKids(rows, offline) {
+    var el = document.getElementById('kid-list');
+    if (offline) { el.innerHTML = offlineHtml(); return; }
+    rows.sort(function (a, b) { return (a.at || 0) - (b.at || 0); });
+    el.innerHTML = rows.length ? rows.map(function (r) {
+      return '<div class="item"><div style="flex:1;min-width:0"><div class="t">' + esc(r.idea) + '</div>' +
+        ((r.name || r.age) ? '<div class="m">' + esc(r.name || '') + (r.age ? (r.name ? ', ' : '') + 'age ' + esc(r.age) : '') + '</div>' : '') + '</div>' + editRemoveButtons('kids', r.id) + '</div>';
+    }).join('') : emptyHtml('No ideas yet.');
+  }
+
+  function musicItem(r, onList) {
+    return '<div class="item"><div style="flex:1;min-width:0"><div class="t">' + esc(r.song) + '</div>' +
+      '<div class="m">' + [r.artist, r.by ? 'suggested by ' + r.by : ''].filter(Boolean).map(esc).join(' · ') + '</div></div>' +
+      editRemoveButtons('music', r.id,
+        '<button class="ghost" data-like="music" data-id="' + esc(r.id) + '">♡ ' + (r.likes || []).length + '</button>' +
+        '<button class="ghost" data-onlist="' + esc(r.id) + '" data-now="' + (onList ? '1' : '0') + '">' +
+        (onList ? 'Take off' : 'On playlist') + '</button>') + '</div>';
+  }
+  function renderMusic(rows, offline) {
+    var el = document.getElementById('music-list');
+    var pl = document.getElementById('playlist-list');
+    if (offline) { el.innerHTML = offlineHtml(); if (pl) pl.innerHTML = offlineHtml(); return; }
+    rows.sort(function (a, b) { return (b.likes || []).length - (a.likes || []).length; });
+    var waiting = rows.filter(function (r) { return !r.onList; });
+    var added = rows.filter(function (r) { return !!r.onList; });
+    el.innerHTML = waiting.length ? waiting.map(function (r) { return musicItem(r, false); }).join('')
+      : emptyHtml('No songs waiting. Suggest one.');
+    if (pl) pl.innerHTML = added.length ? added.map(function (r) { return musicItem(r, true); }).join('')
+      : emptyHtml('Nothing marked yet. Add a song to the Spotify playlist, then press On playlist beside it.');
+  }
+
+  function firstOrder() {
+    var rows = rowsByColl.photos || [];
+    var nums = rows.map(function (r) { return r.order; }).filter(function (n) { return typeof n === 'number'; });
+    return nums.length ? Math.min.apply(null, nums) - 1 : undefined;
+  }
+  function photoSort(rows) {
+    var allOrdered = rows.length && rows.every(function (r) { return typeof r.order === 'number'; });
+    return rows.slice().sort(allOrdered
+      ? function (a, b) { return a.order - b.order; }
+      : function (a, b) { return (b.at || 0) - (a.at || 0); });
+  }
+  function isVideo(r) {
+    if (/video/i.test(r.contentType || '')) return true;
+    return /\.(mp4|webm|mov|m4v)$/i.test(r.name || '');
+  }
+  var pendingPhotos = null;
+  function renderPhotos(rows, offline) {
+    var el = document.getElementById('photo-grid');
+    if (offline) { el.innerHTML = offlineHtml(); return; }
+    if (dragState) { pendingPhotos = rows; return; }   /* do not redraw under a finger mid-drag */
+    rows = photoSort(rows);
+    el.innerHTML = rows.length ? rows.map(function (r, idx) {
+      var isVid = isVideo(r);
+      return '<div class="photo" data-id="' + esc(r.id) + '">' +
+
+        (isVid
+          ? '<video src="' + esc(r.url) + '" preload="metadata" muted playsinline></video><span class="vtag">Video</span>'
+          : '<img src="' + esc(r.url) + '" alt="' + esc(r.caption || 'Family photo') + '" loading="lazy" data-fallback="1">') +
+        '<div class="cap">' + ([r.caption, r.by].filter(Boolean).map(esc).join(' · ') || '&nbsp;') + '</div>' +
+        '<div class="photo-foot">' +
+        '<button class="pbtn" data-open="' + esc(r.url) + '" data-cap="' + esc(r.caption || '') + '" data-kind="' + (isVid ? 'video' : 'photo') + '">Open</button>' +
+        '<button class="pbtn" data-edit="photos" data-id="' + esc(r.id) + '">Edit</button>' +
+        '<button class="pbtn" data-remove="photos" data-id="' + esc(r.id) + '">Remove</button>' +
+        '</div></div>';
+    }).join('') : emptyHtml('Nothing shared yet.');
+  }
+
+  /* ---------- Plans: calendar and day view ---------- */
+  function fmtDate(key) {
+    if (!key) return '';
+    var dt = new Date(key + 'T12:00:00');
+    return dt.toLocaleDateString('en-ZA', { weekday: 'long', day: 'numeric', month: 'long' });
+  }
+  var calYear = 2026;
+  var calMonth = 11;
+  function keyFor(y, m, d) {
+    return y + '-' + (m + 1 < 10 ? '0' : '') + (m + 1) + '-' + (d < 10 ? '0' : '') + d;
+  }
+  function shiftMonth(step) {
+    var idx = calYear * 12 + calMonth + step;
+    if (idx < 2026 * 12 + 11 || idx > 2027 * 12) return;
+    calYear = Math.floor(idx / 12);
+    calMonth = idx % 12;
+    selectedDay = null;
+    addingPlan = false;
+    editingPlanId = null;
+    renderPlans();
+  }
+  function plansOn(key) {
+    return plansRows.filter(function (r) { return r.date === key; })
+      .sort(function (a, b) { return String(a.time || '').localeCompare(String(b.time || '')); });
+  }
+
+  function drawCalendar() {
+    var cal = document.getElementById('cal');
+    if (!cal) return;
+    var monthLabel = new Date(calYear, calMonth, 1).toLocaleDateString('en-ZA', { month: 'long', year: 'numeric' });
+    var titleEl = document.getElementById('cal-title');
+    if (titleEl) titleEl.textContent = monthLabel;
+    var kickerEl = document.getElementById('plan-kicker');
+    if (kickerEl) kickerEl.textContent = monthLabel;
+    var prevBtn = document.getElementById('cal-prev');
+    var nextBtn = document.getElementById('cal-next');
+    var monthIdx = calYear * 12 + calMonth;
+    if (prevBtn) prevBtn.disabled = monthIdx <= 2026 * 12 + 11;
+    if (nextBtn) nextBtn.disabled = monthIdx >= 2027 * 12;
+    var dows = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    var html = dows.map(function (d) { return '<div class="dow">' + d + '</div>'; }).join('');
+    // 1 December 2026 is a Tuesday, so the Monday-first grid starts with one blank cell.
+    var firstDay = new Date(calYear, calMonth, 1).getDay();
+    var lead = (firstDay + 6) % 7;
+    for (var b = 0; b < lead; b++) html += '<div class="day blank"></div>';
+    var monthDays = new Date(calYear, calMonth + 1, 0).getDate();
+    for (var n = 1; n <= monthDays; n++) {
+      var key = keyFor(calYear, calMonth, n);
+      var count = plansOn(key).length;
+      var xmas = calYear === 2026 && calMonth === 11 && n === 25;
+      var dots = '';
+      if (xmas) dots += '<span class="dot wine"></span>';
+      for (var k = 0; k < count; k++) dots += '<span class="dot"></span>';
+      var evs = '';
+      if (xmas) evs += '<span class="ev xmas-ev">Christmas Day</span>';
+      plansOn(key).forEach(function (r) {
+        evs += '<span class="ev">' + esc(r.title) + '</span>';
+      });
+      html += '<button class="day' + (xmas ? ' xmas' : '') + (key === selectedDay ? ' sel' : '') + '" data-day="' + key + '">' +
+        '<span class="num">' + n + '</span>' +
+        '<span class="evs">' + evs + '</span>' +
+        '<span class="dots">' + dots + '</span></button>';
+    }
+    cal.innerHTML = html;
+  }
+
+  function wantsRsvp(r) {
+    if (r.rsvp === true) return true;
+    if (r.rsvp === false) return false;
+    return !!(r.time || r.location || (r.joiners && r.joiners.length));
+  }
+  function typedName() {
+    var box = document.getElementById('join-name');
+    return box ? box.value.trim() : '';
+  }
+  function mine(joiners) {
+    var me = typedName() || savedName();
+    return !!me && (joiners || []).indexOf(me) !== -1;
+  }
+  function planCard(r) {
+    var joiners = r.joiners || [];
+    return '<div class="plan-big">' +
+      '<div class="plan-title">' + esc(r.title) + '</div>' +
+      (r.time ? '<div class="plan-line">Time: ' + esc(r.time) + '</div>' : '') +
+      (r.location ? '<div class="plan-line">Where: ' + esc(r.location) + '</div>' : '') +
+      (r.by ? '<div class="plan-line">Added by ' + esc(r.by) + '</div>' : '') +
+      (wantsRsvp(r) ? '<div class="plan-line">Going: ' + (joiners.length
+        ? '<span class="going">' + joiners.map(function (who) {
+            return '<span class="who">' + esc(who) +
+              '<button class="drop" data-drop="' + esc(r.id) + '" data-who="' + esc(who) + '" title="Take ' + esc(who) + ' off the list">×</button></span>';
+          }).join('') + '</span>'
+        : 'nobody yet') + '</div>' +
+      '<button class="big-btn' + (mine(joiners) ? ' ghost' : '') + '" data-join="' + esc(r.id) + '">' +
+      (mine(joiners) ? 'I\'m not going' : 'I\'m going') + '</button>' : '') +
+      '<button class="ghost big-btn" data-edit="' + esc(r.id) + '">Edit this plan</button>' +
+      '</div>';
+  }
+
+  function drawDay() {
+    var title = document.getElementById('day-title');
+    var list = document.getElementById('day-list');
+    var addBox = document.getElementById('day-add');
+    if (!title || !list || !addBox) return;
+    if (!selectedDay) {
+      title.textContent = 'Tap a day';
+      list.innerHTML = '';
+      addBox.innerHTML = '';
+      return;
+    }
+    title.textContent = fmtDate(selectedDay);
+    var jn = document.getElementById('join-name');
+    if (jn && !jn.value) jn.value = savedName();
+    var items = plansOn(selectedDay);
+    list.innerHTML = items.length ? items.map(planCard).join('') : '<div class="empty">Nothing planned for this day yet.</div>';
+    var jb = document.querySelector('.join-box');
+    if (jb) jb.style.display = items.some(wantsRsvp) ? '' : 'none';
+    if (!addingPlan) {
+      addBox.innerHTML = '<button class="big-btn" id="open-add">+ Add a plan for this day</button>';
+    }
+  }
+
+  function openAddForm() {
+    var addBox = document.getElementById('day-add');
+    if (!addBox) return;
+    addingPlan = true;
+    addBox.innerHTML =
+      '<form id="add-form" class="add-form">' +
+      '<label>What is happening<input name="title" required placeholder="e.g. Ian\'s party"></label>' +
+      '<label>Time (optional)<input name="time" placeholder="e.g. 18:00"></label>' +
+      '<label>Where (optional)<input name="location" placeholder="e.g. CoffeeCraft"></label>' +
+      '<label>Your name (optional)<input name="by" value="' + esc(savedName()) + '"></label>' +
+      '<label class="check"><input type="checkbox" name="rsvp"> Ask who\'s coming (for a get-together)</label>' +
+      '<button type="submit" class="big-btn">Add to calendar</button>' +
+      '<button type="button" class="ghost big-btn" id="cancel-add">Cancel</button>' +
+      '<div class="msg" id="add-msg"></div>' +
+      '</form>';
+    var first = addBox.querySelector('input[name="title"]');
+    if (first) first.focus();
+  }
+
+  function startEdit(id) {
+    var item = null;
+    for (var i = 0; i < plansRows.length; i++) { if (plansRows[i].id === id) item = plansRows[i]; }
+    if (!item) return;
+    editingPlanId = id;
+    openAddForm();
+    var f = document.getElementById('add-form');
+    if (!f) return;
+    f.elements.title.value = item.title || '';
+    f.elements.time.value = item.time || '';
+    f.elements.location.value = item.location || '';
+    f.elements.by.value = item.by || '';
+    f.elements.rsvp.checked = wantsRsvp(item);
+    var sb = f.querySelector('button[type="submit"]');
+    if (sb) sb.textContent = 'Save changes';
+  }
+
+  function saveEdit(form) {
+    var fd = new FormData(form);
+    var title = String(fd.get('title') || '').trim();
+    if (!title) { setMsg('add-msg', 'Please write what is happening.', false); return; }
+    var id = editingPlanId;
+    var changes = {
+      title: title,
+      time: String(fd.get('time') || '').trim(),
+      location: String(fd.get('location') || '').trim(),
+      by: String(fd.get('by') || '').trim(),
+      rsvp: fd.get('rsvp') === 'on'
+    };
+    rememberName(changes.by);
+    for (var i = 0; i < plansRows.length; i++) {
+      if (plansRows[i].id === id) {
+        Object.keys(changes).forEach(function (k) { plansRows[i][k] = changes[k]; });
+      }
+    }
+    editingPlanId = null;
+    addingPlan = false;
+    renderPlans();
+    if (!db) { toast('Shared calendar is not connected yet, so this change is only on this screen.'); return; }
+    updateDoc('plans', id, changes).catch(function (err) {
+      toast('Could not save the change: ' + (err && err.message ? err.message : 'unknown error'));
+    });
+  }
+
+  function renderPlans() {
+    previewPlans();
+    drawCalendar();
+    drawDay();
+  }
+
+  function openPlansDay(key) {
+    selectedDay = key;
+    addingPlan = false;
+    editingPlanId = null;
+    setPane(document.getElementById('v-plans'), 'day');
+    renderPlans();
+  }
+
+  /* ---------- Loading a section ---------- */
+  function openSection(name) {
+    if (name === 'concert') watch('concert', 'concert', renderConcert);
+    if (name === 'lunch') watch('lunch', 'food', renderFood);
+    if (name === 'ideas') watch('ideas', 'ideas', renderIdeas);
+    if (name === 'kids') watch('kids', 'kids', renderKids);
+    if (name === 'photos') watch('photos', 'photos', renderPhotos);
+    if (name === 'music') watch('music', 'music', renderMusic);
+    if (name === 'plans') { renderPlans(); }
+  }
+
+  /* ---------- Forms ---------- */
+  function bindForm(id, handler, nameField, msgId) {
+    var form = document.getElementById(id);
+    if (!form) return;
+    var nameInput = form.querySelector('input[name="' + nameField + '"]');
+    if (nameInput) nameInput.value = savedName();
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var btn = form.querySelector('button[type="submit"]');
+      if (btn) btn.disabled = true;
+      var editColl = null;
+      Object.keys(EDITABLE).forEach(function (c) { if (EDITABLE[c].form === id && editingDocs[c]) editColl = c; });
+      Promise.resolve()
+        .then(function () {
+          var fd = new FormData(form);
+          if (editColl) {
+            var changes = {};
+            EDITABLE[editColl].fields.forEach(function (k) { changes[k] = fd.get(k) || ''; });
+            var docId = editingDocs[editColl];
+            return updateDoc(editColl, docId, changes).then(function () {
+              delete editingDocs[editColl];
+              if (btn && btn.getAttribute('data-label')) btn.textContent = btn.getAttribute('data-label');
+              hideEditBar(editColl);
+              markEditing();
+              if (editColl === 'photos') {
+                var fi = form.querySelector('input[type="file"]');
+                if (fi) fi.required = true;
+              }
+              return 'Changes saved.';
+            });
+          }
+          return handler(fd);
+        })
+        .then(function (text) {
+          setMsg(msgId, text, true);
+          form.reset();
+          if (nameInput) nameInput.value = savedName();
+        })
+        .catch(function (err) { setMsg(msgId, (err && err.message) || 'Something went wrong.', false); })
+        .then(function () { if (btn) btn.disabled = false; });
+    });
+  }
+
+  bindForm('concert-form', function (fd) {
+    rememberName(fd.get('performer'));
+    return saveNew('concert', {
+      performer: fd.get('performer'), song: fd.get('song'), instruments: fd.get('instruments'),
+      others: fd.get('others'), duration: fd.get('duration'), at: Date.now()
+    }).then(function () { return 'Thank you. You are on the running order.'; });
+  }, 'performer', 'concert-msg');
+
+  bindForm('food-form', function (fd) {
+    rememberName(fd.get('by'));
+    return saveNew('food', {
+      by: fd.get('by'), course: fd.get('course'), dish: fd.get('dish'), note: fd.get('note'), at: Date.now()
+    }).then(function () { return 'Added to the table.'; });
+  }, 'by', 'food-msg');
+
+  bindForm('idea-form', function (fd) {
+    rememberName(fd.get('by'));
+    return saveNew('ideas', { by: fd.get('by'), text: fd.get('text'), likes: [], at: Date.now() })
+      .then(function () { return 'Thanks for the idea.'; });
+  }, 'by', 'idea-msg');
+
+  bindForm('kid-form', function (fd) {
+    return saveNew('kids', { name: fd.get('name'), age: fd.get('age'), idea: fd.get('idea'), at: Date.now() })
+      .then(function () { return 'Brilliant idea. It has been added.'; });
+  }, 'name', 'kid-msg');
+
+  bindForm('music-form', function (fd) {
+    rememberName(fd.get('by'));
+    return saveNew('music', { by: fd.get('by'), song: fd.get('song'), artist: fd.get('artist'), likes: [], at: Date.now() })
+      .then(function () { return 'Song suggested.'; });
+  }, 'by', 'music-msg');
+
+  bindForm('photo-form', function (fd) {
+    rememberName(fd.get('by'));
+    if (!assets) return Promise.reject(new Error('Photo uploading is not switched on for this page yet.'));
+    var input = document.querySelector('#photo-form input[type="file"]');
+    var files = input ? Array.prototype.slice.call(input.files) : [];
+    if (!files.length) return Promise.reject(new Error('Please choose a photo first.'));
+    var big = files.filter(function (f) { return f.size > MAX_MB * 1024 * 1024; });
+    if (big.length) return Promise.reject(new Error(big[0].name + ' is bigger than ' + MAX_MB + ' MB, which is the limit. A long video usually is. Please trim it or choose a smaller file.'));
+    var done = 0;
+    var chain = Promise.resolve();
+    files.forEach(function (file, i) {
+      chain = chain.then(function () {
+        setMsg('photo-msg', 'Uploading ' + (i + 1) + ' of ' + files.length + '. Please wait. A video can take a while.', true);
+        return assets.upload(file).then(function (up) {
+          if (!up || !up.url) throw new Error('that photo did not upload');
+          return saveNew('photos', {
+            by: fd.get('by'), caption: fd.get('caption') || '', assetId: up.id, url: up.url,
+            contentType: up.contentType || file.type || '', name: file.name || '', at: Date.now(),
+            order: firstOrder()
+          }).then(function () { done++; });
+        }, function (err) {
+          throw new Error('Could not upload ' + file.name + ': ' + ((err && err.message) || 'unknown problem'));
+        });
+      });
+    });
+    return chain.then(function () {
+      showChosen();
+      return done + ' file' + (done === 1 ? '' : 's') + ' uploaded.';
+    });
+  }, 'by', 'photo-msg');
+
+  /* Adding a plan: the calendar updates straight away, the save happens in the background */
+  document.addEventListener('submit', function (e) {
+    if (!e.target || e.target.id !== 'add-form') return;
+    e.preventDefault();
+    if (editingPlanId) { saveEdit(e.target); return; }
+    var fd = new FormData(e.target);
+    var title = String(fd.get('title') || '').trim();
+    if (!title) { setMsg('add-msg', 'Please write what is happening.', false); return; }
+    var by = String(fd.get('by') || '').trim();
+    rememberName(by);
+    var id = newId();
+    var item = {
+      id: id,
+      title: title,
+      date: selectedDay,
+      time: String(fd.get('time') || '').trim(),
+      location: String(fd.get('location') || '').trim(),
+      by: by,
+      rsvp: fd.get('rsvp') === 'on',
+      joiners: [],
+      at: Date.now()
+    };
+    plansRows.push(item);
+    addingPlan = false;
+    renderPlans();
+    if (!db) { toast('Shared calendar is not connected yet, so this is only on this screen.'); return; }
+    var data = { title: item.title, date: item.date, time: item.time, location: item.location, by: item.by, rsvp: item.rsvp, joiners: [], at: item.at };
+    saveDoc('plans', id, data).catch(function (err) {
+      toast('Could not save to the shared calendar: ' + (err && err.message ? err.message : 'unknown error'));
+    });
+  });
+
+  /* ---------- Photos: show which files are chosen ---------- */
+  function showChosen() {
+    var box = document.getElementById('photo-chosen');
+    var input = document.querySelector('#photo-form input[type="file"]');
+    if (!box || !input) return;
+    var files = Array.prototype.slice.call(input.files || []);
+    if (!files.length) { box.innerHTML = ''; return; }
+    box.innerHTML = '<div class="chosen-head">' + files.length + ' file' + (files.length === 1 ? '' : 's') + ' ready to upload</div>' +
+      files.map(function (f) {
+        return '<div class="chosen-row"><span class="chosen-name">' + esc(f.name) + '</span>' +
+          '<span class="chosen-size">' + (f.size / 1048576).toFixed(1) + ' MB</span></div>';
+      }).join('');
+  }
+  document.addEventListener('change', function (e) {
+    if (e.target && e.target.matches && e.target.matches('#photo-form input[type="file"]')) showChosen();
+  });
+  document.addEventListener('input', function (e) {
+    if (e.target && e.target.id === 'join-name') drawDay();
+  });
+  document.addEventListener('reset', function (e) {
+    if (e.target && e.target.id === 'photo-form') setTimeout(showChosen, 0);
+  }, true);
+  document.addEventListener('error', function (e) {
+    var img = e.target;
+    if (img && img.tagName === 'IMG' && img.getAttribute('data-fallback')) {
+      img.style.display = 'none';
+      if (img.parentNode) img.parentNode.classList.add('broken');
+    }
+  }, true);
+
+  /* ---------- Reordering photos by dragging ---------- */
+  var dragState = null;
+  var justDragged = false;
+  function cardUnder(x, y) {
+    var el = document.elementFromPoint(x, y);
+    return el && el.closest ? el.closest('#photo-grid .photo') : null;
+  }
+  document.addEventListener('pointerdown', function (e) {
+    var grip = null;
+    var pic = e.target.closest && e.target.closest('#photo-grid .photo img, #photo-grid .photo video');
+    if (!(pic && e.pointerType === 'mouse' && e.button === 0)) return;
+    var card = e.target.closest('.photo');
+    if (!card) return;
+    dragState = { card: card, x: e.clientX, y: e.clientY, active: false };
+    if (grip) { e.preventDefault(); beginDrag(); }
+  });
+  function beginDrag() {
+    dragState.active = true;
+    dragState.card.classList.add('dragging');
+    document.body.classList.add('is-dragging');
+  }
+  document.addEventListener('pointermove', function (e) {
+    if (!dragState || dragState.touch) return;
+    if (!dragState.active) {
+      if (Math.abs(e.clientX - dragState.x) + Math.abs(e.clientY - dragState.y) < 8) return;
+      beginDrag();
+    }
+    e.preventDefault();
+    dragTo(e.clientX, e.clientY);
+  }, { passive: false });
+  function dragTo(x, y) {
+    var over = cardUnder(x, y);
+    if (over && over !== dragState.card) {
+      var r = over.getBoundingClientRect();
+      var after = x > r.left + r.width / 2;
+      over.parentNode.insertBefore(dragState.card, after ? over.nextSibling : over);
+    }
+    var main = document.querySelector('main');
+    if (main) {
+      var mb = main.getBoundingClientRect();
+      if (y < mb.top + 50) main.scrollTop -= 12;
+      else if (y > mb.bottom - 50) main.scrollTop += 12;
+    }
+  }
+
+  /* Phones: press and hold a photo for half a second, then drag it. A quick swipe still scrolls. */
+  var hold = null;
+  document.addEventListener('touchstart', function (e) {
+    var pic = e.target.closest && e.target.closest('#photo-grid .photo img, #photo-grid .photo video');
+    if (!pic || e.touches.length !== 1) return;
+    var t = e.touches[0];
+    var card = pic.closest('.photo');
+    hold = { x: t.clientX, y: t.clientY, card: card, timer: setTimeout(function () {
+      if (!hold) return;
+      dragState = { card: card, x: hold.x, y: hold.y, active: false, touch: true };
+      beginDrag();
+      try { if (navigator.vibrate) navigator.vibrate(15); } catch (err) {}
+    }, 450) };
+  }, { passive: true });
+  document.addEventListener('touchmove', function (e) {
+    if (!hold) return;
+    var t = e.touches[0];
+    if (dragState && dragState.active && dragState.touch) {
+      e.preventDefault();
+      dragTo(t.clientX, t.clientY);
+      return;
+    }
+    if (Math.abs(t.clientX - hold.x) + Math.abs(t.clientY - hold.y) > 10) { clearTimeout(hold.timer); hold = null; }
+  }, { passive: false });
+  function endHold() {
+    if (!hold) return;
+    clearTimeout(hold.timer);
+    hold = null;
+    if (dragState && dragState.touch) endDrag();
+  }
+  document.addEventListener('touchend', endHold);
+  document.addEventListener('touchcancel', endHold);
+  document.addEventListener('contextmenu', function (e) {
+    if (e.target.closest && e.target.closest('#photo-grid .photo')) e.preventDefault();
+  });
+  function saveOrder(ids) {
+    var rows = rowsByColl.photos || [];
+    ids.forEach(function (id, i) {
+      var row = null;
+      rows.forEach(function (r) { if (r.id === id) row = r; });
+      if (row && row.order !== i) {
+        row.order = i;
+        if (db) updateDoc('photos', id, { order: i }).catch(function (err) { toast('Could not save the new order: ' + ((err && err.message) || 'unknown')); });
+      }
+    });
+    previewFor('photos', rows);
+  }
+  function movePhoto(id, step) {
+    var ids = photoSort(rowsByColl.photos || []).map(function (r) { return r.id; });
+    var i = ids.indexOf(id), j = i + step;
+    if (i < 0 || j < 0 || j >= ids.length) return;
+    ids.splice(i, 1); ids.splice(j, 0, id);
+    saveOrder(ids);
+    renderPhotos(rowsByColl.photos || [], false);
+  }
+  function endDrag() {
+    if (!dragState) return;
+    var st = dragState;
+    dragState = null;
+    document.body.classList.remove('is-dragging');
+    st.card.classList.remove('dragging');
+    if (!st.active) return;
+    justDragged = true;
+    setTimeout(function () { justDragged = false; }, 50);
+    var ids = Array.prototype.map.call(document.querySelectorAll('#photo-grid .photo'), function (c) { return c.getAttribute('data-id'); });
+    saveOrder(ids);
+    renderPhotos(rowsByColl.photos || [], false);
+    if (pendingPhotos) { var p = pendingPhotos; pendingPhotos = null; renderPhotos(p, false); }
+  }
+  document.addEventListener('pointerup', function (e) { if (dragState && !dragState.touch) endDrag(); });
+  document.addEventListener('pointercancel', function (e) { if (dragState && !dragState.touch) endDrag(); });
+
+  /* ---------- Full-size photo ---------- */
+  function openPhoto(url, cap, kind) {
+    var box = document.getElementById('lightbox');
+    if (!box) return;
+    var vid = kind === 'video';
+    box.innerHTML = '<div class="lb-inner">' +
+      (vid
+        ? '<video src="' + esc(url) + '" controls autoplay playsinline></video>'
+        : '<img src="' + esc(url) + '" alt="' + esc(cap || 'Family photo') + '">') +
+      '<div class="lb-bar">' +
+      '<span class="lb-tip">' + (vid
+        ? 'Press and hold the video, or use the three dots in the player, to save it'
+        : 'Press and hold the photo to save it, or right-click and choose Save image') + '</span>' +
+      '<button class="pbtn" id="lb-close">Close</button>' +
+      '</div></div>';
+    box.classList.add('on');
+  }
+  function closePhoto() {
+    var box = document.getElementById('lightbox');
+    if (box) { box.classList.remove('on'); box.innerHTML = ''; }
+  }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePhoto(); });
+
+  /* ---------- Clicks (event delegation) ---------- */
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    function near(sel) { return t.closest ? t.closest(sel) : null; }
+
+    if (justDragged) { justDragged = false; return; }
+    /* full-size view: a click anywhere except on the photo itself closes it */
+    if (near('#lightbox')) {
+      if (!near('#lightbox img, #lightbox video')) closePhoto();
+      return;
+    }
+    /* tapping a picture in the gallery opens it */
+    var thumb = near('.photo img, .photo video');
+    if (thumb) {
+      var ob = thumb.closest('.photo').querySelector('[data-open]');
+      if (ob) openPhoto(ob.getAttribute('data-open'), ob.getAttribute('data-cap'), ob.getAttribute('data-kind'));
+      return;
+    }
+
+    var paneBtn = near('[data-pane-btn]');
+    if (paneBtn) { setPane(paneBtn.closest('section.view'), paneBtn.getAttribute('data-pane-btn')); return; }
+
+    if (near('#cal-prev')) { shiftMonth(-1); return; }
+    if (near('#cal-next')) { shiftMonth(1); return; }
+    var dayBtn = near('[data-day]');
+    if (dayBtn) { openPlansDay(dayBtn.getAttribute('data-day')); return; }
+
+    if (near('#day-back')) { setPane(document.getElementById('v-plans'), 'cal'); return; }
+    if (near('#open-add')) { editingPlanId = null; openAddForm(); return; }
+    if (near('#cancel-add')) { addingPlan = false; editingPlanId = null; renderPlans(); return; }
+    var editBtn = near('[data-edit]');
+    if (editBtn && !EDITABLE[editBtn.getAttribute('data-edit')]) { startEdit(editBtn.getAttribute('data-edit')); return; }
+
+    var link = near('[data-v]');
+    if (link) { e.preventDefault(); showSection(link.getAttribute('data-v')); return; }
+
+    var btn = near('button');
+    if (!btn) return;
+
+    if (btn.id === 'lb-close') { closePhoto(); return; }
+    if (btn.hasAttribute('data-open')) {
+      openPhoto(btn.getAttribute('data-open'), btn.getAttribute('data-cap'), btn.getAttribute('data-kind'));
+      return;
+    }
+
+    if (btn.hasAttribute('data-drop')) {
+      var dropId = btn.getAttribute('data-drop');
+      var dropWho = btn.getAttribute('data-who');
+      var dropPlan = null;
+      for (var d = 0; d < plansRows.length; d++) { if (plansRows[d].id === dropId) dropPlan = plansRows[d]; }
+      if (dropPlan) {
+        var left = (dropPlan.joiners || []).filter(function (x) { return x !== dropWho; });
+        dropPlan.joiners = left;
+        renderPlans();
+        if (db) {
+          updateDoc('plans', dropId, { joiners: left }).catch(function (err) {
+            toast('Could not save: ' + (err && err.message ? err.message : 'unknown error'));
+          });
+        }
+      }
+      return;
+    }
+
+    if (btn.hasAttribute('data-join')) {
+      var planId = btn.getAttribute('data-join');
+      var nameBox = document.getElementById('join-name');
+      var person = nameBox ? nameBox.value.trim() : '';
+      if (!person) {
+        toast('Please type your first name below, then try again.');
+        if (nameBox) {
+          nameBox.scrollIntoView({ block: 'center' });
+          nameBox.focus();
+        }
+        return;
+      }
+      rememberName(person);
+      var local = null;
+      for (var i = 0; i < plansRows.length; i++) { if (plansRows[i].id === planId) local = plansRows[i]; }
+      if (local) {
+        var joinersNow = (local.joiners || []).slice();
+        var already = joinersNow.indexOf(person);
+        if (already === -1) joinersNow.push(person); else joinersNow.splice(already, 1);
+        local.joiners = joinersNow;
+        renderPlans();
+        if (db) {
+          updateDoc('plans', planId, { joiners: joinersNow }).catch(function (err) {
+            toast('Could not save: ' + (err && err.message ? err.message : 'unknown error'));
+          });
+        }
+      }
+      return;
+    }
+
+    if (btn.hasAttribute('data-cancel-edit')) { clearEditing(); return; }
+
+    if (btn.hasAttribute('data-edit')) {
+      var editColl = btn.getAttribute('data-edit');
+      var cfg = EDITABLE[editColl];
+      var editRow = null;
+      (rowsByColl[editColl] || []).forEach(function (r) { if (r.id === btn.getAttribute('data-id')) editRow = r; });
+      var editForm = cfg && document.getElementById(cfg.form);
+      if (!editRow || !editForm) return;
+      clearEditing();
+      cfg.fields.forEach(function (k) { if (editForm.elements[k]) editForm.elements[k].value = editRow[k] == null ? '' : editRow[k]; });
+      editingDocs[editColl] = editRow.id;
+      if (editColl === 'photos') {
+        var photoInput = editForm.querySelector('input[type="file"]');
+        if (photoInput) { photoInput.value = ''; photoInput.required = false; }
+        showChosen();
+      }
+      showEditBar(editColl, editRow);
+      markEditing();
+      var saveBtn = editForm.querySelector('button[type="submit"]');
+      if (saveBtn) {
+        if (!saveBtn.getAttribute('data-label')) saveBtn.setAttribute('data-label', saveBtn.textContent);
+        saveBtn.textContent = 'Save changes';
+      }
+      setPane(editForm.closest('section.view'), 'form');
+      editForm.scrollIntoView({ block: 'nearest' });
+      return;
+    }
+
+    if (!db) return;
+
+    if (btn.hasAttribute('data-remove')) {
+      var remColl = btn.getAttribute('data-remove');
+      var remId = btn.getAttribute('data-id');
+      var remRow = null;
+      (rowsByColl[remColl] || []).forEach(function (r) { if (r.id === remId) remRow = r; });
+      deleteDoc(remColl, remId).then(function () {
+        if (remColl === 'photos' && assets && remRow && remRow.assetId) {
+          return Promise.resolve(assets.delete(remRow.assetId)).catch(function () {});
+        }
+      }).catch(function (err) { toast(err.message); });
+      return;
+    }
+    if (btn.hasAttribute('data-onlist')) {
+      var onId = btn.getAttribute('data-onlist');
+      var nowOn = btn.getAttribute('data-now') === '1';
+      updateDoc('music', onId, { onList: !nowOn })
+        .catch(function (err) { toast((err && err.message) || 'Could not update that song.'); });
+      return;
+    }
+
+    if (btn.hasAttribute('data-like')) {
+      var who = savedName() || 'Someone';
+      var coll = btn.getAttribute('data-like');
+      var id = btn.getAttribute('data-id');
+      getDoc(coll, id).then(function (data) {
+        var likes = (data.likes || []).slice();
+        var at = likes.indexOf(who);
+        if (at === -1) likes.push(who); else likes.splice(at, 1);
+        return updateDoc(coll, id, { likes: likes });
+      }).catch(function (err) { toast((err && err.message) || 'Could not record your vote.'); });
+    }
+  });
+
+  /* ---------- Start ---------- */
+  window.addEventListener('hashchange', function () {
+    if (navLock) return;
+    if (closeSubView()) {
+      navLock = true;
+      try { location.hash = currentSection(); } catch (e) {}
+      setTimeout(function () { navLock = false; }, 0);
+      return;
+    }
+    showSection((location.hash || '#home').slice(1), true);
+  });
+  var allSections = document.querySelectorAll('section.view');
+  for (var s = 0; s < allSections.length; s++) {
+    setPane(allSections[s], allSections[s].getAttribute('data-pane') || 'form');
+  }
+  setPane(document.getElementById('v-plans'), 'cal');
+  tick();
+  setInterval(tick, 1000);
+  showSection((location.hash || '#home').slice(1), true);
+  renderPlans();
+  connectStorage();
+})();
+</script>
+</body>
+</html>
