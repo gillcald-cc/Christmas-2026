@@ -1020,6 +1020,7 @@
   /* small fixes after the font change */
   .playlist-card .kicker{font-size:14px !important;letter-spacing:.12em !important}
   @media (max-width:380px){ .brand{font-size:15px !important;letter-spacing:0 !important} .menu-toggle{padding:0 8px !important;font-size:15px !important} .home-btn{width:34px !important;height:34px !important} header.top{gap:6px !important;padding:10px 10px !important} }
+  .tag.tag-gold{background:#c39a48 !important;color:#1f1a12 !important;border-color:#c39a48 !important}
 </style>
 </head>
 <body>
@@ -1196,10 +1197,11 @@
           <form id="idea-form">
             <div class="row">
               <label>Your name (optional)<input name="by"></label>
-              <label>Who is it for?<select name="who"><option value="everyone">Everyone</option><option value="kids">The kids</option></select></label>
+              <label>Who is it for?<select name="who"><option value="everyone">Everyone</option><option value="kids">The kids</option><option value="adults">Adults only</option><option value="people">Specific people</option></select></label>
             </div>
             <label>Your idea<textarea name="text" required placeholder="e.g. a beach walk, a treasure hunt, carols"></textarea></label>
-            <label class="age-field">Age, if a child is suggesting it (optional)<input name="age" type="number" min="0" max="18"></label>
+            <label class="names-field" style="display:none">Their names<input name="names" placeholder="e.g. Gill, William and Patty"></label>
+            <label class="age-field" style="display:none">Age, if a child is suggesting it (optional)<input name="age" type="number" min="0" max="18"></label>
             <button type="submit">Add the idea</button>
             <div class="msg" id="idea-msg"></div>
           </form>
@@ -1886,8 +1888,8 @@
   var EDITABLE = {
     concert: { form: 'concert-form', fields: ['performer', 'song', 'instruments', 'others', 'duration'], nameField: 'performer', label: 'song' },
     food: { form: 'food-form', fields: ['by', 'course', 'dish', 'note'], nameField: 'by', label: 'dish' },
-    ideas: { form: 'idea-form', fields: ['by', 'who', 'age', 'text'], nameField: 'by', label: 'text' },
-    kids: { form: 'idea-form', fields: ['name', 'who', 'age', 'idea'], map: { name: 'by', idea: 'text' }, nameField: 'by', label: 'idea' },
+    ideas: { form: 'idea-form', fields: ['by', 'who', 'names', 'age', 'text'], nameField: 'by', label: 'text' },
+    kids: { form: 'idea-form', fields: ['name', 'who', 'names', 'age', 'idea'], map: { name: 'by', idea: 'text' }, nameField: 'by', label: 'idea' },
     plans: { form: 'note-form', fields: ['by', 'text', 'important'], nameField: 'by', label: 'text' },
     music: { form: 'music-form', fields: ['by', 'song', 'artist'], nameField: 'by', label: 'song' },
     photos: { form: 'photo-form', fields: ['by', 'caption'], nameField: 'by', label: 'caption' }
@@ -1999,17 +2001,34 @@
     }).join('') : emptyHtml('No ideas yet. Be the first.');
   }
 
+  function whoLabel(x) {
+    if (x.who === 'kids') return 'For the kids';
+    if (x.who === 'adults') return 'Adults only';
+    if (x.who === 'people') return x.names ? 'For ' + x.names : 'For some of us';
+    return 'For everyone';
+  }
+  /* show the names box or the age box to match "Who is it for?" */
+  function syncWho() {
+    var f = document.getElementById('idea-form');
+    if (!f) return;
+    var w = f.elements.who.value;
+    f.querySelector('.names-field').style.display = w === 'people' ? '' : 'none';
+    f.querySelector('.age-field').style.display = w === 'kids' ? '' : 'none';
+    f.elements.names.required = w === 'people';
+  }
+  document.addEventListener('change', function (e) { if (e.target && e.target.name === 'who' && e.target.form && e.target.form.id === 'idea-form') syncWho(); });
+  document.addEventListener('reset', function (e) { if (e.target && e.target.id === 'idea-form') setTimeout(syncWho, 0); });
   function renderAllIdeas(offline) {
     var el = document.getElementById('idea-list');
     if (!el) return;
     if (offline) { el.innerHTML = offlineHtml(); return; }
-    var rows = (rowsByColl.ideas || []).map(function (r) { return { coll: 'ideas', r: r, text: r.text, by: r.by, age: r.age, who: r.who || 'everyone' }; })
-      .concat((rowsByColl.kids || []).map(function (r) { return { coll: 'kids', r: r, text: r.idea, by: r.name, age: r.age, who: r.who || 'kids' }; }));
+    var rows = (rowsByColl.ideas || []).map(function (r) { return { coll: 'ideas', r: r, text: r.text, by: r.by, age: r.age, names: r.names, who: r.who || 'everyone' }; })
+      .concat((rowsByColl.kids || []).map(function (r) { return { coll: 'kids', r: r, text: r.idea, by: r.name, age: r.age, names: r.names, who: r.who || 'kids' }; }));
     rows.sort(function (a, b) { return (b.r.likes || []).length - (a.r.likes || []).length || (a.r.at || 0) - (b.r.at || 0); });
     el.innerHTML = rows.length ? rows.map(function (x) {
       var from = x.by ? 'From ' + x.by + (x.age ? ', age ' + x.age : '') : (x.age ? 'Age ' + x.age : '');
       return '<div class="item"><div style="flex:1;min-width:0">' +
-        '<span class="tag' + (x.who === 'kids' ? ' tag-red' : '') + '">' + (x.who === 'kids' ? 'For the kids' : 'For everyone') + '</span>' +
+        '<span class="tag' + ({ kids: ' tag-red', adults: ' tag-gold', people: ' tag-gold' }[x.who] || '') + '">' + esc(whoLabel(x)) + '</span>' +
         '<div class="t" style="margin-top:4px">' + esc(x.text) + '</div>' +
         (from ? '<div class="m">' + esc(from) + '</div>' : '') + '</div>' +
         editRemoveButtons(x.coll, x.r.id, '<button class="ghost" data-like="' + x.coll + '" data-id="' + esc(x.r.id) + '">♡ ' + (x.r.likes || []).length + '</button>') + '</div>';
@@ -2411,7 +2430,7 @@
 
   bindForm('idea-form', function (fd) {
     rememberName(fd.get('by'));
-    return saveNew('ideas', { by: fd.get('by'), who: fd.get('who') || 'everyone', age: fd.get('age') || '', text: fd.get('text'), likes: [], at: Date.now() })
+    return saveNew('ideas', { by: fd.get('by'), who: fd.get('who') || 'everyone', names: fd.get('who') === 'people' ? (fd.get('names') || '') : '', age: fd.get('who') === 'kids' ? (fd.get('age') || '') : '', text: fd.get('text'), likes: [], at: Date.now() })
       .then(function () { return 'Thanks for the idea.'; });
   }, 'by', 'idea-msg');
 
@@ -2822,6 +2841,7 @@
         if (el.type === 'checkbox') el.checked = !!v && v !== 'no'; else el.value = v == null ? '' : v;
       });
       editingDocs[editColl] = editRow.id;
+      if (editForm.id === 'idea-form') syncWho();
       if (editColl === 'photos') {
         var photoInput = editForm.querySelector('input[type="file"]');
         if (photoInput) { photoInput.value = ''; photoInput.required = false; }
