@@ -995,6 +995,19 @@
   @media (min-width:761px) and (min-height:761px) and (max-height:880px){ img.kit-ico{width:56px !important;height:56px !important} }
   /* everything in Fraunces SemiBold */
   html body, html body *, button, input, select, textarea{font-family:'Fraunces', Georgia, 'Times New Roman', serif}
+  /* Fraunces is wider: tile text a touch smaller so everything still fits */
+  .kit-n{font-size:clamp(22px,1.75vw,30px) !important;line-height:1.1}
+  .kit-c{font-size:clamp(15px,1.1vw,18px) !important}
+  @media (min-width:761px) and (max-height:990px){ .kit-n{font-size:clamp(21px,1.6vw,27px) !important} img.kit-ico{width:58px !important;height:58px !important} }
+  @media (min-width:761px) and (max-height:760px){ .kit-n{font-size:clamp(20px,1.5vw,25px) !important} .kit-c{font-size:15px !important} img.kit-ico{width:50px !important;height:50px !important} }
+  @media (min-width:761px) and (max-height:620px){ img.kit-ico{width:42px !important;height:42px !important} }
+  @media (max-width:760px){ .kit-n{font-size:21px !important} .kit-c{font-size:14px !important} }
+  /* the dogs stay still */
+  .dogs-img{animation:none !important}
+  /* Santa flies along the top, well clear of the dogs */
+  #v-home .sleigh{top:66px !important;width:min(22vw,290px) !important;animation:flyTop 14s linear infinite 1.2s !important}
+  @keyframes flyTop{0%{transform:translate(-110%,6px) rotate(-3deg);opacity:1}12%{transform:translate(10vw,-4px) rotate(-1deg)}24%{transform:translate(30vw,6px) rotate(-3deg)}36%{transform:translate(50vw,-4px) rotate(-1deg)}48%{transform:translate(70vw,6px) rotate(-3deg)}60%{transform:translate(90vw,-4px) rotate(-2deg)}68%{transform:translate(105vw,0);opacity:1}69%,100%{transform:translate(110vw,0);opacity:0}}
+  @media (max-width:760px){ #v-home .sleigh{top:66px !important;width:200px !important} }
 </style>
 </head>
 <body>
