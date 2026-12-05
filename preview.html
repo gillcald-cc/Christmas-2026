@@ -954,6 +954,44 @@
   body .kicker .drag-hint{font-size:15px;letter-spacing:.02em;font-weight:400 !important;text-transform:none}
   @media (min-width:761px) and (max-height:700px){ body .kicker{font-size:17px !important;margin-bottom:3px} }
   @media (max-width:760px){ body .kicker{font-size:17px !important;letter-spacing:.12em !important} }
+  /* ===== Illustrations ===== */
+  img.ico{object-fit:contain;width:40px;height:40px;vertical-align:-10px}
+  @media (max-width:760px){ img.ico{width:32px;height:32px;vertical-align:-8px} }
+  img.kit-ico{object-fit:contain}
+  /* Santa flies right across the screen on the landing page */
+  #v-home .sleigh{position:fixed !important;top:auto !important;left:0;bottom:auto;width:min(34vw,380px) !important;height:auto !important;z-index:60;pointer-events:none;opacity:0;
+    animation:flyAcross 16s linear infinite 1.2s !important}
+  @keyframes flyAcross{0%{transform:translate(-110%,26vh) rotate(-4deg);opacity:1}10%{transform:translate(8vw,20vh) rotate(-2deg)}20%{transform:translate(28vw,23vh) rotate(-5deg)}30%{transform:translate(48vw,17vh) rotate(-2deg)}40%{transform:translate(68vw,20vh) rotate(-5deg)}50%{transform:translate(88vw,14vh) rotate(-3deg)}56%{transform:translate(110vw,10vh) rotate(-3deg);opacity:1}57%,100%{transform:translate(110vw,10vh);opacity:0}}
+  @media (max-width:760px){ #v-home .sleigh{width:240px !important} }
+  /* the title box no longer needs a strip of sky for the old sleigh */
+  @media (min-width:761px){ body #v-home .kit-hero{padding-top:40px !important} .kit-bauble{top:8px} }
+  @media (min-width:761px) and (max-height:990px){ body #v-home .kit-hero{padding-top:36px !important} .kit-bauble{top:6px} }
+  @media (min-width:761px) and (max-height:620px){ body #v-home .kit-hero{padding-top:30px !important} .kit-bauble{top:4px;width:22px;height:26px} }
+  @media (max-width:760px){ body #v-home .kit-hero{padding-top:40px !important} .kit-bauble{top:8px} }
+  /* Miles and Ella */
+  .dogs-wrap{position:absolute;left:22px;bottom:12px;width:min(22vw,320px);z-index:2;cursor:pointer}
+  .dogs-img{display:block;width:100%;height:auto;transform-origin:50% 100%;animation:trotting 1.2s ease-in-out infinite}
+  @keyframes trotting{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-3px) rotate(-.8deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(-3px) rotate(.8deg)}}
+  .dogs-wrap .bub{position:absolute;top:-18px;white-space:nowrap;background:#fffdf8;border:1.5px solid var(--red);color:var(--red);font-family:var(--serif);font-weight:700 !important;font-size:15px;padding:2px 10px;border-radius:14px;opacity:0;transform:scale(.4);transition:opacity .2s,transform .25s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+  .dogs-wrap .bub-m{left:4%}
+  .dogs-wrap .bub-f{right:0;top:-4px}
+  .dogs-wrap:hover .bub,.dogs-wrap.barking .bub{opacity:1;transform:scale(1)}
+  .dogs-wrap:hover .bub-f,.dogs-wrap.barking .bub-f{transition-delay:.15s}
+  @media (min-width:761px) and (max-height:700px){ .dogs-wrap{width:min(19vw,270px);bottom:10px} }
+  @media (min-width:761px) and (max-height:620px){ .dogs-wrap{width:min(16vw,220px)} }
+  @media (min-width:761px) and (max-width:1100px){ .dogs-wrap{width:200px} }
+  @media (max-width:760px){ .dogs-wrap{width:230px;left:12px;bottom:10px} body #v-home .kit-hero{padding-bottom:118px !important} }
+  /* celebration pop-up uses the picture too */
+  .cel-sleigh{height:auto !important;width:240px !important;top:4px !important}
+  .cel-sky{height:92px !important}
+  @media (prefers-reduced-motion:reduce){ #v-home .sleigh,.dogs-img{animation:none !important} #v-home .sleigh{display:none} }
+  /* illustrated tile icons: a little larger so they read clearly */
+  img.kit-ico{width:clamp(64px,5.6vw,96px) !important;height:clamp(64px,5.6vw,96px) !important}
+  @media (min-width:761px) and (max-height:990px){ img.kit-ico{width:66px !important;height:66px !important} }
+  @media (min-width:761px) and (max-height:760px){ img.kit-ico{width:58px !important;height:58px !important} }
+  @media (min-width:761px) and (max-height:620px){ img.kit-ico{width:46px !important;height:46px !important} }
+  @media (max-width:760px){ img.kit-ico{width:68px !important;height:68px !important} }
+  @media (min-width:761px) and (min-height:761px) and (max-height:880px){ img.kit-ico{width:56px !important;height:56px !important} }
 </style>
 </head>
 <body>
@@ -1007,8 +1045,9 @@
       <div class="snow" aria-hidden="true"></div>
       <svg class="kit-bauble" viewBox="0 0 54 64" aria-hidden="true"><rect x="23" y="0" width="8" height="6" fill="#b08d57"/><rect x="20" y="5" width="14" height="5" rx="1" fill="#b08d57"/><circle cx="27" cy="38" r="22" fill="#7d2b33"/><circle cx="27" cy="38" r="22" fill="none" stroke="#b08d57" stroke-width="1"/><path d="M14 30 Q27 24 40 30" stroke="#d9c7a3" stroke-width="1.2" fill="none" opacity=".8"/><ellipse cx="19" cy="30" rx="3.5" ry="7" fill="#fffdf8" opacity=".2" transform="rotate(20 19 30)"/></svg>
       <button type="button" class="ghost site-edit-btn" id="site-edit-open">Edit details</button>
-      <svg class="sleigh" viewBox="0 -8 330 78" aria-hidden="true"><g fill="#a8823f" stroke="#a8823f" stroke-linecap="round"><g transform="translate(255 0)"><ellipse cx="28" cy="26" rx="16" ry="7"/><path d="M39 23q5-6 8-12l5 2q-3 7-9 13z"/><ellipse cx="51" cy="11" rx="6" ry="3.4" transform="rotate(-12 51 11)"/><path d="M12 23l-5-3" stroke-width="2.4"/><path d="M18 31l-7 10M23 31l-5 11M35 31l8 7M39 30l10 4M48 8l-4-8M46 4l-5-1M50 8l3-8M52 3l4-1" fill="none" stroke-width="2.2"/></g><g transform="translate(195 8)"><ellipse cx="28" cy="26" rx="16" ry="7"/><path d="M39 23q5-6 8-12l5 2q-3 7-9 13z"/><ellipse cx="51" cy="11" rx="6" ry="3.4" transform="rotate(-12 51 11)"/><path d="M12 23l-5-3" stroke-width="2.4"/><path d="M18 31l-9 7M23 31l-8 9M35 31l5 10M39 30l7 9M48 8l-4-8M46 4l-5-1M50 8l3-8M52 3l4-1" fill="none" stroke-width="2.2"/></g><g transform="translate(135 4)"><ellipse cx="28" cy="26" rx="16" ry="7"/><path d="M39 23q5-6 8-12l5 2q-3 7-9 13z"/><ellipse cx="51" cy="11" rx="6" ry="3.4" transform="rotate(-12 51 11)"/><path d="M12 23l-5-3" stroke-width="2.4"/><path d="M18 31l-7 10M23 31l-5 11M35 31l8 7M39 30l10 4M48 8l-4-8M46 4l-5-1M50 8l3-8M52 3l4-1" fill="none" stroke-width="2.2"/></g><path d="M120 32Q150 30 188 36M182 38Q215 34 248 30M242 32Q262 28 300 18" fill="none" stroke-width="1.2" opacity=".8"/><path d="M38 50h58q14 0 18-22l7 0q-3 34-26 34H40q-12 0-10-12z"/><path d="M20 66h86q16 0 20-10" fill="none" stroke-width="3"/><path d="M48 50v16M92 50v16" stroke-width="2.5"/><rect x="44" y="30" width="16" height="16" rx="1" fill="#7d2b33"/><rect x="62" y="24" width="20" height="22" rx="1" fill="#2d4a3c"/><rect x="84" y="34" width="12" height="12" rx="1" fill="#7d2b33"/></g><g fill="#c9a55c" class="trail"><circle cx="8" cy="44" r="1.6"/><circle cx="0" cy="52" r="1.2"/><circle cx="14" cy="58" r="1"/></g><g class="santa" stroke-linecap="round"><path d="M93 50q-2-16 8-20q10 2 9 20z" fill="#b0303b" stroke="none"/><path d="M93 44h17" stroke="#2a2020" stroke-width="2.2"/><rect x="99.5" y="42.6" width="4" height="3" fill="#e2c47f" stroke="none"/><path d="M106 35q7-1 13-5" fill="none" stroke="#b0303b" stroke-width="3.4"/><circle cx="119.5" cy="29.8" r="2" fill="#2a2020" stroke="none"/><circle cx="102" cy="24" r="5.2" fill="#f1d2b6" stroke="none"/><path d="M96.6 24.5q0 9 5.6 9.6q5.6-.6 5.6-9.6q-2.6 2.6-5.6 2.4q-3 .2-5.6-2.4z" fill="#fffdf8" stroke="#c9a55c" stroke-width=".8"/><path d="M96 21.6q1-9 9-8.6l3.6 7.6z" fill="#b0303b" stroke="none"/><path d="M95.4 21.8h13.6" stroke="#fffdf8" stroke-width="2.8"/><circle cx="104.8" cy="12.6" r="2.2" fill="#fffdf8" stroke="#c9a55c" stroke-width=".6"/></g></svg>
+      <img class="sleigh" src="img/santa-sleigh.png" alt="">
       
+      <div class="dogs-wrap" title="Miles and Ella"><img class="dogs-img" src="img/miles-and-ella.png" alt="Miles and Ella, our two dachshunds"><span class="bub bub-m">Woof! I'm Miles</span><span class="bub bub-f">Yip! I'm Ella</span></div>
       <div class="kit-text">
         <div class="kit-kicker">Christmas 2026</div>
         <h1 id="site-title">The Christmas Survival Kit</h1>
@@ -1024,19 +1063,19 @@
       <svg class="bow" viewBox="0 0 120 64"><path d="M60 30C44 8 18 4 12 14s8 30 48 20z" fill="#9c2f3a" stroke="#d4b06a" stroke-width="2"/><path d="M60 30C76 8 102 4 108 14s-8 30-48 20z" fill="#9c2f3a" stroke="#d4b06a" stroke-width="2"/><path d="M56 34l-14 28 10-3 6 5 2-28zM64 34l14 28-10-3-6 5-2-28z" fill="#86252f" stroke="#d4b06a" stroke-width="1.6"/><circle cx="60" cy="31" r="9" fill="#86252f" stroke="#d4b06a" stroke-width="2"/></svg>
     </div>
     <div class="kit-tiles">
-      <a class="kit-tile" data-v="day" style="--a:spinA;--b:spinB;--c:spinI;--i:0"><svg class="kit-ico" aria-hidden="true"><use href="#i-wreath"/></svg><span class="kit-n">Christmas Day</span><span class="kit-c">Where, when and what to bring</span></a>
-      <a class="kit-tile" data-v="plans" style="--a:twinkleA;--b:twinkleB;--c:twinkleI;--i:1"><svg class="kit-ico" aria-hidden="true"><use href="#i-tree-gold"/></svg><span class="kit-n">Plans &amp; calendar</span><span class="kit-c">What's on in December</span></a>
-      <a class="kit-tile" data-v="lunch" style="--a:hopA;--b:hopB;--c:hopI;--i:2"><svg class="kit-ico" aria-hidden="true"><use href="#i-cake"/></svg><span class="kit-n">Christmas lunch</span><span class="kit-c">Who's bringing what</span></a>
-      <a class="kit-tile" data-v="concert" style="--a:ringA;--b:ringB;--c:ringI;--i:3"><svg class="kit-ico" aria-hidden="true"><use href="#i-bell-green"/></svg><span class="kit-n">The concert</span><span class="kit-c">Sign up to perform</span></a>
-      <a class="kit-tile" data-v="notes" style="--a:swingbA;--b:swingbB;--c:swingbI;--i:4"><svg class="kit-ico" aria-hidden="true"><use href="#i-note"/></svg><span class="kit-n">Family notes</span><span class="kit-c">Good to know for everyone</span></a>
-      <a class="kit-tile" data-v="ideas" style="--a:glowA;--b:glowB;--c:glowI;--i:5"><svg class="kit-ico" aria-hidden="true"><use href="#i-bulb-red"/></svg><span class="kit-n">Ideas</span><span class="kit-c">For everyone, and the kids</span></a>
-      <a class="kit-tile" data-v="music" style="--a:swayA;--b:swayB;--c:swayI;--i:6"><svg class="kit-ico" aria-hidden="true"><use href="#i-holly"/></svg><span class="kit-n">Music</span><span class="kit-c">Our Christmas playlist</span></a>
-      <a class="kit-tile" data-v="photos" style="--a:swingbA;--b:swingbB;--c:swingbI;--i:7"><svg class="kit-ico" aria-hidden="true"><use href="#i-stocking-gold"/></svg><span class="kit-n">Photos &amp; videos</span><span class="kit-c">Share the memories</span></a>
+      <a class="kit-tile" data-v="day" style="--a:spinA;--b:spinB;--c:spinI;--i:0"><img class="kit-ico" src="img/bauble.png" alt=""><span class="kit-n">Christmas Day</span><span class="kit-c">Where, when and what to bring</span></a>
+      <a class="kit-tile" data-v="plans" style="--a:twinkleA;--b:twinkleB;--c:twinkleI;--i:1"><img class="kit-ico" src="img/tree.png" alt=""><span class="kit-n">Plans &amp; calendar</span><span class="kit-c">What's on in December</span></a>
+      <a class="kit-tile" data-v="lunch" style="--a:hopA;--b:hopB;--c:hopI;--i:2"><img class="kit-ico" src="img/cake.png" alt=""><span class="kit-n">Christmas lunch</span><span class="kit-c">Who's bringing what</span></a>
+      <a class="kit-tile" data-v="concert" style="--a:ringA;--b:ringB;--c:ringI;--i:3"><img class="kit-ico" src="img/bell.png" alt=""><span class="kit-n">The concert</span><span class="kit-c">Sign up to perform</span></a>
+      <a class="kit-tile" data-v="notes" style="--a:swingbA;--b:swingbB;--c:swingbI;--i:4"><img class="kit-ico" src="img/notes.png" alt=""><span class="kit-n">Family notes</span><span class="kit-c">Good to know for everyone</span></a>
+      <a class="kit-tile" data-v="ideas" style="--a:glowA;--b:glowB;--c:glowI;--i:5"><img class="kit-ico" src="img/idea-bauble.png" alt=""><span class="kit-n">Ideas</span><span class="kit-c">For everyone, and the kids</span></a>
+      <a class="kit-tile" data-v="music" style="--a:swayA;--b:swayB;--c:swayI;--i:6"><img class="kit-ico" src="img/holly.png" alt=""><span class="kit-n">Music</span><span class="kit-c">Our Christmas playlist</span></a>
+      <a class="kit-tile" data-v="photos" style="--a:swingbA;--b:swingbB;--c:swingbI;--i:7"><img class="kit-ico" src="img/stocking.png" alt=""><span class="kit-n">Photos &amp; videos</span><span class="kit-c">Share the memories</span></a>
     </div>
   </section>
   <section class="view" id="v-day">
     <div class="kicker">Friday, 25 December</div>
-    <h2><svg class="ico" aria-hidden="true"><use href="#i-wreath"/></svg>Christmas Day</h2>
+    <h2><img class="ico" src="img/bauble.png" alt="">Christmas Day</h2>
     <div class="rule"></div>
     <div class="day-grid">
       <div class="card day-card">
@@ -1062,7 +1101,7 @@
   </section>
 
   <section class="view" id="v-concert" data-pane="list">
-    <h2><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg>The Christmas Concert</h2>
+    <h2><img class="ico" src="img/bell.png" alt="">The Christmas Concert</h2>
     <div class="rule"></div>
     <p class="lead">Tell us your song, the instruments you need and who is playing with you, so the stage can be set in time.</p>
     <div class="mtoggle"><button data-pane-btn="list">Running order</button><button data-pane-btn="form">Sign up</button></div>
@@ -1094,7 +1133,7 @@
     <div class="mtoggle"><button data-pane-btn="list">Menu</button><button data-pane-btn="form">Add a dish</button></div>
     <div class="split">
       <div class="pane pane-form">
-        <h2 class="pane-h"><svg class="ico" aria-hidden="true"><use href="#i-cake"/></svg>Add to the table</h2>
+        <h2 class="pane-h"><img class="ico" src="img/cake.png" alt="">Add to the table</h2>
         <div class="card">
           <form id="food-form">
             <label>Your name<input name="by" required></label>
@@ -1138,7 +1177,7 @@
         </div>
       </div>
       <div class="pane pane-list">
-        <h2 class="pane-h"><svg class="ico" aria-hidden="true"><use href="#i-bulb"/></svg>All ideas</h2>
+        <h2 class="pane-h"><img class="ico" src="img/idea-bauble.png" alt="">All ideas</h2>
         <div class="list" id="idea-list"></div>
       </div>
     </div>
@@ -1162,7 +1201,7 @@
         </div>
       </div>
       <div class="pane pane-list">
-        <h2 class="pane-h"><svg class="ico" aria-hidden="true"><use href="#i-note"/></svg>Family notes</h2>
+        <h2 class="pane-h"><img class="ico" src="img/notes.png" alt="">Family notes</h2>
         <div class="list" id="note-list"></div>
       </div>
     </div>
@@ -1170,7 +1209,7 @@
 
   <section class="view" id="v-plans" data-pane="cal">
     <div class="kicker" id="plan-kicker">December 2026</div>
-    <h2><svg class="ico" aria-hidden="true"><use href="#i-tree"/></svg>Plans &amp; calendar</h2>
+    <h2><img class="ico" src="img/tree.png" alt="">Plans &amp; calendar</h2>
     <div class="rule"></div>
     <div class="split">
       <div class="pane pane-cal">
@@ -1194,7 +1233,7 @@
 
   <section class="view" id="v-photos" data-pane="form">
     <div class="kicker">Share the memories</div>
-    <h2><svg class="ico" aria-hidden="true"><use href="#i-stocking"/></svg>Photos &amp; videos</h2>
+    <h2><img class="ico" src="img/stocking.png" alt="">Photos &amp; videos</h2>
     <div class="rule"></div>
     <p class="lead">Upload your photos and videos so everyone can see them. Open any one to save it, so nobody has to send them on WhatsApp.</p>
     <div class="mtoggle"><button data-pane-btn="form">Upload</button><button data-pane-btn="list">Gallery</button></div>
@@ -1220,7 +1259,7 @@
 
   <section class="view" id="v-music" data-pane="play">
     <div class="kicker">The soundtrack</div>
-    <h2><svg class="ico" aria-hidden="true"><use href="#i-holly"/></svg>Music for Christmas Day</h2>
+    <h2><img class="ico" src="img/holly.png" alt="">Music for Christmas Day</h2>
     <div class="rule"></div>
     <p class="lead">Suggest a song for the day. Vote for the ones you want to hear over lunch.</p>
     <div class="mtoggle"><button data-pane-btn="play">Playlist</button><button data-pane-btn="form">Suggest</button><button data-pane-btn="list">Songs</button></div>
@@ -1259,7 +1298,7 @@
         </div>
       </div>
       <div class="pane pane-list">
-        <h2 class="pane-h"><svg class="ico" aria-hidden="true"><use href="#i-candle"/></svg>Suggestions</h2>
+        <h2 class="pane-h"><img class="ico" src="img/candle.png" alt="">Suggestions</h2>
         <div class="list" id="music-list"></div>
       </div>
       <div class="pane pane-play">
@@ -1275,7 +1314,7 @@
 </main>
 <div id="site-dlg" role="dialog" aria-modal="true" aria-labelledby="site-dlg-h">
   <div class="card site-card">
-    <h2 class="pane-h" id="site-dlg-h"><svg class="ico" aria-hidden="true"><use href="#i-wreath"/></svg>Edit the home page</h2>
+    <h2 class="pane-h" id="site-dlg-h"><img class="ico" src="img/bauble.png" alt="">Edit the home page</h2>
     <form id="site-form">
       <div class="site-cols"><div class="site-col">
       <label>Main heading<input name="title" required></label>
@@ -1472,7 +1511,7 @@
   }
   document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('#celebrate')) hideCelebrate(); });
   document.addEventListener('click', function (e) {
-    var d = e.target.closest && e.target.closest('.dogs');
+    var d = e.target.closest && e.target.closest('.dogs-wrap');
     if (!d) return;
     d.classList.remove('barking'); void d.getBoundingClientRect(); d.classList.add('barking');
     clearTimeout(d._t); d._t = setTimeout(function () { d.classList.remove('barking'); }, 1600);
