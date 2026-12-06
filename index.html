@@ -254,7 +254,10 @@ body.is-dragging,body.is-dragging *{cursor:grabbing!important;user-select:none!i
 .bring{list-style:none;margin:8px 0 14px;padding:0}
 .bring li{padding:6px 0 6px 26px;position:relative;border-top:1px solid var(--line)}
 .bring li::before{content:"✦";position:absolute;left:4px;color:var(--gold)}
-.sleigh{display:block;width:min(420px,80%);margin:26px auto 0;opacity:.95}
+.sleigh-lane{position:relative;overflow:hidden;height:clamp(130px,15vw,190px);margin-top:18px;pointer-events:none}
+.sleigh{position:absolute;top:12%;left:0;width:clamp(200px,28vw,360px);height:auto;animation:sleighFly 12s linear infinite}
+@keyframes sleighFly{0%{left:-40%;transform:translateY(14px) rotate(-3deg)}15%{transform:translateY(0) rotate(-1deg)}30%{transform:translateY(16px) rotate(-3deg)}45%{transform:translateY(2px) rotate(-1deg)}60%{transform:translateY(14px) rotate(-3deg)}75%{transform:translateY(0) rotate(-2deg)}85%,100%{left:105%;transform:translateY(6px) rotate(-2deg)}}
+@media (prefers-reduced-motion:reduce){.sleigh{animation:none;left:50%;transform:translateX(-50%)}}
 </style>
 <section data-view="day" aria-labelledby="h-day">
  <div class="ph"><div class="t"><div class="kick" id="day-kick">Friday, 25 December</div><h1 id="h-day"><img src="img/bauble.png" alt="">Christmas Day</h1></div>
@@ -278,7 +281,7 @@ body.is-dragging,body.is-dragging *{cursor:grabbing!important;user-select:none!i
    <a class="btn ghost" href="#lunch">See who's bringing what</a>
   </div>
  </div>
- <img class="sleigh" src="img/santa-sleigh.png" alt="">
+ <div class="sleigh-lane" aria-hidden="true"><img class="sleigh" src="img/santa-sleigh.png" alt=""></div>
 </section>
 
 <!-- ============ LUNCH ============ -->
@@ -310,7 +313,7 @@ body.is-dragging,body.is-dragging *{cursor:grabbing!important;user-select:none!i
     <h2><img src="img/cake.png" alt="">Add to the Table</h2>
     <div class="editing"><span>Editing a dish</span><button type="button" class="btn ghost sm" data-cancel>Cancel</button></div>
     <label class="fl">Your name<input name="by" data-name required autocomplete="name"></label>
-    <label class="fl">Course<select name="course"><option>Starter</option><option>Salad</option><option>Side</option><option>Main</option><option>Dessert</option><option>Drinks</option><option>Booze</option><option>Other</option></select></label>
+    <label class="fl">Course<select name="course"><option>Starter</option><option>Salad</option><option>Side</option><option>Main</option><option>Dessert</option><option value="Drinks">Soft drinks</option><option value="Booze">Alcoholic drinks</option><option>Other</option></select></label>
     <label class="fl">What you're bringing<input name="dish" required placeholder="e.g. roast potatoes, 2 litres of juice"></label>
     <label class="fl">Note<input name="note" placeholder="Serves, dietary notes, anything else"></label>
     <button class="btn" type="submit">Add to the table</button>
@@ -589,7 +592,8 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SITE_DEF={title:'The Christmas Survival Kit',lead:"One place for everything happening over the December holidays, especially Christmas lunch at Gill and William's. Everyone can add plans, dishes, songs, ideas and photos. Check here first, and spare the family WhatsApp groups.",date:'2026-12-25',time:'11:00',place:"William & Gill's Home",arrive:'Come any time from 11am',address:'82 Upper Duthie Drive\nBelvidere, Knysna',note:'Please confirm the address with William or Gill before the day.',bring:"Your share of the feast: the dish or drinks you've signed up for on the Lunch page\nYour Secret Santa gift (budget R300)\nSwimming costume and towel\nLots of Christmas cheer",invite:'https://open.spotify.com/playlist/3EsrGHAo9CnaXGnnJ94BNW?si=u77vehwxTv2ac8NH7XUSrw&utm_source=copy-link&pt=f9ca9d181cc3693a895bb18829af7314&pi=lv-Q_4klTnaTB&sci=spotify%3Acard-config%3A0YDGFw8GGhrjjtQMHNI9N6'};
 const COURSES=['Starter','Salad','Side','Main','Dessert','Drinks','Booze','Other'], CORE=['Starter','Salad','Side','Main','Dessert','Drinks'];
-const PLURAL={Starter:'Starters',Salad:'Salads',Side:'Sides',Main:'Mains',Dessert:'Desserts',Drinks:'Drinks',Booze:'Booze',Other:'Other'};
+const PLURAL={Starter:'Starters',Salad:'Salads',Side:'Sides',Main:'Mains',Dessert:'Desserts',Drinks:'Soft Drinks',Booze:'Alcoholic Drinks',Other:'Other'};
+const CLABEL=c=>({Drinks:'Soft drinks',Booze:'Alcoholic drinks'})[c]||c;
 const COLLS=['plans','food','concert','notes','ideas','music','photos'];
 let db=null, assets=null;
 let site={...SITE_DEF};
@@ -656,7 +660,7 @@ function renderHome(){
  if(notes[0]) h+='<a href="#notices" class="'+(notes[0].important?'imp':'')+'"><div class="l">'+(notes[0].important?'Important · ':'')+'Notice Board</div>'+esc(notes[0].text)+'</a>';
  h+=up.map(r=>'<a href="#december" data-day="'+esc(r.date)+'"><div class="l">'+esc(fmt(r.date))+(r.time?' · '+esc(r.time):'')+'</div>'+esc(r.title)+offTxt(r)+'</a>').join('');
  const need=CORE.filter(c=>!rows.food.some(f=>f.course===c));
- h+='<a href="#lunch"><div class="l">Lunch menu</div>'+rows.food.length+' '+(rows.food.length===1?'thing':'things')+' signed up'+(need.length?' · still needed: '+esc(need.join(', ').toLowerCase()):'')+'</a>';
+ h+='<a href="#lunch"><div class="l">Lunch menu</div>'+rows.food.length+' '+(rows.food.length===1?'thing':'things')+' signed up'+(need.length?' · still needed: '+esc(need.map(CLABEL).join(', ').toLowerCase()):'')+'</a>';
  $('#news').innerHTML=h;
  $('#todo-lunch').textContent=rows.food.length+' signed up';
  $('#todo-concert').textContent=rows.concert.length+(rows.concert.length===1?' act':' acts');
@@ -672,13 +676,14 @@ function by(r,k){const n=r[k||'by'];return n?esc(n):'Someone'}
 /* ---------- lunch ---------- */
 function renderFood(){
  const need=CORE.filter(c=>!rows.food.some(f=>f.course===c));
- $('#menu-sum').innerHTML=rows.food.length+' signed up so far'+(need.length?' · <b>still needed: '+esc(need.join(', '))+'</b>':' · every course is covered');
- const show=COURSES.filter(c=>CORE.includes(c)||rows.food.some(f=>f.course===c));
+ $('#menu-sum').innerHTML=rows.food.length+' signed up so far'+(need.length?' · <b>still needed: '+esc(need.map(CLABEL).join(', '))+'</b>':' · every course is covered');
+ const show=COURSES.filter(c=>CORE.includes(c)||c==='Booze'||rows.food.some(f=>f.course===c));
  $('#courses').innerHTML=show.map(c=>{
   const list=rows.food.filter(f=>f.course===c).sort((a,b)=>(a.at||0)-(b.at||0));
-  return '<div class="course'+(list.length?'':' need')+'"><div class="ch"><span>'+PLURAL[c]+'</span><span>'+(list.length||'Needed')+'</span></div>'+
+  const opt=!CORE.includes(c);
+  return '<div class="course'+(list.length||opt?'':' need')+'"><div class="ch"><span>'+PLURAL[c]+'</span><span>'+(list.length||(opt?'':'Needed'))+'</span></div>'+
    (list.length?list.map(f=>'<div class="dish"><div class="t">'+esc(f.dish)+'</div><div class="m">'+by(f)+(f.note?' · '+esc(f.note):'')+'</div>'+acts('food',f)+'</div>').join('')
-   :'<p class="empty" style="margin:8px 0">Nobody has signed up yet.</p><button type="button" class="btn ghost sm" data-bring="'+c+'">I\'ll bring '+(c==='Drinks'?'drinks':'a '+c.toLowerCase())+'</button>')+'</div>';
+   :'<p class="empty" style="margin:8px 0">Nobody has signed up yet.</p><button type="button" class="btn ghost sm" data-bring="'+c+'">I\'ll bring '+(c==='Drinks'?'soft drinks':c==='Booze'?'alcoholic drinks':'a '+c.toLowerCase())+'</button>')+'</div>';
  }).join('');
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-bring]');if(!b)return;const f=$('#food-form');f.course.value=b.dataset.bring;f.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>f.dish.focus(),300)});
