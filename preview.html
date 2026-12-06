@@ -99,7 +99,6 @@ nav.main a.on{color:#fff;background:var(--forest2);border-bottom-color:var(--gol
 .cd b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(30px,4vw,42px);line-height:1;color:var(--green-ink)}
 .cd span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
 .cd-until{text-align:center;font-size:12px;letter-spacing:.24em;color:var(--wine);margin-top:8px;text-transform:uppercase}
-.pets{display:block;width:min(300px,70%);margin:6px auto -6px}
 .glance{position:relative;background:var(--forest);color:#f7f3ea;padding:34px clamp(18px,3vw,32px) 24px;margin-top:34px}
 .glance .bow{position:absolute;top:-32px;left:50%;width:100px;transform:translateX(-50%)}
 .glance h2{color:var(--gold-soft);font-size:26px;margin-bottom:14px}
@@ -144,7 +143,6 @@ nav.main a.on{color:#fff;background:var(--forest2);border-bottom-color:var(--gol
   <div>
    <div class="cd" id="cd" aria-live="off"></div>
    <div class="cd-until">until Christmas lunch</div>
-   <img class="pets" src="img/all-pets.png" alt="The family's dogs and cat">
   </div>
  </div>
 
@@ -233,6 +231,10 @@ form.is-edit .editing{display:flex}
 .tag.off{color:#fff;background:#7d2b33;border-color:#7d2b33}
 .plan.cancelled .t{text-decoration:line-through;color:var(--muted)}
 .list{display:flex;flex-direction:column;gap:10px}
+#concert-list .item,.ph-i .open{cursor:grab;touch-action:manipulation}
+.dragging{opacity:.45;outline:2px dashed #7d2b33;outline-offset:2px}
+body.is-dragging,body.is-dragging *{cursor:grabbing!important;user-select:none!important;-webkit-user-select:none!important}
+.ph-i img,.ph-i video{-webkit-touch-callout:none;-webkit-user-drag:none}
 .addbtn{display:none}
 @media(max-width:760px){.addbtn{display:inline-flex;width:100%;margin-bottom:14px}}
 </style>
@@ -321,7 +323,7 @@ form.is-edit .editing{display:flex}
  <a class="btn wine addbtn" href="#concert-form">+ Sign up to perform</a>
  <div class="layout">
   <div class="mainc">
-   <div class="sec-h"><h2 style="font-size:28px;color:var(--green-ink)">Running Order</h2><span class="muted" style="font-size:15px">Use ↑ ↓ to change the order</span></div>
+   <div class="sec-h"><h2 style="font-size:28px;color:var(--green-ink)">Running Order</h2><span class="muted" style="font-size:15px">Press and hold an act, then drag it. Or use ↑ ↓.</span></div>
    <ol class="list" id="concert-list" style="list-style:none;padding:0;margin:0"></ol>
   </div>
   <aside>
@@ -501,7 +503,7 @@ form.is-edit .editing{display:flex}
 <section data-view="photos" aria-labelledby="h-photos">
  <div class="ph"><div class="t"><div class="kick">Fun &amp; Memories</div><h1 id="h-photos"><img src="img/stocking.png" alt="">Photos &amp; Videos</h1></div>
   <nav class="subtabs" aria-label="Fun and memories"><a href="#ideas">Ideas</a><a href="#music">Music</a><a href="#photos" class="on">Photos &amp; Videos</a></nav></div>
- <p class="lead">Upload your photos and videos so everyone can see them. Open any one to save it, so nobody has to send them on WhatsApp.</p>
+ <p class="lead">Upload your photos and videos so everyone can see them. Open any one to save it, so nobody has to send them on WhatsApp. Press and hold a photo to drag it into a new place.</p>
  <div class="layout">
   <div class="mainc"><div class="grid" id="grid"></div></div>
   <aside>
@@ -678,7 +680,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-bring]');i
 function concertSorted(){return rows.concert.slice().sort((a,b)=>(a.order??1e9)-(b.order??1e9)||(a.at||0)-(b.at||0))}
 function renderConcert(){
  const l=concertSorted();
- $('#concert-list').innerHTML=l.length?l.map((r,i)=>'<li class="item"><div style="display:flex;gap:12px;align-items:flex-start"><span style="font-family:var(--serif);font-size:30px;color:var(--gold-ink);line-height:1;min-width:28px">'+(i+1)+'</span><div style="flex:1"><div class="t">'+esc(r.song)+'</div><div class="m">'+(r.performer?esc(r.performer):'Someone')+(r.others?' with '+esc(r.others):'')+'</div><div class="m"><span class="tag">'+esc(r.instruments||'—')+'</span>'+(r.duration?esc(r.duration):'')+'</div>'+
+ $('#concert-list').innerHTML=l.length?l.map((r,i)=>'<li class="item" data-id="'+esc(r.id)+'"><div style="display:flex;gap:12px;align-items:flex-start"><span style="font-family:var(--serif);font-size:30px;color:var(--gold-ink);line-height:1;min-width:28px">'+(i+1)+'</span><div style="flex:1"><div class="t">'+esc(r.song)+'</div><div class="m">'+(r.performer?esc(r.performer):'Someone')+(r.others?' with '+esc(r.others):'')+'</div><div class="m"><span class="tag">'+esc(r.instruments||'—')+'</span>'+(r.duration?esc(r.duration):'')+'</div>'+
   acts('concert',r,'<button type="button" data-mv="-1" data-id="'+esc(r.id)+'" aria-label="Move up"'+(i?'':' disabled')+'>↑</button><button type="button" data-mv="1" data-id="'+esc(r.id)+'" aria-label="Move down"'+(i<l.length-1?'':' disabled')+'>↓</button>')+'</div></div></li>').join('')
   :'<li class="empty">No acts yet. Be the first to sign up!</li>';
 }
@@ -831,12 +833,13 @@ let lbList=[], lbI=0;
 function mediaHtml(r,full){return /^video\//.test(r.contentType||'')?'<video src="'+esc(r.url)+'" '+(full?'controls':'muted playsinline')+'></video>':'<img src="'+esc(r.url)+'" alt="'+esc(r.caption||'Photo from '+(r.by||'the family'))+'" loading="lazy">'}
 function okUrl(u){return /^https:\/\//.test(u||'')}
 function renderPhotos(){
- lbList=rows.photos.filter(r=>okUrl(r.url)).sort((a,b)=>(b.at||0)-(a.at||0));
- $('#grid').innerHTML=lbList.length?lbList.map((r,i)=>'<div class="ph-i"><button type="button" class="open" data-lb="'+i+'" aria-label="Open '+esc(r.caption||'photo')+'">'+mediaHtml(r)+'</button><div class="m">'+(r.caption?esc(r.caption)+' · ':'')+by(r)+'</div>'+
+ const ph=rows.photos.filter(r=>okUrl(r.url)), allOrd=ph.length&&ph.every(r=>typeof r.order==='number');
+ lbList=ph.sort(allOrd?(a,b)=>a.order-b.order:(a,b)=>(b.at||0)-(a.at||0));
+ $('#grid').innerHTML=lbList.length?lbList.map((r,i)=>'<div class="ph-i" data-id="'+esc(r.id)+'"><button type="button" class="open" data-lb="'+i+'" aria-label="Open '+esc(r.caption||'photo')+'">'+mediaHtml(r)+'</button><div class="m">'+(r.caption?esc(r.caption)+' · ':'')+by(r)+'</div>'+
   '<div class="acts"><button type="button" data-rm="photos" data-id="'+esc(r.id)+'">Remove</button></div></div>').join(''):'<p class="empty">No photos yet. Upload the first ones!</p>';
 }
 function openLb(i){if(!lbList.length)return;lbI=(i+lbList.length)%lbList.length;const r=lbList[lbI];$('#lb-media').innerHTML=mediaHtml(r,true);$('#lb-cap').textContent=[r.caption,r.by?'from '+r.by:''].filter(Boolean).join(' · ');$('#lb-open').href=r.url;$('#lb').classList.add('on');$('#lb-close').focus()}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-lb]');if(b)openLb(Number(b.dataset.lb))});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lb]');if(b&&!justDragged)openLb(Number(b.dataset.lb))});
 $('#lb-prev').onclick=()=>openLb(lbI-1);$('#lb-next').onclick=()=>openLb(lbI+1);$('#lb-close').onclick=()=>{$('#lb').classList.remove('on');$('#lb-media').innerHTML=''};
 document.addEventListener('keydown',e=>{if(!$('#lb').classList.contains('on'))return;if(e.key==='Escape')$('#lb-close').click();if(e.key==='ArrowLeft')openLb(lbI-1);if(e.key==='ArrowRight')openLb(lbI+1)});
 $('#photo-form').addEventListener('submit',async e=>{
@@ -891,6 +894,61 @@ document.addEventListener('click',async e=>{
  }
 });
 
+/* ---------- drag to reorder: concert acts and photos ---------- */
+let dragState=null, justDragged=false, hold=null; const pendingDrag={};
+const DRAG_ITEM={photos:'#grid .ph-i',concert:'#concert-list .item[data-id]'};
+function dragStart(t){
+ if(!t||!t.closest)return null;
+ const pic=t.closest('#grid .ph-i .open');if(pic)return{kind:'photos',card:pic.closest('.ph-i')};
+ const it=t.closest('#concert-list .item[data-id]');if(it&&!t.closest('button'))return{kind:'concert',card:it};
+ return null;
+}
+function beginDrag(){dragState.active=true;dragState.card.classList.add('dragging');document.body.classList.add('is-dragging')}
+function dragTo(x,y){
+ const el=document.elementFromPoint(x,y), over=el&&el.closest?el.closest(DRAG_ITEM[dragState.kind]):null;
+ if(over&&over!==dragState.card){const r=over.getBoundingClientRect();const after=dragState.kind==='concert'?y>r.top+r.height/2:(y>r.bottom-4||(y>=r.top&&x>r.left+r.width/2));over.parentNode.insertBefore(dragState.card,after?over.nextSibling:over)}
+ if(y<70)window.scrollBy(0,-12);else if(y>innerHeight-90)window.scrollBy(0,12);
+}
+async function endDrag(){
+ if(!dragState)return;const st=dragState;dragState=null;
+ document.body.classList.remove('is-dragging');st.card.classList.remove('dragging');
+ if(!st.active)return;
+ justDragged=true;setTimeout(()=>justDragged=false,60);
+ const ids=$$(DRAG_ITEM[st.kind]).map(c=>c.dataset.id);
+ const list=rows[st.kind];
+ try{for(let i=0;i<ids.length;i++){const r=list.find(x=>x.id===ids[i]);if(r&&r.order!==i){r.order=i;if(db)await db.collection(st.kind).doc(r.id).update({order:i})}}}catch(err){fail(err)}
+ delete pendingDrag[st.kind];
+ if(st.kind==='concert'){renderConcert();renderHome()}else renderPhotos();
+}
+document.addEventListener('pointerdown',e=>{
+ if(!(e.pointerType==='mouse'&&e.button===0))return;
+ const st=dragStart(e.target);if(!st)return;
+ if(st.kind==='concert')e.preventDefault();
+ dragState={card:st.card,kind:st.kind,x:e.clientX,y:e.clientY,active:false};
+});
+document.addEventListener('pointermove',e=>{
+ if(!dragState||dragState.touch)return;
+ if(!dragState.active){if(Math.abs(e.clientX-dragState.x)+Math.abs(e.clientY-dragState.y)<8)return;beginDrag()}
+ e.preventDefault();dragTo(e.clientX,e.clientY);
+},{passive:false});
+document.addEventListener('pointerup',()=>{if(dragState&&!dragState.touch)endDrag()});
+document.addEventListener('pointercancel',()=>{if(dragState&&!dragState.touch)endDrag()});
+document.addEventListener('dragstart',e=>{if(dragStart(e.target))e.preventDefault()});
+/* phones: press and hold for half a second, then drag; a quick swipe still scrolls */
+document.addEventListener('touchstart',e=>{
+ const st=dragStart(e.target);if(!st||e.touches.length!==1)return;
+ const t=e.touches[0];
+ hold={x:t.clientX,y:t.clientY,timer:setTimeout(()=>{if(!hold)return;dragState={card:st.card,kind:st.kind,x:hold.x,y:hold.y,active:false,touch:true};beginDrag();try{navigator.vibrate&&navigator.vibrate(15)}catch(x){}},450)};
+},{passive:true});
+document.addEventListener('touchmove',e=>{
+ if(!hold)return;const t=e.touches[0];
+ if(dragState&&dragState.active&&dragState.touch){e.preventDefault();dragTo(t.clientX,t.clientY);return}
+ if(Math.abs(t.clientX-hold.x)+Math.abs(t.clientY-hold.y)>10){clearTimeout(hold.timer);hold=null}
+},{passive:false});
+function endHold(){if(!hold)return;clearTimeout(hold.timer);hold=null;if(dragState&&dragState.touch)endDrag()}
+document.addEventListener('touchend',endHold);document.addEventListener('touchcancel',endHold);
+document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('#grid .ph-i,#concert-list .item[data-id]'))e.preventDefault()});
+
 /* ---------- render all and connect ---------- */
 function renderAll(){renderSite();renderHome();renderFood();renderConcert();renderCal();renderNotes();renderIdeas();renderMusic();renderPhotos()}
 fillNames(); route(); renderAll();
@@ -907,6 +965,7 @@ $('#board').innerHTML=$('#courses').innerHTML='<p class="empty">Loading…</p>';
   rows[c]=s.docs.map(d=>({id:d.id,...d.data()}));
   if(c==='plans'){renderCal();renderHome()}
   if(c==='food'){renderFood();renderHome()}
+  if(dragState&&dragState.active&&(c==='concert'||c==='photos')){pendingDrag[c]=true;got.add(c);done();return}
   if(c==='concert'){renderConcert();renderHome()}
   if(c==='notes'){renderNotes();renderHome()}
   if(c==='ideas')renderIdeas(); if(c==='music')renderMusic(); if(c==='photos')renderPhotos();
