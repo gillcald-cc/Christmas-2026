@@ -202,9 +202,11 @@ nav.main a.on{color:#fff;background:var(--forest2);border-bottom-color:var(--gol
 .ph .t{padding-bottom:12px}
 .ph h1{font-size:clamp(32px,4.4vw,46px);color:var(--wine);display:flex;align-items:center;gap:12px;margin-top:4px}
 .ph h1 img{width:clamp(36px,4vw,46px);height:auto}
-.subtabs{display:flex;gap:2px;overflow-x:auto}
-.subtabs a{flex:none;padding:12px 18px;color:var(--muted);text-decoration:none;font-size:15px;letter-spacing:.12em;text-transform:uppercase;border-bottom:3px solid transparent}
-.subtabs a.on{color:var(--green-ink);border-bottom-color:#7d2b33;background:var(--paper)}
+.subtabs{display:flex;gap:8px;padding-bottom:12px}
+.subtabs a{flex:none;display:flex;align-items:center;justify-content:center;text-align:center;min-height:50px;padding:8px 20px;color:var(--green-ink);background:var(--paper);text-decoration:none;font-size:18px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border:2px solid var(--green-ink);border-radius:3px;line-height:1.15}
+.subtabs a:hover{background:var(--forest);color:#fff}
+.subtabs a.on{color:#fff;background:#7d2b33;border-color:#7d2b33}
+@media(max-width:760px){.subtabs{width:100%;gap:6px}.subtabs a{flex:1 1 0;padding:8px 4px;font-size:16px;letter-spacing:.03em}}
 .lead{font-size:19px;color:var(--muted);margin:0 0 18px;max-width:64ch}
 .layout{display:flex;flex-wrap:wrap;gap:26px;align-items:flex-start}
 .layout>.mainc{flex:999 1 560px}
