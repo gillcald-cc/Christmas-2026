@@ -241,6 +241,9 @@ form.is-edit .editing{display:flex}
 body.is-dragging,body.is-dragging *{cursor:grabbing!important;user-select:none!important;-webkit-user-select:none!important}
 .ph-i img,.ph-i video{-webkit-touch-callout:none;-webkit-user-drag:none}
 .addbtn{display:none}
+.slide-from-right{animation:slideR .32s ease-out}.slide-from-left{animation:slideL .32s ease-out}
+@keyframes slideR{from{transform:translateX(40px);opacity:.2}to{transform:none;opacity:1}}
+@keyframes slideL{from{transform:translateX(-40px);opacity:.2}to{transform:none;opacity:1}}
 .addplan{margin-bottom:16px;min-width:220px}
 @media(max-width:760px){.addplan{width:100%;margin-bottom:14px}}
 @media(max-width:760px){.addbtn{display:inline-flex;width:100%;margin-bottom:14px}}
@@ -964,6 +967,32 @@ document.addEventListener('touchmove',e=>{
 function endHold(){if(!hold)return;clearTimeout(hold.timer);hold=null;if(dragState&&dragState.touch)endDrag()}
 document.addEventListener('touchend',endHold);document.addEventListener('touchcancel',endHold);
 document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('#grid .ph-i,#concert-list .item[data-id]'))e.preventDefault()});
+
+/* ---------- phones: swipe left or right to move between pages ---------- */
+const SWIPE_ORDER=['home','day','lunch','concert','december','notices','ideas','music','photos'];
+const isPhone=()=>matchMedia('(max-width:760px)').matches;
+let sw=null;
+document.addEventListener('touchstart',e=>{
+ sw=null;if(!isPhone()||e.touches.length!==1)return;
+ if(e.target.closest&&e.target.closest('input,textarea,select,iframe,video,.ph-i,.subtabs,header.top,.tabbar,#lb,#dlg2,form[data-cm]'))return;
+ sw={x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now()};
+},{passive:true});
+document.addEventListener('touchend',e=>{
+ if(!sw)return;const st=sw;sw=null;
+ if(dragState||$('#lb').classList.contains('on'))return;
+ const p=e.changedTouches[0],dx=p.clientX-st.x,dy=p.clientY-st.y;
+ if(Date.now()-st.t>800||Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.8)return;
+ let i=SWIPE_ORDER.indexOf(curView);if(i<0)i=0;
+ const next=SWIPE_ORDER[(i+(dx<0?1:-1)+SWIPE_ORDER.length)%SWIPE_ORDER.length];
+ location.hash=next;
+ const sec=document.querySelector('[data-view="'+next+'"]');
+ if(sec){sec.classList.remove('slide-from-right','slide-from-left');void sec.offsetWidth;sec.classList.add(dx<0?'slide-from-right':'slide-from-left');setTimeout(()=>sec.classList.remove('slide-from-right','slide-from-left'),400)}
+},{passive:true});
+window.addEventListener('hashchange',()=>{
+ if(!isPhone()||curView==='home')return;
+ try{if(localStorage.getItem('swipeTipShown'))return;localStorage.setItem('swipeTipShown','1')}catch(x){return}
+ setTimeout(()=>toast('Tip','Swipe left or right to move to the next page.'),700);
+});
 
 /* ---------- render all and connect ---------- */
 function renderAll(){renderSite();renderHome();renderFood();renderConcert();renderCal();renderNotes();renderIdeas();renderMusic();renderPhotos()}
