@@ -241,6 +241,8 @@ form.is-edit .editing{display:flex}
 body.is-dragging,body.is-dragging *{cursor:grabbing!important;user-select:none!important;-webkit-user-select:none!important}
 .ph-i img,.ph-i video{-webkit-touch-callout:none;-webkit-user-drag:none}
 .addbtn{display:none}
+.addplan{margin-bottom:16px;min-width:220px}
+@media(max-width:760px){.addplan{width:100%;margin-bottom:14px}}
 @media(max-width:760px){.addbtn{display:inline-flex;width:100%;margin-bottom:14px}}
 </style>
 
@@ -382,6 +384,7 @@ body.is-dragging,body.is-dragging *{cursor:grabbing!important;user-select:none!i
 <section data-view="december" aria-labelledby="h-dec">
  <div class="ph"><div class="t"><div class="kick">December 2026 – January 2027</div><h1 id="h-dec"><img src="img/tree.png" alt="">Plans &amp; Calendar</h1></div></div>
  <p class="lead">Tap any day to see what's planned, say you're going, or add a plan.</p>
+ <button class="btn wine addplan" type="button" id="plan-top">+ Add a plan</button>
  <div class="layout">
   <div class="mainc">
    <div class="calbar"><button class="btn ghost sm" type="button" id="cal-prev" aria-label="Previous month">← Prev</button><h2 id="cal-title" aria-live="polite"></h2><button class="btn ghost sm" type="button" id="cal-next" aria-label="Next month">Next →</button></div>
@@ -757,6 +760,7 @@ document.addEventListener('click',e=>{
  if(e.target.closest('#cal-next')){calM++;if(calM>11){calM=0;calY++}renderCal()}
  if(e.target.closest('#day-back')){selDay=null;renderCal()}
  if(e.target.closest('#plan-add')){addingPlan=true;renderDay();$('#plan-form').title.focus()}
+ if(e.target.closest('#plan-top')){if(!selDay)selDay=todayStr();const x=pd(selDay);calY=x.getFullYear();calM=x.getMonth();addingPlan=true;editPlan=null;renderCal();const f=$('#plan-form');f.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>f.title.focus({preventScroll:true}),350)}
  if(e.target.closest('#plan-cancel')){addingPlan=false;editPlan=null;renderDay()}
 });
 document.addEventListener('click',async e=>{
