@@ -231,7 +231,7 @@ form.is-edit .editing{display:flex}
 .acts button{min-height:34px;padding:0 10px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;background:transparent;color:var(--green-ink);border:1px solid var(--line);cursor:pointer;border-radius:2px}
 .acts button:hover{border-color:var(--green-ink)}
 .acts button.on{background:#7d2b33;color:#fff;border-color:#7d2b33}
-.acts button.danger{color:#fff;background:#8a3b2f;border-color:#8a3b2f}
+.acts button.danger,.note .acts button.danger{color:#fff!important;background:#7d2b33!important;border-color:#7d2b33!important;font-weight:600;letter-spacing:.04em}
 .tag{display:inline-block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-ink);border:1px solid var(--gold-soft);padding:0 6px;margin-right:6px;vertical-align:2px}
 .tag.off{color:#fff;background:#7d2b33;border-color:#7d2b33}
 .plan.cancelled .t{text-decoration:line-through;color:var(--muted)}
@@ -894,7 +894,7 @@ document.addEventListener('click',async e=>{
   f.classList.add('is-edit');f.querySelector('[type=submit]').textContent='Save changes';f.scrollIntoView({behavior:'smooth',block:'center'});return}
  const rm=e.target.closest('[data-rm]');
  if(rm){
-  if(!rm.classList.contains('danger')){rm.classList.add('danger');rm.textContent='Sure? Remove';setTimeout(()=>{if(rm.isConnected){rm.classList.remove('danger');rm.textContent='Remove'}},4000);return}
+  if(!rm.classList.contains('danger')){rm.classList.add('danger');rm.textContent='Tap again to remove';setTimeout(()=>{if(rm.isConnected){rm.classList.remove('danger');rm.textContent='Remove'}},4000);return}
   if(!db)return fail();
   const c=rm.dataset.rm, r=rows[c].find(x=>x.id===rm.dataset.id);
   try{await db.collection(c).doc(rm.dataset.id).delete();if(c==='photos'&&assets&&r&&r.assetId){try{await assets.delete(r.assetId)}catch(x){}}toast('Removed','')}catch(err){fail(err)}
